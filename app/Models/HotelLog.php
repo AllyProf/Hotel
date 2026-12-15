@@ -26,6 +26,9 @@ class HotelLog extends Model
         'hotel_room_id',
         'details',
         'changed_by',
+        'actor_user_id',
+        'request_id',
+        'audit_event_id',
         'logged_at',
     ];
 
@@ -44,6 +47,16 @@ class HotelLog extends Model
     public function room(): BelongsTo
     {
         return $this->belongsTo(HotelRoom::class, 'hotel_room_id');
+    }
+
+    public function actor(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'actor_user_id');
+    }
+
+    public function auditEvent(): BelongsTo
+    {
+        return $this->belongsTo(HotelAuditEvent::class, 'audit_event_id');
     }
 
     public function dateLabel(): string

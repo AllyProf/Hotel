@@ -2,6 +2,7 @@
 
 namespace App\Services\Swimming;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelPmsService;
@@ -16,6 +17,8 @@ use InvalidArgumentException;
 
 class SwimmingVisitService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private SwimmingRateDataService $rates,
         private FrontDeskPaymentService $deskPayments,
@@ -24,7 +27,7 @@ class SwimmingVisitService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.swimming', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.swimming', []));
     }
 
     public function swimmingServiceForHotel(Hotel $hotel): ?HotelPmsService
@@ -380,6 +383,19 @@ class SwimmingVisitService
         ]);
 
         $visit->update(['posted_to_folio' => true]);
+
+        $hotel = Hotel::query()->find($reservation->hotel_id);
+        if ($hotel) {
+            app(\App\Services\FolioLedgerService::class)->postCharge(
+                $hotel,
+                $reservation->fresh(),
+                (float) $visit->total,
+                'swimming',
+                __('Swimming :visit', ['visit' => $visit->visit_no]),
+                $visit,
+                auth()->user(),
+            );
+        }
     }
 
     /** @return array{subtotal: float, discount_amount: float, total: float} */

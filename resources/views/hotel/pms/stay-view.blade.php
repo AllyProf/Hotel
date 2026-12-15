@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Stay View')
+@section('title', __('Stay View'))
 
 @push('styles')
   <style>
@@ -755,49 +755,49 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-bed"></i> Stay View</h1>
-      <p>Room calendar — reservations and availability</p>
+      <h1><i class="fa fa-bed"></i> {{ __('Stay View') }}</h1>
+      <p>{{ __('Room calendar — reservations and availability') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">Stay View</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Stay View') }}</li>
     </ul>
   </div>
 
   <div class="sv-page tile mb-0">
     <div class="sv-head">
       <div class="sv-view-tabs">
-        <span class="sv-view-tab is-active">Stay View</span>
-        <a href="{{ route('hotel.room-view', ['date' => $start->format('Y-m-d')]) }}" class="sv-view-tab">Rooms View</a>
+        <span class="sv-view-tab is-active">{{ __('Stay View') }}</span>
+        <a href="{{ route('hotel.room-view', ['date' => $start->format('Y-m-d')]) }}" class="sv-view-tab">{{ __('Rooms View') }}</a>
       </div>
 
       <div class="sv-legend">
-        <span><i class="sv-dot is-assigned"></i> Assigned</span>
-        <span><i class="sv-dot is-checked-in"></i> Checked in</span>
-        <span><i class="sv-dot is-checking-out"></i> Checking out</span>
-        <span><i class="sv-dot is-checked-out"></i> Checked out</span>
-        <span><i class="sv-dot is-maintenance"></i> Maintenance</span>
-        <span><i class="sv-dot is-complimentary"></i> Complimentary</span>
+        <span><i class="sv-dot is-assigned"></i> {{ __('Assigned') }}</span>
+        <span><i class="sv-dot is-checked-in"></i> {{ __('Checked in') }}</span>
+        <span><i class="sv-dot is-checking-out"></i> {{ __('Checking out') }}</span>
+        <span><i class="sv-dot is-checked-out"></i> {{ __('Checked out') }}</span>
+        <span><i class="sv-dot is-maintenance"></i> {{ __('Maintenance') }}</span>
+        <span><i class="sv-dot is-complimentary"></i> {{ __('Complimentary') }}</span>
       </div>
 
       <div class="sv-stats">
-        <span class="sv-stat">Guests <span class="sv-stat__badge">{{ $grid['stats']['guests'] }}</span></span>
-        <span class="sv-stat">Occupied <span class="sv-stat__badge">{{ $grid['stats']['occupied'] }}</span></span>
-        <span class="sv-stat">Available <span class="sv-stat__badge">{{ $grid['stats']['available'] }}</span></span>
+        <span class="sv-stat">{{ __('Guests') }} <span class="sv-stat__badge">{{ $grid['stats']['guests'] }}</span></span>
+        <span class="sv-stat">{{ __('Occupied') }} <span class="sv-stat__badge">{{ $grid['stats']['occupied'] }}</span></span>
+        <span class="sv-stat">{{ __('Available') }} <span class="sv-stat__badge">{{ $grid['stats']['available'] }}</span></span>
       </div>
     </div>
 
     <div class="sv-toolbar">
       <div class="sv-toolbar-left">
-        <button type="button" class="sv-icon-btn js-sv-refresh" title="Refresh">
+        <button type="button" class="sv-icon-btn js-sv-refresh" title="{{ __('Refresh') }}">
           <i class="fa fa-refresh"></i>
         </button>
 
         <form method="POST" action="{{ route('hotel.stay-view.sync') }}" class="d-inline mb-0 js-sv-sync-form">
           @csrf
           <input type="hidden" name="start" value="{{ $start->format('Y-m-d') }}">
-          <button type="submit" class="sv-icon-btn" title="Sync inventory from Channel Manager">
+          <button type="submit" class="sv-icon-btn" title="{{ __('Sync inventory from Channel Manager') }}">
             <i class="fa fa-exchange"></i>
           </button>
         </form>
@@ -806,7 +806,7 @@
           <form method="POST" action="{{ route('hotel.stay-view.sample-bookings') }}" class="d-inline mb-0">
             @csrf
             <input type="hidden" name="start" value="{{ $start->format('Y-m-d') }}">
-            <button type="submit" class="sv-icon-btn" title="Generate sample room bookings for this week">
+            <button type="submit" class="sv-icon-btn" title="{{ __('Generate sample room bookings for this week') }}">
               <i class="fa fa-users"></i>
             </button>
           </form>
@@ -815,19 +815,19 @@
               @csrf
               @method('DELETE')
               <input type="hidden" name="start" value="{{ $start->format('Y-m-d') }}">
-              <button type="submit" class="sv-icon-btn" title="Remove sample bookings">
+              <button type="submit" class="sv-icon-btn" title="{{ __('Remove sample bookings') }}">
                 <i class="fa fa-times"></i>
               </button>
             </form>
           @endif
         @endif
 
-        <button type="button" class="sv-icon-btn js-sv-search-toggle" title="Search" aria-expanded="false">
+        <button type="button" class="sv-icon-btn js-sv-search-toggle" title="{{ __('Search') }}">
           <i class="fa fa-search"></i>
         </button>
 
         <div class="sv-search-wrap" id="svSearchWrap">
-          <input type="search" class="sv-search-input js-sv-search-input" placeholder="Search room or guest..." autocomplete="off">
+          <input type="search" class="sv-search-input js-sv-search-input" placeholder="{{ __('Search room or guest...') }}" autocomplete="off">
         </div>
       </div>
 
@@ -839,15 +839,15 @@
           'from_date' => $start->format('Y-m-d'),
           'to_date' => $cashBookTo->format('Y-m-d'),
           'stay_start' => $start->format('Y-m-d'),
-        ]) }}" class="sv-icon-btn" title="Expenses (cash book)">
+        ]) }}" class="sv-icon-btn" title="{{ __('Expenses (cash book)') }}">
           <i class="fa fa-usd"></i>
         </a>
-        <a href="{{ route('hotel.stay-view', ['start' => $prevStart->format('Y-m-d')]) }}" class="sv-icon-btn" title="Previous week">&laquo;</a>
+        <a href="{{ route('hotel.stay-view', ['start' => $prevStart->format('Y-m-d')]) }}" class="sv-icon-btn" title="{{ __('Previous week') }}">&laquo;</a>
         <form method="GET" action="{{ route('hotel.stay-view') }}" class="d-inline mb-0">
           <input type="date" class="form-control form-control-sm sv-date-input" name="start"
             value="{{ $start->format('Y-m-d') }}" onchange="this.form.submit()">
         </form>
-        <a href="{{ route('hotel.stay-view', ['start' => $nextStart->format('Y-m-d')]) }}" class="sv-icon-btn" title="Next week">&raquo;</a>
+        <a href="{{ route('hotel.stay-view', ['start' => $nextStart->format('Y-m-d')]) }}" class="sv-icon-btn" title="{{ __('Next week') }}">&raquo;</a>
       </div>
     </div>
 
@@ -872,16 +872,16 @@
           </colgroup>
           <thead>
             <tr>
-              <th>Rooms</th>
+              <th>{{ __('Rooms') }}</th>
               @foreach($grid['dates'] as $date)
                 @php $dateKey = $date->format('Y-m-d'); @endphp
                 <th>
                   <div class="sv-date-head">
-                    {{ $date->format('d M') }}
-                    <small>{{ $date->format('D') }}</small>
+                    {{ $date->translatedFormat('d M') }}
+                    <small>{{ $date->translatedFormat('D') }}</small>
                   </div>
                   @if(($grid['date_header_counts'][$dateKey] ?? 0) > 0)
-                    <span class="sv-date-badge" title="Arrivals">{{ $grid['date_header_counts'][$dateKey] }}</span>
+                    <span class="sv-date-badge" title="{{ __('Arrivals') }}">{{ $grid['date_header_counts'][$dateKey] }}</span>
                   @endif
                 </th>
               @endforeach
@@ -913,7 +913,7 @@
                     <td>
                       @php $typeCount = (int) ($roomType['date_counts'][$dateKey] ?? 0); @endphp
                       @if($typeCount > 0)
-                        <span class="sv-type-day-badge" title="Stays this day">{{ $typeCount }}</span>
+                        <span class="sv-type-day-badge" title="{{ __('Stays this day') }}">{{ $typeCount }}</span>
                       @endif
                     </td>
                   @endforeach
@@ -946,7 +946,7 @@
                           <span>{{ $unit['label'] }}</span>
                           <span class="sv-room-label__status" aria-hidden="true">
                             @if(($unit['status'] ?? '') === \App\Models\HotelRoomUnit::STATUS_MAINTENANCE)
-                              <i class="fa fa-wrench" title="Maintenance"></i>
+                              <i class="fa fa-wrench" title="{{ __('Maintenance') }}"></i>
                             @else
                               <i class="fa fa-ellipsis-h"></i>
                             @endif
@@ -962,14 +962,14 @@
                             $soloCheckout = $status === 'checking-out';
                           @endphp
                           <td class="sv-cell" colspan="{{ $span }}">
-                            <div class="sv-booking is-{{ $status }} @if($soloCheckout) is-checking-out--solo @endif" title="{{ $cell['status_label'] ?? 'Assigned' }} · {{ $cell['channel'] ?? '' }}">
+                            <div class="sv-booking is-{{ $status }} @if($soloCheckout) is-checking-out--solo @endif" title="{{ $cell['status_label'] ?? __('Assigned') }} · {{ $cell['channel'] ?? '' }}">
                               <span class="sv-booking__cap">{{ $guest }}</span>
                               <span class="sv-booking__tail" aria-hidden="true"></span>
                             </div>
                           </td>
                         @elseif(($cell['type'] ?? '') === 'maintenance')
                           <td class="sv-cell sv-cell--maintenance" colspan="{{ $cell['colspan'] ?? 1 }}">
-                            <div class="sv-maintenance-bar">{{ $cell['label'] ?? 'Out of Order' }}</div>
+                            <div class="sv-maintenance-bar">{{ $cell['label'] ?? __('Out of Order') }}</div>
                           </td>
                         @else
                           <td class="sv-cell"></td>
@@ -992,7 +992,7 @@
             <tbody>
               <tr>
                 <td colspan="{{ $grid['dates']->count() + 1 }}" class="text-center text-muted py-4">
-                  No rooms configured. Add rooms under <a href="{{ route('hotel.rooms.index') }}">Rooms</a>.
+                  {{ __('No rooms configured. Add rooms under') }} <a href="{{ route('hotel.rooms.index') }}">{{ __('Rooms') }}</a>.
                 </td>
               </tr>
             </tbody>
@@ -1021,7 +1021,7 @@
               @endphp
               @foreach($summaryRows as $label => $key)
                 <tr class="sv-summary-row">
-                  <th>{{ $label }}</th>
+                  <th>{{ __($label) }}</th>
                   @foreach($grid['date_keys'] as $dateKey)
                     <td>
                       @if($key === 'occupancy')
@@ -1032,7 +1032,7 @@
                         {{ $grid['summary'][$dateKey][$key] ?? 0 }}
                       @endif
                       @if($loop->parent->last && $loop->last)
-                        <button type="button" class="sv-summary-close js-sv-summary-close" title="Close">&times;</button>
+                        <button type="button" class="sv-summary-close js-sv-summary-close" title="{{ __('Close') }}">&times;</button>
                       @endif
                     </td>
                   @endforeach
@@ -1054,7 +1054,7 @@
               <td>
                 <button type="button" class="sv-footer-toggle js-sv-summary-toggle" aria-expanded="false">
                   <span class="sv-footer-toggle__icon"><i class="fa fa-chevron-up"></i></span>
-                  Available Rooms
+                  {{ __('Available Rooms') }}
                 </button>
               </td>
               @foreach($grid['date_keys'] as $dateKey)

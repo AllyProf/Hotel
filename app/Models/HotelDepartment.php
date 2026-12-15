@@ -10,7 +10,11 @@ class HotelDepartment extends Model
 {
     protected $fillable = [
         'hotel_id',
+        'manager_user_id',
         'name',
+        'code',
+        'department_type',
+        'description',
         'contact_person',
         'amount_issued',
         'is_active',
@@ -35,6 +39,11 @@ class HotelDepartment extends Model
     public function staff(): HasMany
     {
         return $this->hasMany(User::class, 'hotel_department_id');
+    }
+
+    public function manager(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'manager_user_id');
     }
 
     public function posCatalogService(): BelongsTo

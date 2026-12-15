@@ -26,8 +26,7 @@
 
   <div class="mt-3">
     <button type="button" class="btn btn-sm btn-outline-secondary js-bar-add-register-item">
-      <i class="fa fa-plus"></i> Add another item
-    </button>
+      <i class="fa fa-plus"></i>{{ __('Add another item') }}</button>
   </div>
 
   @error('items')<div class="text-danger small mt-2">{{ $message }}</div>@enderror

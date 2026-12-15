@@ -27,9 +27,9 @@
         <table class="table table-bordered stores-po-list-table mb-3">
           <thead>
             <tr>
-              <th>Name</th>
-              <th>Qty</th>
-              <th>Comments</th>
+              <th>{{ __('Name') }}</th>
+              <th>{{ __('Qty') }}</th>
+              <th>{{ __('Comments') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -43,7 +43,7 @@
           </tbody>
           <tfoot>
             <tr>
-              <th>Total</th>
+              <th>{{ __('Total') }}</th>
               <th>{{ $viewStoreIndent->items->sum('quantity') }}</th>
               <th></th>
             </tr>
@@ -55,7 +55,7 @@
           </p>
         @endif
         <div class="stores-invoice-detail-actions">
-          <a href="{{ $closeUrl }}" class="btn btn-stores-cancel">Close</a>
+          <a href="{{ $closeUrl }}" class="btn btn-stores-cancel">{{ __('Close') }}</a>
         </div>
       </div>
     </div>

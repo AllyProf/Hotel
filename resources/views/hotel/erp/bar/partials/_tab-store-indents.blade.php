@@ -5,8 +5,7 @@
   $canReceive = auth()->user()?->hasPermission($receiveKey) ?? false;
 @endphp
 
-<p class="text-muted small px-1 mb-3">
-  After the main store <strong>approves</strong> an indent for Bar, receive it here. Quantities are added to <strong>Bar → Stock</strong> (register items with the same name as store master items).
+<p class="text-muted small px-1 mb-3">{{ __('After the main store') }}<strong>{{ __('approves') }}</strong>{{ __('an indent for Bar, receive it here. Quantities are added to') }}<strong>Bar → Stock</strong> (register items with the same name as store master items).
 </p>
 
 <div class="table-responsive">
@@ -14,11 +13,11 @@
     <thead>
       <tr>
         <th>Indent #</th>
-        <th>Date</th>
-        <th>Status</th>
-        <th>Department</th>
-        <th>Items</th>
-        <th class="text-nowrap">Action</th>
+        <th>{{ __('Date') }}</th>
+        <th>{{ __('Status') }}</th>
+        <th>{{ __('Department') }}</th>
+        <th>{{ __('Items') }}</th>
+        <th class="text-nowrap">{{ __('Action') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -39,18 +38,17 @@
                   data-confirm="Receive">Receive</button>
               </form>
             @elseif($indent->isIssued())
-              <span class="text-muted small">Awaiting receive</span>
+              <span class="text-muted small">{{ __('Awaiting receive') }}</span>
             @elseif($indent->isApplied())
-              <span class="text-muted small">Awaiting store approval</span>
+              <span class="text-muted small">{{ __('Awaiting store approval') }}</span>
             @elseif($indent->isReceived())
-              <span class="badge badge-success">Received</span>
+              <span class="badge badge-success">{{ __('Received') }}</span>
             @endif
           </td>
         </tr>
       @empty
         <tr>
-          <td colspan="6" class="text-center text-muted py-4">
-            No store indents for Bar. Create one under <strong>ERP → Stores → Indent</strong> (requester department: Bar), then approve it from the store desk.
+          <td colspan="6" class="text-center text-muted py-4">{{ __('No store indents for Bar. Create one under') }}<strong>ERP → Stores → Indent</strong> (requester department: Bar), then approve it from the store desk.
           </td>
         </tr>
       @endforelse

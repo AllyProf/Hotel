@@ -11,7 +11,7 @@ class EnsurePlatformOwner
     public function handle(Request $request, Closure $next): Response
     {
         if (! $request->user()?->isPlatformOwner()) {
-            abort(403, 'Only the platform owner can access this area.');
+            abort(403, __('Only the platform owner can access this area.'));
         }
 
         return $next($request);

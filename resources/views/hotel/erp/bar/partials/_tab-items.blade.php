@@ -5,9 +5,7 @@
 @endphp
 
 @if($categories->isEmpty() || $packages->isEmpty())
-  <div class="alert alert-warning mb-3 py-2">
-    Set up categories and units in
-    <a href="{{ route('hotel.services.show', $service) }}">menu setup</a>.
+  <div class="alert alert-warning mb-3 py-2">{{ __('Set up categories and units in') }}<a href="{{ route('hotel.services.show', $service) }}">{{ __('menu setup') }}</a>.
   </div>
 @endif
 
@@ -15,13 +13,13 @@
   <table class="table table-hover table-bordered mb-0">
     <thead>
       <tr>
-        <th>Item</th>
-        <th>Category</th>
-        <th>Received by</th>
+        <th>{{ __('Item') }}</th>
+        <th>{{ __('Category') }}</th>
+        <th>{{ __('Received by') }}</th>
         <th>{{ $pieceLabel }} / receive</th>
-        <th>Selling methods</th>
-        <th>Status</th>
-        <th style="width:120px;">Actions</th>
+        <th>{{ __('Selling methods') }}</th>
+        <th>{{ __('Status') }}</th>
+        <th style="width:120px;">{{ __('Actions') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -63,13 +61,13 @@
           </td>
           <td>
             @if($barItem->is_active)
-              <span class="badge badge-success">Active</span>
+              <span class="badge badge-success">{{ __('Active') }}</span>
             @else
-              <span class="badge badge-secondary">Inactive</span>
+              <span class="badge badge-secondary">{{ __('Inactive') }}</span>
             @endif
           </td>
           <td class="text-nowrap">
-            <a href="{{ route('hotel.bar.items.edit', $barItem) }}" class="btn btn-sm btn-primary">Edit</a>
+            <a href="{{ route('hotel.bar.items.edit', $barItem) }}" class="btn btn-sm btn-primary">{{ __('Edit') }}</a>
             <form method="POST" action="{{ route('hotel.bar.items.destroy', $barItem) }}" class="d-inline js-swal-delete">
               @csrf
               @method('DELETE')
@@ -83,8 +81,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="7" class="text-center text-muted py-4">
-            No items yet. <a href="{{ route('hotel.bar.items.create') }}">Register item</a>.
+          <td colspan="7" class="text-center text-muted py-4">{{ __('No items yet.') }}<a href="{{ route('hotel.bar.items.create') }}">{{ __('Register item') }}</a>.
           </td>
         </tr>
       @endforelse

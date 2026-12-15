@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Booking '.$booking->booking_id)
+@section('title', __('Booking').' '.$booking->booking_id)
 
 @push('styles')
   <style>
@@ -156,11 +156,11 @@
     }
 
     .rs-table thead th {
-      background: var(--rs-brand);
-      color: #fff;
+      background: var(--rs-brand) !important;
+      color: #fff !important;
       font-size: 12px;
       font-weight: 700;
-      border-color: var(--rs-brand-dark);
+      border-color: var(--rs-brand-dark) !important;
       white-space: nowrap;
     }
 
@@ -282,8 +282,8 @@
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.reservations.index') }}">Reservations</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.reservations.index') }}">{{ __('Reservations') }}</a></li>
       <li class="breadcrumb-item">{{ $booking->booking_id }}</li>
     </ul>
   </div>
@@ -291,13 +291,13 @@
   @if(session('error'))
     <div class="alert alert-danger alert-dismissible fade show" role="alert">
       <i class="fa fa-exclamation-circle mr-1"></i> {{ session('error') }}
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
     </div>
   @endif
   @if(session('success'))
     <div class="alert alert-success alert-dismissible fade show" role="alert">
       <i class="fa fa-check-circle mr-1"></i> {{ session('success') }}
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
     </div>
   @endif
   @if($errors->any())
@@ -307,7 +307,7 @@
           <li>{{ $error }}</li>
         @endforeach
       </ul>
-      <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+      <button type="button" class="close" data-dismiss="alert" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
     </div>
   @endif
 
@@ -339,6 +339,17 @@
         <div class="rs-stat__label">Amount</div>
         <div class="rs-stat__value">{{ $booking->priceLabel() }}</div>
         <div class="rs-stat__sub">
+          @php
+            $bePayload = is_array($booking->payload['booking_engine'] ?? null) ? $booking->payload['booking_engine'] : [];
+            $promoCode = trim((string) ($bePayload['coupon_code'] ?? ''));
+          @endphp
+          @if($promoCode !== '')
+            Promo: {{ $promoCode }}
+            @if(isset($bePayload['coupon_discount_amount']))
+              (−{{ number_format((float) $bePayload['coupon_discount_amount'], 2) }} {{ $booking->currency }})
+            @endif
+            ·
+          @endif
           @if($booking->balanceDue() > 0.009)
             Balance: {{ $booking->balanceLabel() }}
           @else
@@ -363,10 +374,10 @@
                 <span class="badge {{ $statusBadge }}">{{ $booking->statusLabel() }}</span>
                 <span class="badge {{ $booking->pmsStatusBadgeClass() }}">{{ $booking->pmsStatusLabel() }}</span>
                 @if($booking->isArrivalToday())
-                  <span class="badge badge-success">Arrival today</span>
+                  <span class="badge badge-success">{{ __('Arrival today') }}</span>
                 @endif
                 @if($booking->isCheckoutToday())
-                  <span class="badge badge-warning">Checkout today</span>
+                  <span class="badge badge-warning">{{ __('Checkout today') }}</span>
                 @endif
               </div>
             </div>
@@ -376,14 +387,14 @@
           </div>
 
           @if($canManageStay)
-            <p class="text-muted mb-3">Adjust check-in or check-out. Availability is checked against other bookings before saving.</p>
+            <p class="text-muted mb-3">{{ __('Adjust check-in or check-out. Availability is checked against other bookings before saving.') }}</p>
 
             <form method="POST" action="{{ route('hotel.reservations.update-stay', $booking) }}" id="rdStayForm">
               @csrf
               <div class="row">
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label class="control-label">Check-in</label>
+                    <label class="control-label">{{ __('Check-in') }}</label>
                     <label class="rs-date-field w-100 mb-0 @if($booking->isCheckedIn()) is-readonly @endif">
                       <span class="rs-date-field__icon"><i class="fa fa-calendar"></i></span>
                       <input type="date" class="rd-stay-date @error('checkin') is-invalid @enderror" name="checkin"
@@ -399,7 +410,7 @@
                 </div>
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label class="control-label">Check-out</label>
+                    <label class="control-label">{{ __('Check-out') }}</label>
                     <label class="rs-date-field w-100 mb-0">
                       <span class="rs-date-field__icon"><i class="fa fa-calendar"></i></span>
                       <input type="date" class="rd-stay-date @error('checkout') is-invalid @enderror" name="checkout"
@@ -415,7 +426,7 @@
               <div class="form-group">
                 <label class="control-label">Reason for change <span class="text-danger">*</span></label>
                 <select class="form-control @error('reason') is-invalid @enderror" name="reason" id="rdStayReason" required>
-                  <option value="">Select reason…</option>
+                  <option value="">{{ __('Select reason…') }}</option>
                   @foreach(['Guest requested extension', 'Guest requested early departure', 'Guest requested date change', 'Room maintenance issue', 'Overbooking correction', 'Company / group adjustment', 'Other'] as $reasonOption)
                     <option value="{{ $reasonOption }}" @selected(old('reason') === $reasonOption)>{{ $reasonOption }}</option>
                   @endforeach
@@ -444,7 +455,7 @@
 
               <div class="rs-resend-wrap @if(old('resend_invoice')) is-visible @endif" id="rdResendInvoiceWrap">
                 <div class="form-group mb-0">
-                  <label class="control-label">Invoice email</label>
+                  <label class="control-label">{{ __('Invoice email') }}</label>
                   <input type="email" class="form-control @error('resend_invoice_email') is-invalid @enderror"
                     name="resend_invoice_email" id="rdResendInvoiceEmail"
                     value="{{ old('resend_invoice_email', $defaultInvoiceEmail) }}" placeholder="guest@example.com">
@@ -467,10 +478,10 @@
                   <table class="table table-sm table-bordered table-hover mb-0">
                     <thead>
                       <tr>
-                        <th>When</th>
-                        <th>Dates</th>
-                        <th>Reason</th>
-                        <th>By</th>
+                        <th>{{ __('When') }}</th>
+                        <th>{{ __('Dates') }}</th>
+                        <th>{{ __('Reason') }}</th>
+                        <th>{{ __('By') }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -516,13 +527,13 @@
                 on {{ $booking->invoiceSentAtLabel() }}.
               </div>
             @else
-              <p class="text-muted">Invoice has not been sent yet. Enter the company or guest email below.</p>
+              <p class="text-muted">{{ __('Invoice has not been sent yet. Enter the company or guest email below.') }}</p>
             @endif
 
             <form method="POST" action="{{ route('hotel.reservations.send-invoice', $booking) }}">
               @csrf
               <div class="form-group">
-                <label class="control-label">Invoice email</label>
+                <label class="control-label">{{ __('Invoice email') }}</label>
                 <input type="email" class="form-control @error('invoice_email') is-invalid @enderror" name="invoice_email"
                   value="{{ old('invoice_email', $defaultInvoiceEmail) }}" placeholder="company@example.com" required>
               </div>
@@ -539,9 +550,9 @@
                   <table class="table table-sm table-bordered table-hover mb-0">
                     <thead>
                       <tr>
-                        <th>When</th>
-                        <th>Email</th>
-                        <th>By</th>
+                        <th>{{ __('When') }}</th>
+                        <th>{{ __('Email') }}</th>
+                        <th>{{ __('By') }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -610,13 +621,13 @@
               <table class="table table-hover table-bordered rs-table mb-0">
                 <thead>
                   <tr>
-                    <th>Room</th>
-                    <th>Rate plan</th>
-                    <th>Meal plan</th>
-                    <th># Rooms</th>
-                    <th>Adults</th>
-                    <th>Children</th>
-                    <th>Daily rate</th>
+                    <th>{{ __('Room') }}</th>
+                    <th>{{ __('Rate plan') }}</th>
+                    <th>{{ __('Meal plan') }}</th>
+                    <th>{{ __('# Rooms') }}</th>
+                    <th>{{ __('Adults') }}</th>
+                    <th>{{ __('Children') }}</th>
+                    <th>{{ __('Daily rate') }}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -876,8 +887,13 @@
         });
 
         function showStayWarning(title, text) {
-          if (typeof swal === 'function') {
-            swal(title, text, 'warning');
+          if (window.AppAlerts && typeof AppAlerts.toast === 'object') {
+            AppAlerts.toast.warning(title, text);
+            return;
+          }
+
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({ title: title, text: text, icon: 'warning' });
             return;
           }
 
@@ -918,6 +934,11 @@
 
           event.preventDefault();
 
+          if (typeof stayForm.checkValidity === 'function' && !stayForm.checkValidity()) {
+            stayForm.reportValidity();
+            return;
+          }
+
           var checkin = checkinInput.value;
           var checkout = checkoutInput.value;
           var datesChanged = checkin !== originalCheckin || checkout !== originalCheckout;
@@ -939,28 +960,41 @@
 
           var confirmText = buildStayConfirmText(checkin, checkout);
 
-          if (typeof swal === 'function') {
-            swal({
+          function submitStayForm() {
+            staySubmitConfirmed = true;
+            stayForm.submit();
+          }
+
+          if (window.AppAlerts && typeof AppAlerts.confirm === 'function') {
+            AppAlerts.confirm({
               title: 'Save stay dates?',
               text: confirmText,
               type: 'warning',
+              confirmText: 'Yes, save',
+              cancelText: 'Cancel',
+            }, submitStayForm);
+            return;
+          }
+
+          if (typeof Swal !== 'undefined') {
+            Swal.fire({
+              title: 'Save stay dates?',
+              text: confirmText,
+              icon: 'warning',
               showCancelButton: true,
               confirmButtonText: 'Yes, save',
               cancelButtonText: 'Cancel',
               confirmButtonColor: '#940000',
-            }, function (confirmed) {
-              if (confirmed) {
-                staySubmitConfirmed = true;
-                stayForm.submit();
+            }).then(function (result) {
+              if (result.isConfirmed) {
+                submitStayForm();
               }
             });
-
             return;
           }
 
           if (window.confirm('Save stay date changes?\n\n' + confirmText)) {
-            staySubmitConfirmed = true;
-            stayForm.submit();
+            submitStayForm();
           }
         });
 

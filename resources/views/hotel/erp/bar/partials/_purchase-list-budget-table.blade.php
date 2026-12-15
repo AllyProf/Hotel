@@ -6,12 +6,12 @@
     <thead>
       <tr>
         <th>#</th>
-        <th>Item</th>
-        <th class="text-right">Qty</th>
-        <th>Unit</th>
-        <th class="text-right">Expected price</th>
-        <th class="text-right">Line total</th>
-        <th>Notes</th>
+        <th>{{ __('Item') }}</th>
+        <th class="text-right">{{ __('Qty') }}</th>
+        <th>{{ __('Unit') }}</th>
+        <th class="text-right">{{ __('Expected price') }}</th>
+        <th class="text-right">{{ __('Line total') }}</th>
+        <th>{{ __('Notes') }}</th>
       </tr>
     </thead>
     <tbody>

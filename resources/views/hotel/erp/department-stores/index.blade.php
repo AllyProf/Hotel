@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Department Stores')
+@section('title', __($ui['title'] ?? 'Department Stores'))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
@@ -9,12 +9,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-inbox"></i> ERP <small class="text-muted">{{ $ui['title'] ?? 'Department Stores' }}</small></h1>
+      <h1><i class="fa fa-inbox"></i>{{ __('ERP') }}<small class="text-muted">{{ __($ui['title'] ?? 'Department Stores') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Department Stores' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __($ui['title'] ?? 'Department Stores') }}</li>
     </ul>
   </div>
 
@@ -33,7 +33,7 @@
             @foreach($ui['tabs'] ?? [] as $key => $label)
               <li class="nav-item">
                 <a class="nav-link {{ $tab === $key ? 'active' : '' }}"
-                  href="{{ route('hotel.department-stores.index', ['tab' => $key]) }}">{{ $label }}
+                  href="{{ route('hotel.department-stores.index', ['tab' => $key]) }}">{{ __($label) }}
                   @if($key === 'store-requests' && ($deptStoreRequestAwaitingReceiveCount ?? 0) > 0)
                     <span class="badge badge-warning ml-1">{{ $deptStoreRequestAwaitingReceiveCount }}</span>
                   @endif

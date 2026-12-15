@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelCompany;
@@ -12,15 +13,20 @@ use InvalidArgumentException;
 
 class CheckOutService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private FrontDeskService $frontDesk,
         private PaymentGatewayDataService $payments,
+        private FolioLedgerService $ledger,
+        private CityLedgerService $cityLedger,
+        private CashierShiftService $cashierShifts,
     ) {}
 
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.check_out', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.check_out', []));
     }
 
     /** @return list<string> */
@@ -70,7 +76,7 @@ class CheckOutService
 
     public function paymentProviderLabel(string $paymentMode): string
     {
-        return str_contains(strtolower($paymentMode), 'bank') ? 'Bank' : 'Mobile Payment Provider';
+        return str_contains(strtolower($paymentMode), 'bank') ? __('Bank') : __('Mobile Payment Provider');
     }
 
     public function paymentReferenceRequired(Hotel $hotel): bool
@@ -180,6 +186,10 @@ class CheckOutService
             throw new InvalidArgumentException('Payment amount must be greater than zero.');
         }
 
+        if ($hotel->hasCapability('pms.shift_handover') && ! $this->cashierShifts->currentOpen($hotel)) {
+            throw new InvalidArgumentException(__('Open a cashier shift before recording desk payments.'));
+        }
+
         $providerOptions = $this->paymentProviderOptions($hotel, $paymentMode);
         $paymentProvider = trim((string) ($paymentProvider ?? ''));
         $paymentReference = trim((string) ($paymentReference ?? ''));
@@ -251,7 +261,37 @@ class CheckOutService
             'payload' => $payload,
         ]);
 
-        return $reservation->fresh(['roomUnit']);
+        $fresh = $reservation->fresh(['roomUnit']);
+        $this->ledger->postPayment(
+            $hotel,
+            $fresh,
+            $amount,
+            'checkout_payment',
+            __('Checkout payment via :mode', ['mode' => $paymentMode]),
+            auth()->user(),
+            [
+                'mode' => $paymentMode,
+                'provider' => $paymentProvider !== '' ? $paymentProvider : null,
+                'reference' => $paymentReference !== '' ? $paymentReference : null,
+                'company_id' => $company?->id,
+            ],
+        );
+
+        // Bill-to-company → city ledger AR (Enterprise)
+        if ($company !== null) {
+            $this->cityLedger->postCharge(
+                $hotel,
+                $company,
+                $amount,
+                $fresh,
+                __('Bill to company via checkout'),
+                $fresh->booking_id,
+                auth()->user(),
+                ['payment_mode' => $paymentMode],
+            );
+        }
+
+        return $fresh;
     }
 
     public function sendPaymentLink(
@@ -343,7 +383,21 @@ class CheckOutService
 
         $reservation->update($updates);
 
-        app(RoomViewService::class)->markUnitsDirty($hotel, $reservation->assignedRoomUnitIds());
+        if ($lateFee > 0.009) {
+            $this->ledger->postCharge(
+                $hotel,
+                $reservation->fresh(),
+                $lateFee,
+                'late_checkout',
+                __('Late checkout fee'),
+                null,
+                auth()->user(),
+            );
+        }
+
+        $unitIds = $reservation->assignedRoomUnitIds();
+        app(RoomViewService::class)->markUnitsDirty($hotel, $unitIds);
+        app(\App\Services\Ops\OpsIntegrationService::class)->afterCheckout($hotel, $unitIds);
 
         return $reservation->fresh(['roomUnit']);
     }

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Laundry')
+@section('title', $ui['title'] ?? __('Laundry'))
 
 @push('styles')
   @include('hotel.pms.services.partials._card-styles')
@@ -12,7 +12,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 18px 20px;
-      border-bottom: 3px solid var(--sv-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .sv-header h3 {
@@ -72,13 +72,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-shirtsinbulk"></i> {{ $ui['title'] ?? 'Laundry' }}</h1>
-      <p>Tickets and desk — currency from laundry service settings</p>
+      <h1><i class="fa fa-shirtsinbulk"></i> {{ $ui['title'] ?? __('Laundry') }}</h1>
+      <p>{{ __('Tickets and desk — currency from laundry service settings') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Laundry' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Laundry') }}</li>
     </ul>
   </div>
 
@@ -93,9 +93,9 @@
         @endif
 
         <div class="sv-header">
-          <h3>{{ $ui['title'] ?? 'Laundry' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Laundry') }}</h3>
           <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('hotel.services.show', $service) }}" class="btn btn-sv-edit" style="width:auto;padding:6px 14px;">Manage prices</a>
+            <a href="{{ route('hotel.services.show', $service) }}" class="btn btn-sv-edit" style="width:auto;padding:6px 14px;">{{ __('Manage prices') }}</a>
             <a href="{{ route('hotel.laundry.create') }}" class="btn btn-sv" style="width:auto;padding:8px 18px;">
               <i class="fa fa-plus"></i> New ticket
             </a>
@@ -130,13 +130,13 @@
             <table class="table table-hover table-bordered mb-0 ld-table">
               <thead>
                 <tr>
-                  <th>Ticket</th>
-                  <th>Room</th>
-                  <th>Guest</th>
-                  <th>Status</th>
-                  <th>Express</th>
-                  <th>Total</th>
-                  <th>Received</th>
+                  <th>{{ __('Ticket') }}</th>
+                  <th>{{ __('Room') }}</th>
+                  <th>{{ __('Guest') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  <th>{{ __('Express') }}</th>
+                  <th>{{ __('Total') }}</th>
+                  <th>{{ __('Received') }}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -155,11 +155,11 @@
                         <form method="POST" action="{{ route('hotel.laundry.update-status', $order) }}" class="d-inline">
                           @csrf
                           <input type="hidden" name="status" value="delivered">
-                          <button type="submit" class="btn btn-sm btn-sv" style="width:auto;padding:4px 10px;">Done</button>
+                          <button type="submit" class="btn btn-sm btn-sv" style="width:auto;padding:4px 10px;">{{ __('Done') }}</button>
                         </form>
                       @endif
-                      <a href="{{ route('hotel.laundry.print', $order) }}" class="btn btn-sm btn-light border" style="width:auto;padding:4px 8px;" target="_blank" rel="noopener" title="Print bill"><i class="fa fa-print"></i></a>
-                      <a href="{{ route('hotel.laundry.show', $order) }}" class="btn btn-sm btn-sv-edit" style="width:auto;padding:4px 10px;">View</a>
+                      <a href="{{ route('hotel.laundry.print', $order) }}" class="btn btn-sm btn-light border" style="width:auto;padding:4px 8px;" target="_blank" rel="noopener" title="{{ __('Print bill') }}"><i class="fa fa-print"></i></a>
+                      <a href="{{ route('hotel.laundry.show', $order) }}" class="btn btn-sm btn-sv-edit" style="width:auto;padding:4px 10px;">{{ __('View') }}</a>
                     </td>
                   </tr>
                 @empty

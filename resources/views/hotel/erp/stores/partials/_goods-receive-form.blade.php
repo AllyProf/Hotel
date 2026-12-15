@@ -28,8 +28,7 @@
     @endif
   </p>
 @else
-  <p class="text-muted small mb-3">
-    Check each line: mark <strong>All received</strong>, <strong>Partial (few received)</strong>, or <strong>Missing</strong>, then submit.
+  <p class="text-muted small mb-3">{{ __('Check each line: mark') }}<strong>{{ __('All received') }}</strong>, <strong>{{ __('Partial (few received)') }}</strong>, or <strong>{{ __('Missing') }}</strong>, then submit.
   </p>
 @endif
 
@@ -46,11 +45,11 @@
     <table class="table table-bordered stores-po-list-table stores-goods-receive-table mb-0">
       <thead>
         <tr>
-          <th>Name</th>
-          <th class="text-right">Ordered</th>
-          <th style="min-width:100px">Received</th>
-          <th style="min-width:160px">Status</th>
-          <th>Notes</th>
+          <th>{{ __('Name') }}</th>
+          <th class="text-right">{{ __('Ordered') }}</th>
+          <th style="min-width:100px">{{ __('Received') }}</th>
+          <th style="min-width:160px">{{ __('Status') }}</th>
+          <th>{{ __('Notes') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -80,7 +79,7 @@
               @else
                 <select name="lines[{{ $line->id }}][receive_status]" class="form-control form-control-sm js-stores-gr-status" required>
                   @foreach($receiveStatuses as $key => $label)
-                    <option value="{{ $key }}" @selected($defaultStatus === $key)>{{ $label }}</option>
+                    <option value="{{ $key }}" @selected($defaultStatus === $key)>{{ __($label) }}</option>
                   @endforeach
                 </select>
               @endif
@@ -91,7 +90,7 @@
               @else
                 <input type="text" name="lines[{{ $line->id }}][receive_notes]"
                   class="form-control form-control-sm" maxlength="500"
-                  placeholder="Optional" value="{{ $defaultNotes }}">
+                  placeholder="{{ __('Optional') }}" value="{{ $defaultNotes }}">
               @endif
             </td>
           </tr>
@@ -101,18 +100,18 @@
   </div>
 
   <div class="form-group mt-3">
-    <label class="control-label" for="storesGrHeaderNotes">Remarks</label>
+    <label class="control-label" for="storesGrHeaderNotes">{{ __('Remarks') }}</label>
     @if($readOnly)
       <p class="mb-0">{{ $goodsReceiveOrder->goods_receive_notes ?: '—' }}</p>
     @else
       <textarea name="goods_receive_notes" id="storesGrHeaderNotes" class="form-control" rows="2" maxlength="2000"
-        placeholder="Optional notes for this delivery">{{ old('goods_receive_notes', $goodsReceiveOrder->goods_receive_notes) }}</textarea>
+        placeholder="{{ __('Optional notes for this delivery') }}">{{ old('goods_receive_notes', $goodsReceiveOrder->goods_receive_notes) }}</textarea>
     @endif
   </div>
 
   <div class="stores-invoice-detail-actions d-flex flex-wrap gap-2">
     @if(! $readOnly && ($storePoPermissions['invoice'] ?? false))
-      <button type="submit" class="btn btn-stores-outline">Complete receive</button>
+      <button type="submit" class="btn btn-stores-outline">{{ __('Complete receive') }}</button>
     @endif
     @if(isset($cancelUrl))
       <a href="{{ $cancelUrl }}" class="btn btn-stores-cancel">{{ $readOnly ? 'Back' : 'Cancel' }}</a>

@@ -8,7 +8,8 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class HotelSetting extends Model
 {
     protected $fillable = [
-        'hotel_id', 'pms', 'be', 'rateplan', 'whatsapp', 'laundry', 'reservation', 'hr', 'bar',
+        'hotel_id', 'pms', 'be', 'rateplan', 'whatsapp', 'laundry', 'reservation',
+        'operations', 'guest', 'hr', 'bar',
         'hk_procurement', 'laundry_procurement', 'reception_procurement',
         'integrations', 'custom_amenities',
     ];
@@ -22,6 +23,8 @@ class HotelSetting extends Model
             'whatsapp' => 'array',
             'laundry' => 'array',
             'reservation' => 'array',
+            'operations' => 'array',
+            'guest' => 'array',
             'hr' => 'array',
             'bar' => 'array',
             'hk_procurement' => 'array',

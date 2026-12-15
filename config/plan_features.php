@@ -14,4 +14,5 @@ return [
     'hr_employee_management_system' => 'HR & Employee Management System',
     'crm_leads_management_system' => 'CRM & Leads Management System',
     'banquets_management_system' => 'Banquets Management System',
+    'physical_security_management' => 'Physical Security Management',
 ];

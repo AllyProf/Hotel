@@ -17,7 +17,7 @@
     @if(!empty($planId))
       <input type="hidden" name="rateplans[{{ $index }}][id]" value="{{ $planId }}">
     @endif
-    <button type="button" class="btn btn-outline-danger btn-sm rateplan-remove-row" title="Remove"><i class="fa fa-minus"></i></button>
+    <button type="button" class="btn btn-outline-danger btn-sm rateplan-remove-row" title="{{ __('Remove') }}"><i class="fa fa-minus"></i></button>
   </td>
   <td>
     <select class="form-control form-control-sm" name="rateplans[{{ $index }}][hotel_room_id]" required>

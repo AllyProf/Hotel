@@ -9,7 +9,7 @@
   $consumptionIndexRoute = $consumptionIndexRoute ?? route('hotel.stores.index');
   $consumptionIndexTab = $consumptionIndexTab ?? 'consumption';
   $consumptionCreateButtonLabel = $consumptionCreateButtonLabel ?? 'Create';
-  $consumptionEmptyMessage = $consumptionEmptyMessage ?? 'No consumption records in this period. Click <strong>Create</strong> to record items used by a department.';
+  $consumptionEmptyMessage = $consumptionEmptyMessage ?? 'No consumption records in this period. Click <strong>{{ __('Create') }}</strong> to record items used by a department.';
   $consumptionHideDeptStockSection = $consumptionHideDeptStockSection ?? false;
   $consumptionDeptFilterParam = $consumptionDeptFilterParam ?? 'department_id';
   $consumptionShowRoomDistribution = $consumptionShowRoomDistribution ?? false;
@@ -25,17 +25,17 @@
   <div class="stores-po-filter-row">
     <div class="stores-filter-fields">
       <div class="stores-filter-field">
-        <label class="control-label" for="storesConsumptionFrom">Start Date :</label>
+        <label class="control-label" for="storesConsumptionFrom">{{ __('Start Date :') }}</label>
         <input type="date" name="po_from" id="storesConsumptionFrom" class="form-control" value="{{ $poFrom }}" onchange="this.form.submit()">
       </div>
       <div class="stores-filter-field">
-        <label class="control-label" for="storesConsumptionTo">End Date :</label>
+        <label class="control-label" for="storesConsumptionTo">{{ __('End Date :') }}</label>
         <input type="date" name="po_to" id="storesConsumptionTo" class="form-control" value="{{ $poTo }}" onchange="this.form.submit()">
       </div>
       <div class="stores-filter-field stores-filter-field--status">
-        <label class="control-label" for="storesConsumptionDeptFilter">Department :</label>
+        <label class="control-label" for="storesConsumptionDeptFilter">{{ __('Department :') }}</label>
         <select name="{{ $consumptionDeptFilterParam }}" id="storesConsumptionDeptFilter" class="form-control" onchange="this.form.submit()">
-          <option value="0">All</option>
+          <option value="0">{{ __('All') }}</option>
           @foreach($consumptionDepartments ?? [] as $dept)
             <option value="{{ $dept->id }}" @selected($consumptionDeptFilter === $dept->id)>{{ $dept->name }}</option>
           @endforeach
@@ -49,7 +49,7 @@
           {{ $consumptionCreateButtonLabel }}
         </button>
       @endif
-      <input type="search" name="po_search" class="form-control stores-po-inline-search @if(! $storeConsumptionPermissions['create']) stores-po-inline-search--solo @endif" placeholder="Search…" value="{{ $poSearch }}">
+      <input type="search" name="po_search" class="form-control stores-po-inline-search @if(! $storeConsumptionPermissions['create']) stores-po-inline-search--solo @endif" placeholder="{{ __('Search…') }}" value="{{ $poSearch }}">
     </div>
   </div>
 </form>
@@ -59,12 +59,12 @@
     <thead>
       <tr>
         <th>Consumption #</th>
-        <th>Date</th>
-        <th>Department</th>
+        <th>{{ __('Date') }}</th>
+        <th>{{ __('Department') }}</th>
         @if($consumptionShowRoomDistribution)
-          <th>Room(s)</th>
+          <th>{{ __('Room(s)') }}</th>
         @endif
-        <th>Items</th>
+        <th>{{ __('Items') }}</th>
         <th style="width:48px"></th>
       </tr>
     </thead>
@@ -101,7 +101,7 @@
             @endif
           </td>
           <td class="text-center">
-            <a href="#" class="stores-icon-btn text-info js-consumption-view" data-consumption-id="{{ $con->id }}" title="View details"><i class="fa fa-eye"></i></a>
+            <a href="#" class="stores-icon-btn text-info js-consumption-view" data-consumption-id="{{ $con->id }}" title="{{ __('View details') }}"><i class="fa fa-eye"></i></a>
           </td>
         </tr>
       @empty
@@ -118,18 +118,18 @@
 @endif
 
 @if(! $consumptionHideDeptStockSection)
-  <h6 class="px-3 pt-3 mb-2 font-weight-bold">Department stock on hand</h6>
-  <p class="px-3 text-muted small mb-2">Updated when indents are received and when consumption is recorded.</p>
+  <h6 class="px-3 pt-3 mb-2 font-weight-bold">{{ __('Department stock on hand') }}</h6>
+  <p class="px-3 text-muted small mb-2">{{ __('Updated when indents are received and when consumption is recorded.') }}</p>
 
   <div class="stores-table-wrap table-responsive px-3 pb-3">
     <table class="table table-bordered table-hover stores-master-table mb-0">
       <thead>
         <tr>
-          <th>Department</th>
-          <th>Item</th>
-          <th>Category</th>
-          <th class="text-right">Quantity</th>
-          <th>Unit</th>
+          <th>{{ __('Department') }}</th>
+          <th>{{ __('Item') }}</th>
+          <th>{{ __('Category') }}</th>
+          <th class="text-right">{{ __('Quantity') }}</th>
+          <th>{{ __('Unit') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -149,7 +149,7 @@
           </tr>
         @empty
           <tr>
-            <td colspan="5" class="text-center text-muted py-4">No department stock. Receive a store request first.</td>
+            <td colspan="5" class="text-center text-muted py-4">{{ __('No department stock. Receive a store request first.') }}</td>
           </tr>
         @endforelse
       </tbody>

@@ -40,6 +40,10 @@ class HotelPosOrder extends Model
         'billed_at',
         'created_by_user_id',
         'waiter_user_id',
+        'kitchen_status',
+        'kitchen_accepted_at',
+        'kitchen_ready_at',
+        'kitchen_station_user_id',
     ];
 
     protected function casts(): array
@@ -56,6 +60,8 @@ class HotelPosOrder extends Model
             'stock_deducted' => 'boolean',
             'ordered_at' => 'datetime',
             'billed_at' => 'datetime',
+            'kitchen_accepted_at' => 'datetime',
+            'kitchen_ready_at' => 'datetime',
         ];
     }
 

@@ -1,8 +1,8 @@
 <div class="ac-toolbar">
-  <button type="button" class="btn btn-ac-outline" data-toggle="modal" data-target="#acAddCompanyModal">Add Company</button>
+  <button type="button" class="btn btn-ac-outline" data-toggle="modal" data-target="#acAddCompanyModal">{{ __('Add Company') }}</button>
   <form method="GET" action="{{ route('hotel.accounts.index') }}" class="ac-search d-flex">
     <input type="hidden" name="tab" value="receivables">
-    <input class="form-control" type="search" name="search" value="{{ $filters['search'] }}" placeholder="Search...">
+    <input class="form-control" type="search" name="search" value="{{ $filters['search'] }}" placeholder="{{ __('Search...') }}">
   </form>
 </div>
 
@@ -51,6 +51,6 @@
       <div class="mt-3">{{ $receivables->links() }}</div>
     @endif
   @else
-    <div class="ac-empty">No data found</div>
+    <div class="ac-empty">{{ __('No data found') }}</div>
   @endif
 </div>

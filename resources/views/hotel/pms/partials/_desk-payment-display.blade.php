@@ -4,7 +4,7 @@
   $paid = (float) ($record->amount_paid ?? 0);
 @endphp
 @if($isWalkIn && $total > 0.009 && ($record->payment_mode || $paid > 0))
-  <tr><th>Walk-in payment</th><td>
+  <tr><th>{{ __('Walk-in payment') }}</th><td>
     <strong>{{ $record->payment_mode ?? '—' }}</strong>
     @if($record->payment_provider)
       · {{ $record->payment_provider }}

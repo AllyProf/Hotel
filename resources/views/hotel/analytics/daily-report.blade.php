@@ -29,7 +29,7 @@
       align-items: flex-end;
       gap: 12px;
       padding: 14px 20px 16px;
-      border-bottom: 3px solid var(--dr-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .dr-field label {
@@ -85,11 +85,17 @@
       font-weight: 500;
     }
 
-    .dr-section td {
+    .dr-section td,
+    .dr-section th {
       background: #f5f5f5;
       font-weight: 700;
       text-align: left;
       color: #333;
+    }
+
+    .dr-section-heading {
+      font-size: 13px;
+      letter-spacing: 0.01em;
     }
 
     .dr-table tbody td:first-child {
@@ -124,7 +130,7 @@
     <form method="GET" action="{{ route('hotel.analytics.daily-report') }}" id="drFilterForm">
       <div class="dr-toolbar">
         <div class="dr-field">
-          <label for="report_date">Report Date</label>
+          <label for="report_date">{{ __('Report Date') }}</label>
           <input
             type="date"
             name="report_date"
@@ -150,11 +156,11 @@
         </thead>
         <tbody>
           <tr class="dr-section">
-            <td colspan="5">Daily Performance</td>
+            <th colspan="5" scope="colgroup" class="dr-section-heading">{{ __('Daily Performance') }}</th>
           </tr>
           @foreach ($report['performance'] ?? [] as $row)
             <tr>
-              <td>{{ $row['label'] }}</td>
+              <td>{{ __($row['label']) }}</td>
               <td colspan="2">
                 {{ $row['day'] }}
                 @if(! empty($row['day_native']))
@@ -171,18 +177,18 @@
           @endforeach
 
           <tr class="dr-section">
-            <td colspan="5">Source of Business</td>
+            <th colspan="5" scope="colgroup" class="dr-section-heading">{{ __('Source of Business') }}</th>
           </tr>
           <tr>
             <td>&nbsp;</td>
-            <th class="dr-th-sub">Rooms</th>
-            <th class="dr-th-sub">Revenue</th>
-            <th class="dr-th-sub">Rooms</th>
-            <th class="dr-th-sub">Revenue</th>
+            <th class="dr-th-sub">{{ __('Rooms') }}</th>
+            <th class="dr-th-sub">{{ __('Revenue') }}</th>
+            <th class="dr-th-sub">{{ __('Rooms') }}</th>
+            <th class="dr-th-sub">{{ __('Revenue') }}</th>
           </tr>
           @forelse ($report['sources'] ?? [] as $row)
             <tr @class(['dr-total' => ! empty($row['is_total']) || ($row['label'] ?? '') === 'Total'])>
-              <td>{{ $row['label'] }}</td>
+              <td>{{ __($row['label']) }}</td>
               <td>{{ $row['day_rooms'] }}</td>
               <td>
                 {{ $row['day_revenue'] }}
@@ -200,24 +206,24 @@
             </tr>
           @empty
             <tr>
-              <td colspan="5" class="text-muted">No occupied rooms for this date.</td>
+              <td colspan="5" class="text-muted">{{ __('No occupied rooms for this date.') }}</td>
             </tr>
           @endforelse
 
           @if(! empty($report['services'] ?? []))
             <tr class="dr-section">
-              <td colspan="5">PMS Services</td>
+              <th colspan="5" scope="colgroup" class="dr-section-heading">{{ __('PMS Services') }}</th>
             </tr>
             <tr>
               <td>&nbsp;</td>
-              <th class="dr-th-sub">Transactions</th>
-              <th class="dr-th-sub">Revenue</th>
-              <th class="dr-th-sub">Transactions</th>
-              <th class="dr-th-sub">Revenue</th>
+              <th class="dr-th-sub">{{ __('Transactions') }}</th>
+              <th class="dr-th-sub">{{ __('Revenue') }}</th>
+              <th class="dr-th-sub">{{ __('Transactions') }}</th>
+              <th class="dr-th-sub">{{ __('Revenue') }}</th>
             </tr>
             @foreach ($report['services'] as $row)
               <tr @class(['dr-total' => ! empty($row['is_total'])])>
-                <td>{{ $row['label'] }}</td>
+                <td>{{ __($row['label']) }}</td>
                 <td>{{ $row['day_count'] }}</td>
                 <td>
                   {{ $row['day_revenue'] }}

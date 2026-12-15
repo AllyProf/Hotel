@@ -7,15 +7,15 @@
   <table class="table table-hover table-bordered">
     <thead>
       <tr>
-        <th>Room</th>
-        <th>Title</th>
-        <th>Category</th>
-        <th>Priority</th>
-        <th>Status</th>
-        <th>Blocks room</th>
-        <th>Assigned</th>
-        <th>Opened</th>
-        <th>Actions</th>
+        <th>{{ __('Room') }}</th>
+        <th>{{ __('Title') }}</th>
+        <th>{{ __('Category') }}</th>
+        <th>{{ __('Priority') }}</th>
+        <th>{{ __('Status') }}</th>
+        <th>{{ __('Blocks room') }}</th>
+        <th>{{ __('Assigned') }}</th>
+        <th>{{ __('Opened') }}</th>
+        <th>{{ __('Actions') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -37,10 +37,10 @@
                 @csrf
                 <select name="status" class="form-control form-control-sm mr-2 mb-2 mb-sm-0">
                   @foreach($statuses as $value => $label)
-                    <option value="{{ $value }}" {{ $order->status === $value ? 'selected' : '' }}>{{ $label }}</option>
+                    <option value="{{ $value }}" {{ $order->status === $value ? 'selected' : '' }}>{{ __($label) }}</option>
                   @endforeach
                 </select>
-                <button type="submit" class="btn btn-sm btn-primary mb-2 mb-sm-0">Update</button>
+                <button type="submit" class="btn btn-sm btn-primary mb-2 mb-sm-0">{{ __('Update') }}</button>
               </form>
             @else
               <span class="text-muted small">{{ $order->completed_at?->format('d/m/Y H:i') ?? '—' }}</span>
@@ -49,7 +49,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="9" class="text-center text-muted py-4">No maintenance work orders yet.</td>
+          <td colspan="9" class="text-center text-muted py-4">{{ __('No maintenance work orders yet.') }}</td>
         </tr>
       @endforelse
     </tbody>

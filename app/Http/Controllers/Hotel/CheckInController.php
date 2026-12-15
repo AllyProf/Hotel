@@ -24,17 +24,27 @@ class CheckInController extends Controller
     {
         $hotel = auth()->user()->hotel()->firstOrFail();
         $date = Carbon::parse($request->input('date', now()->format('Y-m-d')))->startOfDay();
-        $data = $this->checkIn->listForHotel($hotel, $date, 'arrivals');
+        $tab = (string) $request->input('tab', 'arrivals');
+
+        if (! in_array($tab, ['arrivals', 'checked_in', 'in_house'], true)) {
+            $tab = 'arrivals';
+        }
+
+        $data = $this->checkIn->listForHotel($hotel, $date, $tab);
 
         $assignmentPlans = [];
 
-        foreach ($data['bookings'] as $booking) {
-            $assignmentPlans[$booking->id] = $this->checkIn->assignmentPlanForReservation($hotel, $booking);
+        if ($tab === 'arrivals') {
+            foreach ($data['bookings'] as $booking) {
+                $assignmentPlans[$booking->id] = $this->checkIn->assignmentPlanForReservation($hotel, $booking);
+            }
         }
 
         return view('hotel.pms.check-in.index', [
             'hotel' => $hotel,
             'date' => $data['date'],
+            'tab' => $data['tab'],
+            'stats' => $data['stats'],
             'bookings' => $data['bookings'],
             'assignmentPlans' => $assignmentPlans,
             'ui' => $this->checkIn->uiConfig(),
@@ -153,9 +163,15 @@ class CheckInController extends Controller
 
     private function redirectBack(Request $request, string $message, string $type = 'success'): RedirectResponse
     {
+        $tab = (string) $request->input('tab', 'arrivals');
+        if (! in_array($tab, ['arrivals', 'checked_in', 'in_house'], true)) {
+            $tab = 'arrivals';
+        }
+
         return redirect()
             ->route('hotel.check-in.index', array_filter([
                 'date' => $request->input('date'),
+                'tab' => $tab,
             ]))
             ->with($type, $message);
     }

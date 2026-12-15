@@ -3,25 +3,25 @@
   <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
     <div class="modal-content cal-day-modal">
       <div class="modal-header">
-        <h5 class="modal-title" id="calendarDayModalTitle">Selected Date</h5>
-        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title" id="calendarDayModalTitle">{{ __('Selected Date') }}</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body">
         <div class="cal-day-section">
           <div class="cal-day-section-head">
-            <span class="cal-day-section-label">Dynamic Rates:</span>
-            <span class="cal-day-pill js-cal-dynamic-pill is-off">Off</span>
+            <span class="cal-day-section-label">{{ __('Dynamic Rates:') }}</span>
+            <span class="cal-day-pill js-cal-dynamic-pill is-off">{{ __('Off') }}</span>
           </div>
           <div class="table-responsive">
             <table class="cal-day-table">
               <thead>
                 <tr>
-                  <th>Room</th>
-                  <th>Mealplan</th>
-                  <th>Occupancy</th>
-                  <th>Rate</th>
+                  <th>{{ __('Room') }}</th>
+                  <th>{{ __('Mealplan') }}</th>
+                  <th>{{ __('Occupancy') }}</th>
+                  <th>{{ __('Rate') }}</th>
                 </tr>
               </thead>
               <tbody id="calDayRatesBody"></tbody>
@@ -31,15 +31,15 @@
 
         <div class="cal-day-section mt-4">
           <div class="cal-day-section-head">
-            <span class="cal-day-section-label">Inventory Reallocation:</span>
-            <span class="cal-day-pill js-cal-realloc-pill is-off">Off</span>
+            <span class="cal-day-section-label">{{ __('Inventory Reallocation:') }}</span>
+            <span class="cal-day-pill js-cal-realloc-pill is-off">{{ __('Off') }}</span>
           </div>
           <div class="table-responsive">
             <table class="cal-day-table">
               <thead>
                 <tr>
-                  <th>Room</th>
-                  <th>Inventory</th>
+                  <th>{{ __('Room') }}</th>
+                  <th>{{ __('Inventory') }}</th>
                 </tr>
               </thead>
               <tbody id="calDayInventoryBody"></tbody>
@@ -48,7 +48,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn cal-day-close-btn" data-dismiss="modal">Close</button>
+        <button type="button" class="btn cal-day-close-btn" data-dismiss="modal">{{ __('Close') }}</button>
       </div>
     </div>
   </div>

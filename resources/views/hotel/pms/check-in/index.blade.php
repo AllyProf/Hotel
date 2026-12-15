@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Front Desk Check-in')
+@section('title', $ui['title'] ?? __('Front Desk Check-in'))
 
 @push('styles')
   <style>
@@ -56,6 +56,53 @@
       align-items: center;
       gap: 10px;
       margin-left: auto;
+    }
+
+    .ci-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 14px;
+    }
+
+    .ci-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      background: #fff;
+      color: #4b5563;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .ci-tab:hover {
+      border-color: #d1d5db;
+      color: var(--ci-brand);
+      text-decoration: none;
+    }
+
+    .ci-tab.is-active {
+      border-color: var(--ci-brand);
+      background: var(--ci-brand-soft);
+      color: var(--ci-brand);
+    }
+
+    .ci-tab__count {
+      min-width: 22px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #f3f4f6;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .ci-tab.is-active .ci-tab__count {
+      background: #fff;
     }
 
     .ci-topbar__right label {
@@ -184,7 +231,7 @@
       color: #333;
       margin: 18px 0 12px;
       padding-bottom: 6px;
-      border-bottom: 2px solid #940000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       display: inline-block;
     }
 
@@ -390,13 +437,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-sign-in"></i> {{ $ui['title'] ?? 'Front Desk Check-in' }}</h1>
-      <p>Assign rooms and check guests in on arrival day</p>
+      <h1><i class="fa fa-sign-in"></i> {{ $ui['title'] ?? __('Front Desk Check-in') }}</h1>
+      <p>{{ __('Assign rooms and check guests in on arrival day') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">Check-in</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Check-in') }}</li>
     </ul>
   </div>
 
@@ -410,48 +457,84 @@
           <div class="alert alert-danger">{{ session('error') }}</div>
         @endif
 
+        @php
+          $tab = $tab ?? 'arrivals';
+          $stats = $stats ?? ['arrivals' => $bookings->count(), 'checked_in' => 0, 'in_house' => 0];
+          $tabTitle = match ($tab) {
+            'checked_in' => __('Checked In'),
+            'in_house' => __('In House'),
+            default => __('Arrivals'),
+          };
+          $canAct = $tab === 'arrivals';
+        @endphp
+
         <div class="ci-topbar">
           <div class="ci-topbar__left">
             <h3>
-              Today's Arrivals
-              <span class="ci-count">{{ $bookings->count() }} {{ Str::plural('arrival', $bookings->count()) }}</span>
+              {{ $tabTitle }}
+              <span class="ci-count">{{ $bookings->count() }}</span>
             </h3>
           </div>
 
           <form method="GET" action="{{ route('hotel.check-in.index') }}" class="ci-topbar__right">
-            <label for="ci_date">Arrival Date</label>
+            <input type="hidden" name="tab" value="{{ $tab }}">
+            <label for="ci_date">{{ __('Date') }}</label>
             <div class="ci-date-field">
               <span class="ci-date-field__icon" aria-hidden="true"><i class="fa fa-calendar"></i></span>
               <input type="date" id="ci_date" name="date" value="{{ $date->format('Y-m-d') }}" onchange="this.form.submit()">
             </div>
             @if($date->format('Y-m-d') !== now()->format('Y-m-d'))
-              <a href="{{ route('hotel.check-in.index') }}" class="btn btn-sm btn-ci-outline">Today</a>
+              <a href="{{ route('hotel.check-in.index', ['tab' => $tab]) }}" class="btn btn-sm btn-ci-outline">{{ __('Today') }}</a>
             @endif
           </form>
+        </div>
+
+        <div class="ci-tabs">
+          @foreach($ui['tabs'] ?? ['arrivals' => __('Arrivals')] as $tabKey => $tabLabel)
+            <a href="{{ route('hotel.check-in.index', ['tab' => $tabKey, 'date' => $date->format('Y-m-d')]) }}"
+               class="ci-tab {{ $tab === $tabKey ? 'is-active' : '' }}">
+              {{ __($tabLabel) }}
+              <span class="ci-tab__count">{{ $stats[$tabKey] ?? 0 }}</span>
+            </a>
+          @endforeach
         </div>
 
         <div class="ci-table-wrap">
           @if($bookings->isEmpty())
             <div class="ci-empty">
               <i class="fa fa-bed"></i>
-              <div>No arrivals for {{ $date->format('d M Y') }}.</div>
+              <div>{{ __('No :tab for :date.', ['tab' => strtolower($tabTitle), 'date' => $date->format('d M Y')]) }}</div>
               <p class="text-muted mt-2 mb-0" style="font-size:13px;">
-                Guests appear here when their check-in date matches the selected date and they are not yet checked in.
+                @if($tab === 'checked_in')
+                  {{ __('Guests who completed check-in on this date appear here, even if they already checked out.') }}
+                @elseif($tab === 'in_house')
+                  {{ __('Guests currently checked in and staying overnight appear here.') }}
+                @else
+                  {{ __('Guests appear here when their check-in date matches the selected date and they are not yet checked in.') }}
+                @endif
               </p>
             </div>
           @else
             <table class="ci-table table table-hover table-bordered mb-0">
               <thead>
                 <tr>
-                  <th>Booking ID</th>
-                  <th>Guest</th>
-                  <th>Source</th>
-                  <th>Room Type</th>
-                  <th>Check-out</th>
-                  <th>Guests</th>
-                  <th>Room No</th>
-                  <th>Status</th>
-                  <th>Action</th>
+                  <th>{{ __('Booking ID') }}</th>
+                  <th>{{ __('Guest') }}</th>
+                  <th>{{ __('Source') }}</th>
+                  <th>{{ __('Room Type') }}</th>
+                  <th>{{ __('Check-out') }}</th>
+                  <th>{{ __('Guests') }}</th>
+                  <th>{{ __('Room No') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  @if($tab === 'checked_in')
+                    <th>{{ __('In time') }}</th>
+                    <th>{{ __('Out time') }}</th>
+                  @endif
+                  @if($canAct)
+                    <th>{{ __('Action') }}</th>
+                  @else
+                    <th>{{ __('View') }}</th>
+                  @endif
                 </tr>
               </thead>
               <tbody>
@@ -463,16 +546,19 @@
                     $selectedUnitId = old('room_unit_id', $booking->room_unit_id);
                     $pmsClass = match($booking->pms_status) {
                       'assigned' => 'is-assigned',
+                      'checked_in' => 'is-assigned',
+                      'checked_out' => 'is-reserved',
                       default => 'is-reserved',
                     };
                   @endphp
-                  <tr class="js-ci-booking-row"
+                  <tr @if($canAct) class="js-ci-booking-row"
                       data-is-multi="{{ $isMulti ? '1' : '0' }}"
                       data-plan='@json($plan)'
                       data-guest="{{ $booking->guestName() }}"
                       data-booking-id="{{ $booking->booking_id }}"
                       data-checkin-url="{{ route('hotel.check-in.check-in', $booking) }}"
-                      data-assign-url="{{ route('hotel.check-in.assign', $booking) }}">
+                      data-assign-url="{{ route('hotel.check-in.assign', $booking) }}"
+                    @endif>
                     <td><span class="ci-booking-id">{{ $booking->booking_id }}</span></td>
                     <td><span class="ci-guest-name js-ci-guest-name">{{ $booking->guestName() }}</span></td>
                     <td>
@@ -485,7 +571,7 @@
                     <td>
                       {{ $booking->roomLabel() }}
                       @if($isMulti)
-                        <span class="ci-room-progress">× {{ $booking->roomCount() }} rooms</span>
+                        <span class="ci-room-progress">× {{ $booking->roomCount() }} {{ __('rooms') }}</span>
                       @endif
                     </td>
                     <td>{{ $booking->checkoutLabel() }}</td>
@@ -494,37 +580,43 @@
                       @if($booking->isRoomAssigned())
                         <span class="ci-room-badge">{{ $booking->assignedRoomLabel() }}</span>
                         @if($isMulti && ! $booking->isFullyAssigned())
-                          <span class="ci-room-progress">{{ $booking->assignedRoomCount() }}/{{ $booking->roomCount() }} assigned</span>
+                          <span class="ci-room-progress">{{ $booking->assignedRoomCount() }}/{{ $booking->roomCount() }} {{ __('assigned') }}</span>
                         @endif
                       @else
-                        <span class="ci-room-muted">Not assigned</span>
+                        <span class="ci-room-muted">{{ __('Not assigned') }}</span>
                       @endif
                     </td>
                     <td><span class="ci-status {{ $pmsClass }}">{{ $booking->pmsStatusLabel() }}</span></td>
+                    @if($tab === 'checked_in')
+                      <td>{{ $booking->checked_in_at?->format('g:i A') ?? '—' }}</td>
+                      <td>{{ $booking->checked_out_at?->format('g:i A') ?? '—' }}</td>
+                    @endif
+                    @if($canAct)
                     <td class="ci-actions-cell">
                       <div class="ci-actions">
                         @if($isMulti)
                           <button type="button"
                                   class="btn btn-sm btn-ci-outline ci-group-btn js-ci-open-group-modal"
-                                  title="Select rooms for group">
+                                  title="{{ __('Select rooms for group') }}">
                             <i class="fa fa-bed"></i>
                             {{ $booking->assignedRoomCount() }}/{{ $booking->roomCount() }} rooms
                           </button>
                           <button type="button"
                                   class="btn btn-sm btn-ci-primary ci-icon-btn js-ci-group-checkin-btn"
-                                  title="Check in group"
-                                  aria-label="Check in group">
+                                  title="{{ __('Check in group') }}"
+                                  aria-label="{{ __('Check in group') }}">
                             <i class="fa fa-check"></i>
                           </button>
                         @else
                           <form method="POST" action="{{ route('hotel.check-in.check-in', $booking) }}" class="ci-action-form js-ci-checkin-form">
                             @csrf
                             <input type="hidden" name="date" value="{{ $date->format('Y-m-d') }}">
+                            <input type="hidden" name="tab" value="{{ $tab }}">
                             <select name="room_unit_id" class="form-control form-control-sm ci-room-select js-ci-room-select" {{ $booking->isRoomAssigned() ? '' : 'required' }}>
                               @if($booking->isRoomAssigned())
                                 <option value="{{ $booking->room_unit_id }}" selected>{{ $booking->assignedRoomLabel() }}</option>
                               @else
-                                <option value="">Select room</option>
+                                <option value="">{{ __('Select room') }}</option>
                               @endif
                               @foreach($units as $unit)
                                 @if((int) $unit['id'] !== (int) $booking->room_unit_id)
@@ -537,18 +629,18 @@
                             <div class="ci-action-buttons">
                               <button type="button"
                                       class="btn btn-sm btn-ci-primary ci-icon-btn js-ci-checkin-btn"
-                                      title="Check in guest"
-                                      aria-label="Check in guest"
-                                      data-loader-text="Checking in...">
+                                      title="{{ __('Check in guest') }}"
+                                      aria-label="{{ __('Check in guest') }}"
+                                      data-loader-text="{{ __('Checking in...') }}">
                                 <i class="fa fa-check"></i>
                               </button>
                               @if(! $booking->isRoomAssigned())
                                 <button type="button"
                                         class="btn btn-sm btn-ci-outline ci-icon-btn js-ci-assign-btn"
-                                        title="Assign room only"
-                                        aria-label="Assign room only"
+                                        title="{{ __('Assign room only') }}"
+                                        aria-label="{{ __('Assign room only') }}"
                                         data-assign-url="{{ route('hotel.check-in.assign', $booking) }}"
-                                        data-loader-text="Assigning room...">
+                                        data-loader-text="{{ __('Assigning room...') }}">
                                   <i class="fa fa-bed"></i>
                                 </button>
                               @endif
@@ -557,6 +649,11 @@
                         @endif
                       </div>
                     </td>
+                    @else
+                    <td>
+                      <a href="{{ route('hotel.reservations.show', $booking) }}" class="btn btn-sm btn-ci-outline">{{ __('Open') }}</a>
+                    </td>
+                    @endif
                   </tr>
                 @endforeach
               </tbody>
@@ -571,15 +668,15 @@
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title"><i class="fa fa-bed"></i> Assign group rooms</h5>
-          <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title"><i class="fa fa-bed"></i> {{ __('Assign group rooms') }}</h5>
+          <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <div class="modal-body">
           <div class="d-flex justify-content-between align-items-start mb-3 flex-wrap">
             <div class="mb-2 mb-md-0">
-              <p class="mb-1"><strong class="js-ci-group-guest">Guest</strong></p>
+              <p class="mb-1"><strong class="js-ci-group-guest">{{ __('Guest') }}</strong></p>
               <p class="text-muted mb-0 js-ci-group-subtitle" style="font-size:13px;"></p>
             </div>
             <span class="badge badge-danger js-ci-group-progress">0/0</span>
@@ -590,15 +687,15 @@
             <div class="form-check mb-0">
               <input class="form-check-input js-ci-allow-other-types" type="checkbox" id="ciAllowOtherTypes">
               <label class="form-check-label" for="ciAllowOtherTypes">
-                <strong>Use other room types</strong>
+                <strong>{{ __('Use other room types') }}</strong>
                 <span class="d-block text-muted js-ci-group-lend-note" style="font-size:12px;font-weight:normal;"></span>
               </label>
             </div>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-ci-outline btn-sm js-ci-group-assign-btn">Save assignment</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="button" class="btn btn-ci-outline btn-sm js-ci-group-assign-btn">{{ __('Save assignment') }}</button>
           <button type="button" class="btn btn-primary btn-sm js-ci-group-save-checkin-btn" style="background:#940000;border-color:#940000;">
             <i class="fa fa-check"></i> Save &amp; check in
           </button>

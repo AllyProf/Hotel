@@ -19,27 +19,26 @@
 
 <div class="bar-item-register-row bar-item-details-form" data-item-index="{{ $itemIndex }}">
   <div class="bar-item-register-row__header">
-    <span class="bar-item-register-row__title">Item <span class="js-bar-item-row-number">{{ $itemIndex + 1 }}</span></span>
+    <span class="bar-item-register-row__title">{{ __('Item') }}<span class="js-bar-item-row-number">{{ $itemIndex + 1 }}</span></span>
     @if($canRemove)
-      <button type="button" class="btn btn-sm btn-link text-danger js-bar-remove-register-item" title="Remove item">
-        <i class="fa fa-times"></i> Remove
-      </button>
+      <button type="button" class="btn btn-sm btn-link text-danger js-bar-remove-register-item" title="{{ __('Remove item') }}">
+        <i class="fa fa-times"></i>{{ __('Remove') }}</button>
     @endif
   </div>
 
   <div class="row">
     <div class="col-lg-5">
       <div class="form-group">
-        <label class="control-label">Item Name <span class="required-mark">*</span></label>
+        <label class="control-label">{{ __('Item Name') }}<span class="required-mark">*</span></label>
         <input type="text" class="form-control @error($err('item_name')) is-invalid @enderror" name="{{ $prefix }}[item_name]"
           data-field="item_name" value="{{ $val('item_name') }}" maxlength="120" required
-          list="barItemNameSuggestions" placeholder="e.g. Local Beer">
+          list="barItemNameSuggestions" placeholder="{{ __('e.g. Local Beer') }}">
         @error($err('item_name'))<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>
       <div class="form-group">
-        <label class="control-label">Category</label>
+        <label class="control-label">{{ __('Category') }}</label>
         <select class="form-control @error($err('category_id')) is-invalid @enderror" name="{{ $prefix }}[category_id]" data-field="category_id">
-          <option value="">Select Category</option>
+          <option value="">{{ __('Select Category') }}</option>
           @foreach($categories as $category)
             <option value="{{ $category->id }}" @selected((string) $val('category_id') === (string) $category->id)>
               {{ $category->name }}
@@ -49,25 +48,25 @@
         @error($err('category_id'))<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>
       <div class="form-group mb-lg-0">
-        <label class="control-label">Brand / Manufacturer</label>
+        <label class="control-label">{{ __('Brand / Manufacturer') }}</label>
         <input type="text" class="form-control @error($err('brand')) is-invalid @enderror" name="{{ $prefix }}[brand]"
-          data-field="brand" value="{{ $val('brand') }}" maxlength="120" placeholder="Optional">
+          data-field="brand" value="{{ $val('brand') }}" maxlength="120" placeholder="{{ __('Optional') }}">
         @error($err('brand'))<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>
     </div>
 
     <div class="col-lg-7">
       <div class="bar-item-packaging-card">
-        <div class="bar-item-packaging-card__title"><i class="fa fa-cubes"></i> Unit &amp; Packaging</div>
+        <div class="bar-item-packaging-card__title"><i class="fa fa-cubes"></i>{{ __('Unit &amp; Packaging') }}</div>
 
-        <div class="bar-item-packaging-subtitle">Receiving Package (Purchased as)</div>
+        <div class="bar-item-packaging-subtitle">{{ __('Receiving Package (Purchased as)') }}</div>
         <div class="row">
           <div class="col-md-6">
             <div class="form-group mb-md-0">
-              <label class="control-label small text-muted mb-1">Unit</label>
+              <label class="control-label small text-muted mb-1">{{ __('Unit') }}</label>
               <select class="form-control js-bar-receive-package @error($err('package_id')) is-invalid @enderror"
                 name="{{ $prefix }}[package_id]" data-field="package_id" required>
-                <option value="">Select unit</option>
+                <option value="">{{ __('Select unit') }}</option>
                 @foreach($packages as $package)
                   @php $pkgLabel = $package->abbreviation ?: $package->name; @endphp
                   <option value="{{ $package->id }}" data-unit-label="{{ $pkgLabel }}"

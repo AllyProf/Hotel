@@ -3,7 +3,7 @@
 @endphp
 
 <div class="form-group">
-  <label class="control-label d-block mb-2">Plan Features</label>
+  <label class="control-label d-block mb-2">{{ __('Plan Features') }}</label>
   <div class="row">
     @foreach($featureOptions as $key => $label)
       <div class="col-md-6 col-lg-4">

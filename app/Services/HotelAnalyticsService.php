@@ -2,16 +2,13 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelBarSale;
 use App\Models\HotelConferenceBooking;
 use App\Models\HotelLaundryOrder;
-use App\Models\HotelRoom;
-use App\Models\HotelRoomUnit;
 use App\Models\HotelSwimmingVisit;
-use App\Services\Bar\BarPurchaseListService;
-use App\Services\ChannelManager\ChannelManagerCodeResolver;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Database\Eloquent\Builder;
@@ -20,15 +17,17 @@ use Illuminate\Support\Collection;
 
 class HotelAnalyticsService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
-        private ChannelManagerCodeResolver $codes,
         private FrankfurterExchangeRateService $exchangeRates,
+        private HotelAnalyticsFoundation $analytics,
     ) {}
 
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_analytics.hotel_performance', []);
+        return $this->translateHotelPmsUi(config('hotel_analytics.hotel_performance', []));
     }
 
     /** @return array<string, mixed> */
@@ -50,8 +49,17 @@ class HotelAnalyticsService
         }
 
         $defaultMonths = (int) ($ui['default_from_months'] ?? 6);
-        $fromDate = $request->input('from_date', now()->subMonths($defaultMonths)->startOfMonth()->format('Y-m-d'));
         $toDate = $request->input('to_date', now()->format('Y-m-d'));
+
+        if ($request->filled('from_date')) {
+            $fromDate = $request->input('from_date');
+        } elseif ($view === 'daily') {
+            $fromDate = now()->subDays(29)->format('Y-m-d');
+        } elseif ($view === 'weekly') {
+            $fromDate = now()->subWeeks(11)->startOfWeek()->format('Y-m-d');
+        } else {
+            $fromDate = now()->subMonths($defaultMonths)->startOfMonth()->format('Y-m-d');
+        }
 
         if ($fromDate > $toDate) {
             [$fromDate, $toDate] = [$toDate, $fromDate];
@@ -68,17 +76,19 @@ class HotelAnalyticsService
     /** @return array<string, mixed> */
     public function hotelPerformance(Hotel $hotel, array $filters): array
     {
-        $hotelCode = $this->codes->hotelCode($hotel);
         $from = Carbon::parse($filters['from_date'])->startOfDay();
         $to = Carbon::parse($filters['to_date'])->endOfDay();
-        $periods = $this->buildPeriods($from, $to, $filters['view']);
-        $totalRooms = $this->totalSellableRooms($hotel);
+        $view = $filters['view'];
+        $periods = $this->buildPeriods($from, $to, $view);
+        $totalRooms = $this->analytics->sellableRooms($hotel);
 
-        $reservations = CmReservation::query()
-            ->where(function (Builder $query) use ($hotel, $hotelCode) {
-                $query->where('hotel_id', $hotel->id)
-                    ->orWhere('hotel_code', $hotelCode);
-            })
+        // Stay-overlap occupancy/revenue (filter_by is for booking-cohort charts elsewhere)
+        $reservations = $this->analytics
+            ->scopeStayOverlap(
+                $this->analytics->scopeHotelReservations(CmReservation::query(), $hotel),
+                $from,
+                $to
+            )
             ->where('status', '!=', CmReservation::STATUS_CANCELLED)
             ->get();
 
@@ -88,42 +98,56 @@ class HotelAnalyticsService
         $segments = [];
 
         foreach ($reservations as $reservation) {
-            $eventDate = $this->eventDate($reservation, $filters['filter_by']);
-
-            if ($eventDate === null || $eventDate->lt($from) || $eventDate->gt($to)) {
+            if (! $reservation->checkin || ! $reservation->checkout) {
                 continue;
             }
 
-            $periodKey = $this->periodKeyForDate($eventDate, $filters['view']);
-
-            if (! isset($metrics['totals'][$periodKey])) {
+            $rooms = $reservation->analyticsRoomCount();
+            if ($rooms < 1) {
                 continue;
             }
 
-            $roomNights = max(1, (int) ($reservation->roomNightCount() ?? 1)) * max(1, $reservation->roomCount());
-            $sales = (float) ($reservation->amount_after_tax ?? 0);
             $channel = $reservation->sourceDisplayLabel() ?: 'Direct';
             $segment = $this->segmentLabel($reservation);
+            $nightlyRevenue = $this->nightlyRevenue($reservation);
 
-            $metrics['totals'][$periodKey]['room_nights'] += $roomNights;
-            $metrics['totals'][$periodKey]['sales'] += $sales;
+            $stayStart = Carbon::parse($reservation->checkin)->startOfDay()->max($from);
+            $stayEnd = Carbon::parse($reservation->checkout)->subDay()->startOfDay()->min($to->copy()->startOfDay());
 
-            $this->accumulateBucket($channels, $channel, $periodKey, $sales, $roomNights);
-            $this->accumulateBucket($segments, $segment, $periodKey, $sales, $roomNights);
+            if ($stayStart->gt($stayEnd)) {
+                continue;
+            }
+
+            foreach (CarbonPeriod::create($stayStart, '1 day', $stayEnd) as $day) {
+                $night = Carbon::parse($day)->startOfDay();
+                $periodKey = $this->periodKeyForDate($night, $view);
+
+                if (! isset($metrics['totals'][$periodKey])) {
+                    continue;
+                }
+
+                $metrics['totals'][$periodKey]['room_nights'] += $rooms;
+                $metrics['totals'][$periodKey]['sales'] += $nightlyRevenue;
+
+                $this->accumulateBucket($channels, $channel, $periodKey, $nightlyRevenue, $rooms);
+                $this->accumulateBucket($segments, $segment, $periodKey, $nightlyRevenue, $rooms);
+            }
         }
 
-        $labels = collect($periods)->pluck('label')->all();
-        $chartLabels = collect($periods)->pluck('chart_label')->all();
+        $periodCount = count($periods);
+        $labels = [];
+        $chartLabels = [];
+        $fullLabels = [];
         $closingOccupancy = [];
         $arr = [];
         $revpar = [];
         $totalSales = [];
         $totalRoomNights = [];
 
-        foreach ($periods as $period) {
+        foreach ($periods as $index => $period) {
             $key = $period['key'];
-            $sold = $metrics['totals'][$key]['room_nights'];
-            $sales = $metrics['totals'][$key]['sales'];
+            $sold = (int) $metrics['totals'][$key]['room_nights'];
+            $sales = (float) $metrics['totals'][$key]['sales'];
             $available = max(1, $totalRooms * $period['days']);
 
             $closingOccupancy[] = round(($sold / $available) * 100, 1);
@@ -131,26 +155,104 @@ class HotelAnalyticsService
             $revpar[] = round($sales / $available, 2);
             $totalSales[] = round($sales, 2);
             $totalRoomNights[] = $sold;
+
+            if ($view === 'daily') {
+                $day = Carbon::parse($key);
+                $labels[] = $day->format('d M');
+                $fullLabels[] = $day->format('d M Y');
+                $step = $periodCount > 60 ? 7 : ($periodCount > 31 ? 3 : ($periodCount > 16 ? 2 : 1));
+                $showTick = $index === 0
+                    || $index === $periodCount - 1
+                    || ($step > 1 && $index % $step === 0)
+                    || $day->isMonday();
+                $chartLabels[] = $showTick ? $day->format('d M') : '';
+            } elseif ($view === 'weekly') {
+                $weekStart = Carbon::parse($period['chart_label']);
+                $labels[] = $period['label'];
+                $fullLabels[] = $weekStart->format('d M Y');
+                $chartLabels[] = $weekStart->format('d M');
+            } else {
+                $month = Carbon::parse($key.'-01');
+                $labels[] = $period['label'];
+                $fullLabels[] = $month->format('M Y');
+                $chartLabels[] = $month->format('M Y');
+            }
+        }
+
+        $rollingWindow = match ($view) {
+            'daily' => 7,
+            'weekly' => 4,
+            default => 3,
+        };
+        $rollingLabel = match ($view) {
+            'daily' => '7-day avg',
+            'weekly' => '4-week avg',
+            default => '3-month avg',
+        };
+
+        $occupancyRolling = $this->rollingAverage($closingOccupancy, $rollingWindow);
+        $salesRolling = $this->rollingAverage($totalSales, $rollingWindow);
+        $nightsRolling = $this->rollingAverage($totalRoomNights, $rollingWindow);
+
+        $peakNights = max(1, ...($totalRoomNights ?: [1]));
+        $nightsVolume = array_map(
+            fn (int $nights) => round(($nights / $peakNights) * 100, 1),
+            $totalRoomNights
+        );
+
+        foreach ($periods as $index => $period) {
+            $periods[$index]['label'] = $labels[$index] ?? $period['label'];
         }
 
         return [
+            'view' => $view,
             'labels' => $labels,
             'chart_labels' => $chartLabels,
+            'full_labels' => $fullLabels,
             'period_keys' => $periodKeys,
             'periods' => $periods,
             'closing_occupancy' => $closingOccupancy,
+            'occupancy_rolling' => $occupancyRolling,
             'arr' => $arr,
             'revpar' => $revpar,
             'total_sales' => $totalSales,
+            'sales_rolling' => $salesRolling,
             'total_room_nights' => $totalRoomNights,
+            'nights_rolling' => $nightsRolling,
+            'nights_volume' => $nightsVolume,
+            'rolling_window' => $rollingWindow,
+            'rolling_label' => $rollingLabel,
             'channels' => $this->formatBuckets($channels, $periodKeys),
             'segments' => $this->formatBuckets($segments, $periodKeys),
             'segment_sales_table' => $this->segmentTableRows($segments, $periods, 'sales', $hotel->currency),
             'segment_nights_table' => $this->segmentTableRows($segments, $periods, 'room_nights'),
-            'currency' => strtoupper($hotel->currency ?: 'USD'),
+            'currency' => $this->analytics->reportingCurrency($hotel),
             'total_rooms' => $totalRooms,
             'avg_sold' => (int) round(collect($totalRoomNights)->avg() ?: 0),
+            'summary_occupancy' => count($closingOccupancy)
+                ? round(array_sum($closingOccupancy) / count($closingOccupancy), 1)
+                : 0,
+            'summary_sales' => round(array_sum($totalSales), 2),
+            'summary_nights' => (int) array_sum($totalRoomNights),
         ];
+    }
+
+    /**
+     * @param  list<int|float>  $values
+     * @return list<float>
+     */
+    private function rollingAverage(array $values, int $window): array
+    {
+        $window = max(1, $window);
+        $out = [];
+
+        for ($i = 0, $n = count($values); $i < $n; $i++) {
+            $start = max(0, $i - $window + 1);
+            $slice = array_slice($values, $start, $i - $start + 1);
+            $out[] = $slice === [] ? 0.0 : round(array_sum($slice) / count($slice), 2);
+        }
+
+        return $out;
     }
 
     /** @return list<array{key: string, label: string, chart_label: string, days: int}> */
@@ -162,7 +264,7 @@ class HotelAnalyticsService
             foreach (CarbonPeriod::create($from->copy()->startOfDay(), '1 day', $to->copy()->startOfDay()) as $day) {
                 $periods[] = [
                     'key' => $day->format('Y-m-d'),
-                    'label' => $day->format('M Y'),
+                    'label' => $day->format('d M'),
                     'chart_label' => $day->format('Y-m-d'),
                     'days' => 1,
                 ];
@@ -360,7 +462,7 @@ class HotelAnalyticsService
     /** @return array<string, mixed> */
     public function dailyReportUiConfig(): array
     {
-        return config('hotel_analytics.daily_report', []);
+        return $this->translateHotelPmsUi(config('hotel_analytics.daily_report', []));
     }
 
     /** @return array<string, mixed> */
@@ -374,24 +476,22 @@ class HotelAnalyticsService
     /** @return array<string, mixed> */
     public function dailyReport(Hotel $hotel, array $filters): array
     {
-        $hotelCode = $this->codes->hotelCode($hotel);
         $date = Carbon::parse($filters['report_date'])->startOfDay();
         $periodStart = $date->copy()->startOfMonth();
         $periodDays = max(1, $periodStart->diffInDays($date) + 1);
-        $totalRooms = $this->totalSellableRooms($hotel);
-        $currency = $this->reportCurrencyForHotel($hotel);
+        $totalRooms = $this->analytics->sellableRooms($hotel);
+        $currency = $this->analytics->reportingCurrency($hotel);
 
         $dayLabel = $date->format('d-M');
         $periodLabel = $periodStart->format('d-M').' to '.$date->format('d-M');
 
-        $reservations = CmReservation::query()
-            ->where(function (Builder $query) use ($hotel, $hotelCode) {
-                $query->where('hotel_id', $hotel->id)
-                    ->orWhere('hotel_code', $hotelCode);
-            })
+        $reservations = $this->analytics
+            ->scopeStayOverlap(
+                $this->analytics->scopeHotelReservations(CmReservation::query(), $hotel),
+                $periodStart,
+                $date
+            )
             ->where('status', '!=', CmReservation::STATUS_CANCELLED)
-            ->whereDate('checkin', '<=', $date)
-            ->whereDate('checkout', '>', $periodStart)
             ->get();
 
         $dayPerformance = $this->emptyPerformanceBucket();
@@ -604,11 +704,6 @@ class HotelAnalyticsService
         $dateLabel = count($rateDates) === 1 ? $rateDates[0] : ($rateDates[0].' – '.end($rateDates));
 
         return 'Mixed currencies converted to '.$targetCurrency.' using Frankfurter rates (as of '.$dateLabel.').';
-    }
-
-    private function reportCurrencyForHotel(Hotel $hotel): string
-    {
-        return app(BarPurchaseListService::class)->budgetCurrencyForHotel($hotel);
     }
 
     private function reservationReportCurrency(CmReservation $reservation, string $fallbackCurrency): string
@@ -994,7 +1089,7 @@ class HotelAnalyticsService
 
     private function nightlyRevenue(CmReservation $reservation): float
     {
-        $total = (float) ($reservation->amount_after_tax ?? 0);
+        $total = $reservation->roomAmountAfterTax();
         $nights = max(1, (int) ($reservation->roomNightCount() ?? 1));
 
         return round($total / $nights, 2);
@@ -1053,7 +1148,7 @@ class HotelAnalyticsService
         $checkout = Carbon::parse($reservation->checkout)->startOfDay();
 
         if ($checkin->lte($date) && $checkout->gt($date)) {
-            return max(1, $reservation->roomCount());
+            return $reservation->analyticsRoomCount();
         }
 
         return 0;
@@ -1164,7 +1259,7 @@ class HotelAnalyticsService
     /** @return array<string, mixed> */
     public function trendAnalysisUiConfig(): array
     {
-        return config('hotel_analytics.trend_analysis', []);
+        return $this->translateHotelPmsUi(config('hotel_analytics.trend_analysis', []));
     }
 
     /** @return array<string, mixed> */
@@ -1177,16 +1272,20 @@ class HotelAnalyticsService
     public function trendAnalysis(Hotel $hotel, array $filters): array
     {
         $ui = $this->trendAnalysisUiConfig();
-        $hotelCode = $this->codes->hotelCode($hotel);
         $from = Carbon::parse($filters['from_date'])->startOfDay();
         $to = Carbon::parse($filters['to_date'])->endOfDay();
-        $totalRooms = $this->totalSellableRooms($hotel);
+        $totalRooms = $this->analytics->sellableRooms($hotel);
+        $historicalDays = (int) ($ui['historical_days'] ?? 10);
+        $futureDays = (int) ($ui['future_days'] ?? 30);
+        $loadFrom = $from->copy()->min($to->copy()->subDays(max(0, $historicalDays - 1)));
+        $loadTo = $to->copy()->addDays(max(0, $futureDays));
 
-        $allReservations = CmReservation::query()
-            ->where(function (Builder $query) use ($hotel, $hotelCode) {
-                $query->where('hotel_id', $hotel->id)
-                    ->orWhere('hotel_code', $hotelCode);
-            })
+        $allReservations = $this->analytics
+            ->scopeStayOrCreatedInWindow(
+                $this->analytics->scopeHotelReservations(CmReservation::query(), $hotel),
+                $loadFrom,
+                $loadTo
+            )
             ->get();
 
         $activeReservations = $allReservations->where('status', '!=', CmReservation::STATUS_CANCELLED);
@@ -1196,14 +1295,15 @@ class HotelAnalyticsService
             return $eventDate !== null && $eventDate->gte($from) && $eventDate->lte($to);
         })->values();
 
-        $leadBuckets = $ui['lead_time_buckets'] ?? ['0', '1', '2-10', '10-30', '30-60', '60-90', '90+'];
+        $leadBuckets = $ui['lead_time_buckets'] ?? ['0', '1', '2-9', '10-29', '30-59', '60-89', '90+'];
         $leadCounts = array_fill_keys($leadBuckets, 0);
-        $losLabels = $ui['length_of_stay_labels'] ?? ['0', '1', '2', '3', '4', '5', '6', '7'];
+        $losLabels = $ui['length_of_stay_labels'] ?? ['0', '1', '2', '3', '4', '5', '6', '7+'];
         $losCounts = array_fill_keys($losLabels, 0);
-        $guestLabels = $ui['occupancy_guest_labels'] ?? ['1', '2', '3', '4', '5'];
+        $guestLabels = $ui['occupancy_guest_labels'] ?? ['1', '2', '3', '4', '5+'];
         $guestCounts = array_fill_keys($guestLabels, 0);
         $dowLabels = $ui['dow_labels'] ?? ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-        $dowOccupancy = array_fill_keys($dowLabels, 0);
+        $dowRoomNights = array_fill_keys($dowLabels, 0);
+        $dowDayCounts = array_fill_keys($dowLabels, 0);
         $dowBookings = array_fill_keys($dowLabels, 0);
         $lastMinuteCounts = array_fill(0, 24, 0);
         $roomTypeCounts = [];
@@ -1213,42 +1313,65 @@ class HotelAnalyticsService
         $paymentCounts = [];
         $paymentOtaCounts = [];
 
+        foreach (CarbonPeriod::create($from->copy()->startOfDay(), '1 day', $to->copy()->startOfDay()) as $day) {
+            $dowKey = $dowLabels[Carbon::parse($day)->dayOfWeekIso - 1] ?? 'Mon';
+            $dowDayCounts[$dowKey] = ($dowDayCounts[$dowKey] ?? 0) + 1;
+        }
+
+        // Occupancy-by-DOW uses stay nights (same basis as historical/future), not filter_by cohort
+        foreach ($activeReservations as $reservation) {
+            if (! $reservation->checkin || ! $reservation->checkout) {
+                continue;
+            }
+
+            $rooms = $reservation->analyticsRoomCount();
+            if ($rooms < 1) {
+                continue;
+            }
+
+            $stayStart = Carbon::parse($reservation->checkin)->startOfDay()->max($from);
+            $stayEnd = Carbon::parse($reservation->checkout)->subDay()->startOfDay()->min($to);
+
+            if ($stayStart->gt($stayEnd)) {
+                continue;
+            }
+
+            foreach (CarbonPeriod::create($stayStart, '1 day', $stayEnd) as $day) {
+                $dowKey = $dowLabels[Carbon::parse($day)->dayOfWeekIso - 1] ?? 'Mon';
+                $dowRoomNights[$dowKey] = ($dowRoomNights[$dowKey] ?? 0) + $rooms;
+            }
+        }
+
         foreach ($filtered as $reservation) {
             $bookedAt = $reservation->created_at ? Carbon::parse($reservation->created_at) : null;
             $checkin = $reservation->checkin ? Carbon::parse($reservation->checkin)->startOfDay() : null;
 
             if ($bookedAt && $checkin) {
-                $leadDays = max(0, $bookedAt->copy()->startOfDay()->diffInDays($checkin));
+                $leadDays = max(0, (int) $bookedAt->copy()->startOfDay()->diffInDays($checkin));
                 $leadKey = $this->leadTimeBucket($leadDays);
                 $leadCounts[$leadKey] = ($leadCounts[$leadKey] ?? 0) + 1;
 
-                $hoursBefore = max(0, min(23, $bookedAt->diffInHours($checkin)));
-                $lastMinuteCounts[$hoursBefore]++;
+                // Only true last-minute bookings (within 24h of check-in day start)
+                $hoursBefore = (int) $bookedAt->diffInHours($checkin, false);
+                if ($hoursBefore >= 0 && $hoursBefore <= 23) {
+                    $lastMinuteCounts[$hoursBefore]++;
+                } elseif ($hoursBefore < 0 && $bookedAt->isSameDay($checkin)) {
+                    $lastMinuteCounts[0]++;
+                }
             }
 
             $nights = (int) ($reservation->roomNightCount() ?? 0);
-            $losKey = (string) min(7, max(0, $nights));
+            $losNights = min(7, max(0, $nights));
+            $losKey = $losNights >= 7 ? '7+' : (string) $losNights;
             $losCounts[$losKey] = ($losCounts[$losKey] ?? 0) + 1;
 
-            $guests = min(5, max(1, $reservation->guestCount()));
-            $guestKey = (string) $guests;
+            $guestCount = max(1, $reservation->guestCount());
+            $guestKey = $guestCount >= 5 ? '5+' : (string) $guestCount;
             $guestCounts[$guestKey] = ($guestCounts[$guestKey] ?? 0) + 1;
 
             if ($checkin) {
                 $dowKey = $dowLabels[$checkin->dayOfWeekIso - 1] ?? 'Mon';
                 $dowBookings[$dowKey] = ($dowBookings[$dowKey] ?? 0) + 1;
-            }
-
-            if ($reservation->checkin && $reservation->checkout) {
-                $stayStart = Carbon::parse($reservation->checkin)->startOfDay()->max($from);
-                $stayEnd = Carbon::parse($reservation->checkout)->subDay()->startOfDay()->min($to);
-
-                if ($stayStart->lte($stayEnd)) {
-                    foreach (CarbonPeriod::create($stayStart, '1 day', $stayEnd) as $day) {
-                        $dowKey = $dowLabels[Carbon::parse($day)->dayOfWeekIso - 1] ?? 'Mon';
-                        $dowOccupancy[$dowKey] = ($dowOccupancy[$dowKey] ?? 0) + $reservation->roomCount();
-                    }
-                }
             }
 
             $roomType = $reservation->roomLabel();
@@ -1273,20 +1396,29 @@ class HotelAnalyticsService
         }
 
         $periods = $this->buildPeriods($from, $to, $filters['view']);
-        $cancelLabels = collect($periods)->pluck('chart_label')->all();
+        $cancelView = $filters['view'];
+        $cancelTotals = [];
+        $cancelCancelled = [];
         $cancelValues = [];
+        $cancelFullLabels = [];
+        $cancelAxisLabels = [];
+        $periodCount = count($periods);
 
-        foreach ($periods as $period) {
-            $periodStart = match ($filters['view']) {
+        foreach ($periods as $index => $period) {
+            $periodStart = match ($cancelView) {
                 'daily' => Carbon::parse($period['key'])->startOfDay(),
-                'weekly' => Carbon::parse($period['chart_label'])->startOfWeek(),
+                'weekly' => Carbon::parse($period['chart_label'])->startOfDay(),
                 default => Carbon::parse($period['key'].'-01')->startOfMonth(),
             };
-            $periodEnd = match ($filters['view']) {
+            $periodEnd = match ($cancelView) {
                 'daily' => $periodStart->copy()->endOfDay(),
                 'weekly' => $periodStart->copy()->endOfWeek(),
                 default => $periodStart->copy()->endOfMonth(),
             };
+
+            // Clip week/month buckets to the selected from/to range
+            $periodStart = $periodStart->max($from);
+            $periodEnd = $periodEnd->min($to);
 
             $periodTotal = 0;
             $periodCancelled = 0;
@@ -1305,42 +1437,93 @@ class HotelAnalyticsService
                 }
             }
 
+            $cancelTotals[] = $periodTotal;
+            $cancelCancelled[] = $periodCancelled;
             $cancelValues[] = $periodTotal > 0 ? round(($periodCancelled / $periodTotal) * 100, 1) : 0;
+
+            if ($cancelView === 'daily') {
+                $day = Carbon::parse($period['key']);
+                $cancelFullLabels[] = $day->format('d M Y');
+                // Sparse axis ticks so daily ranges stay readable
+                $step = $periodCount > 60 ? 7 : ($periodCount > 31 ? 3 : ($periodCount > 16 ? 2 : 1));
+                $showTick = $index === 0
+                    || $index === $periodCount - 1
+                    || ($step > 1 && $index % $step === 0)
+                    || $day->isMonday();
+                $cancelAxisLabels[] = $showTick ? $day->format('d M') : '';
+            } elseif ($cancelView === 'weekly') {
+                $weekStart = Carbon::parse($period['chart_label']);
+                $cancelFullLabels[] = $weekStart->format('d M Y');
+                $cancelAxisLabels[] = $weekStart->format('d M');
+            } else {
+                $month = Carbon::parse($period['key'].'-01');
+                $cancelFullLabels[] = $month->format('M Y');
+                $cancelAxisLabels[] = $month->format('M Y');
+            }
         }
 
-        $historicalDays = (int) ($ui['historical_days'] ?? 10);
-        $futureDays = (int) ($ui['future_days'] ?? 30);
+        $rollingWindow = match ($cancelView) {
+            'daily' => 7,
+            'weekly' => 4,
+            default => 3,
+        };
+        $cancelRolling = [];
+
+        for ($i = 0, $n = count($cancelValues); $i < $n; $i++) {
+            $start = max(0, $i - $rollingWindow + 1);
+            $windowTotals = array_sum(array_slice($cancelTotals, $start, $i - $start + 1));
+            $windowCancelled = array_sum(array_slice($cancelCancelled, $start, $i - $start + 1));
+            $cancelRolling[] = $windowTotals > 0
+                ? round(($windowCancelled / $windowTotals) * 100, 1)
+                : 0.0;
+        }
+
+        $peakBookings = max(1, ...($cancelTotals ?: [1]));
+        $cancelVolume = array_map(
+            fn (int $total) => round(($total / $peakBookings) * 100, 1),
+            $cancelTotals
+        );
+        $cancelSummaryTotal = array_sum($cancelTotals);
+        $cancelSummaryCancelled = array_sum($cancelCancelled);
+
         $anchor = $to->copy()->startOfDay();
         $historicalStart = $anchor->copy()->subDays($historicalDays - 1);
         $historicalLabels = [];
         $historicalOccupancy = [];
-        $historicalSold = [];
-        $historicalRooms = [];
+        $historicalSoldPct = [];
 
         foreach (CarbonPeriod::create($historicalStart, '1 day', $anchor) as $day) {
             $date = Carbon::parse($day);
             $occupied = $this->occupiedRoomCount($activeReservations, $date);
+            $pct = $totalRooms > 0 ? round(($occupied / $totalRooms) * 100, 1) : 0;
             $historicalLabels[] = $date->format('d M');
-            $historicalOccupancy[] = $totalRooms > 0 ? round(($occupied / $totalRooms) * 100, 1) : 0;
-            $historicalSold[] = $occupied;
-            $historicalRooms[] = $totalRooms;
+            $historicalOccupancy[] = $pct;
+            $historicalSoldPct[] = $pct;
         }
 
         $futureStart = $anchor->copy()->addDay();
         $futureEnd = $futureStart->copy()->addDays($futureDays - 1);
         $futureLabels = [];
         $futureOccupancy = [];
-        $futureRooms = [];
 
         foreach (CarbonPeriod::create($futureStart, '1 day', $futureEnd) as $day) {
             $date = Carbon::parse($day);
             $occupied = $this->occupiedRoomCount($activeReservations, $date);
             $futureLabels[] = $date->format('d M');
             $futureOccupancy[] = $totalRooms > 0 ? round(($occupied / $totalRooms) * 100, 1) : 0;
-            $futureRooms[] = $totalRooms;
         }
 
         $roomTypeSorted = collect($roomTypeCounts)->sortDesc()->take(8);
+
+        $dowOccupancyPct = array_map(function (string $label) use ($dowRoomNights, $dowDayCounts, $totalRooms) {
+            $capacity = $totalRooms * max(0, (int) ($dowDayCounts[$label] ?? 0));
+
+            if ($capacity <= 0) {
+                return 0.0;
+            }
+
+            return round((((int) ($dowRoomNights[$label] ?? 0)) / $capacity) * 100, 1);
+        }, $dowLabels);
 
         return [
             'lead_time' => [
@@ -1353,7 +1536,7 @@ class HotelAnalyticsService
             ],
             'dow_occupancy' => [
                 'labels' => $dowLabels,
-                'occupancy' => array_map(fn ($label) => $dowOccupancy[$label] ?? 0, $dowLabels),
+                'occupancy' => $dowOccupancyPct,
                 'bookings' => array_map(fn ($label) => $dowBookings[$label] ?? 0, $dowLabels),
             ],
             'last_minute' => [
@@ -1369,20 +1552,32 @@ class HotelAnalyticsService
                 'values' => $this->percentageValues($roomTypeSorted->values()->all() ?: [0]),
             ],
             'cancellations' => [
-                'labels' => $cancelLabels,
+                'view' => $cancelView,
+                'labels' => $cancelAxisLabels,
+                'full_labels' => $cancelFullLabels,
                 'values' => $cancelValues,
+                'rolling' => $cancelRolling,
+                'rolling_window' => $rollingWindow,
+                'rolling_label' => match ($cancelView) {
+                    'daily' => '7-day avg',
+                    'weekly' => '4-week avg',
+                    default => '3-month avg',
+                },
+                'volume' => $cancelVolume,
+                'totals' => $cancelTotals,
+                'cancelled' => $cancelCancelled,
+                'summary_total' => $cancelSummaryTotal,
+                'summary_cancelled' => $cancelSummaryCancelled,
             ],
             'rates' => $this->distributionChart(collect($rateCounts)->sortDesc()->take(8)),
             'historical' => [
                 'labels' => $historicalLabels,
                 'closing_occupancy' => $historicalOccupancy,
-                'inventory_sold' => $historicalSold,
-                'total_rooms' => $historicalRooms,
+                'inventory_sold' => $historicalSoldPct,
             ],
             'future' => [
                 'labels' => $futureLabels,
                 'future_occupancy' => $futureOccupancy,
-                'total_rooms' => $futureRooms,
             ],
             'meal_plan' => $this->distributionChart(collect($mealCounts)->sortDesc()->take(8)),
             'meal_plan_ota' => $this->otaDistributionChart($mealOtaCounts),
@@ -1410,8 +1605,17 @@ class HotelAnalyticsService
         }
 
         $defaultMonths = (int) ($ui['default_from_months'] ?? 6);
-        $fromDate = $request->input('from_date', now()->subMonths($defaultMonths)->startOfMonth()->format('Y-m-d'));
         $toDate = $request->input('to_date', now()->format('Y-m-d'));
+
+        if ($request->filled('from_date')) {
+            $fromDate = $request->input('from_date');
+        } elseif ($view === 'daily') {
+            $fromDate = now()->subDays(29)->format('Y-m-d');
+        } elseif ($view === 'weekly') {
+            $fromDate = now()->subWeeks(11)->startOfWeek()->format('Y-m-d');
+        } else {
+            $fromDate = now()->subMonths($defaultMonths)->startOfMonth()->format('Y-m-d');
+        }
 
         if ($fromDate > $toDate) {
             [$fromDate, $toDate] = [$toDate, $fromDate];
@@ -1435,20 +1639,20 @@ class HotelAnalyticsService
             return '1';
         }
 
-        if ($days <= 10) {
-            return '2-10';
+        if ($days <= 9) {
+            return '2-9';
         }
 
-        if ($days <= 30) {
-            return '10-30';
+        if ($days <= 29) {
+            return '10-29';
         }
 
-        if ($days <= 60) {
-            return '30-60';
+        if ($days <= 59) {
+            return '30-59';
         }
 
-        if ($days <= 90) {
-            return '60-90';
+        if ($days <= 89) {
+            return '60-89';
         }
 
         return '90+';
@@ -1482,7 +1686,7 @@ class HotelAnalyticsService
             return array_fill(0, count($counts), 0);
         }
 
-        return array_map(fn ($count) => round(((float) $count / $total), 4), $counts);
+        return array_map(fn ($count) => round(((float) $count / $total) * 100, 2), $counts);
     }
 
     /** @param  \Illuminate\Support\Collection<int|string, int>  $counts */
@@ -1534,23 +1738,6 @@ class HotelAnalyticsService
 
     private function totalSellableRooms(Hotel $hotel): int
     {
-        $unitCount = HotelRoomUnit::query()
-            ->where('hotel_id', $hotel->id)
-            ->where('status', '!=', HotelRoomUnit::STATUS_INACTIVE)
-            ->whereHas('roomType', fn (Builder $query) => $query->where('is_enabled', true))
-            ->count();
-
-        if ($unitCount > 0) {
-            return $unitCount;
-        }
-
-        $rooms = HotelRoom::query()
-            ->where('hotel_id', $hotel->id)
-            ->where('is_enabled', true)
-            ->get();
-
-        $total = (int) $rooms->sum(fn (HotelRoom $room) => max(1, (int) $room->room_count));
-
-        return max(1, $total);
+        return $this->analytics->sellableRooms($hotel);
     }
 }

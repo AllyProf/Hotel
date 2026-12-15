@@ -16,14 +16,14 @@
         </div>
         <div class="modal-body">
           <div class="row mb-3 small">
-            <div class="col-md-4"><strong>Module</strong><br>{{ \App\Support\DepartmentProcurement::label($list->workflowKey()) }}</div>
-            <div class="col-md-4"><strong>Department</strong><br>{{ $list->department?->name ?? '—' }}</div>
-            <div class="col-md-4"><strong>Budget</strong><br>{{ $budgetTotalLabel }}</div>
-            <div class="col-md-4 mt-2"><strong>Prepared by</strong><br>{{ $list->budget_prepared_by_name ?? '—' }}</div>
-            <div class="col-md-4 mt-2"><strong>Submitted</strong><br>{{ $list->budget_prepared_at?->format('d M Y H:i') ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Module') }}</strong><br>{{ \App\Support\DepartmentProcurement::label($list->workflowKey()) }}</div>
+            <div class="col-md-4"><strong>{{ __('Department') }}</strong><br>{{ $list->department?->name ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Budget') }}</strong><br>{{ $budgetTotalLabel }}</div>
+            <div class="col-md-4 mt-2"><strong>{{ __('Prepared by') }}</strong><br>{{ $list->budget_prepared_by_name ?? '—' }}</div>
+            <div class="col-md-4 mt-2"><strong>{{ __('Submitted') }}</strong><br>{{ $list->budget_prepared_at?->format('d M Y H:i') ?? '—' }}</div>
           </div>
           @if($list->recipient_notes)
-            <p class="small mb-3"><strong>Store notes:</strong> {{ $list->recipient_notes }}</p>
+            <p class="small mb-3"><strong>{{ __('Store notes:') }}</strong> {{ $list->recipient_notes }}</p>
           @endif
           @include('hotel.erp.bar.partials._purchase-list-budget-table', [
             'purchaseList' => $list,
@@ -31,7 +31,7 @@
           ])
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>
@@ -54,9 +54,9 @@
         </div>
         <div class="modal-body">
           <div class="row mb-3 small">
-            <div class="col-md-4"><strong>Department</strong><br>{{ $list->department?->name ?? '—' }}</div>
-            <div class="col-md-4"><strong>Budget</strong><br>{{ $budgetTotalLabel }}</div>
-            <div class="col-md-4"><strong>Rejected</strong><br>{{ $list->accounting_reviewed_at?->format('d M Y H:i') ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Department') }}</strong><br>{{ $list->department?->name ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Budget') }}</strong><br>{{ $budgetTotalLabel }}</div>
+            <div class="col-md-4"><strong>{{ __('Rejected') }}</strong><br>{{ $list->accounting_reviewed_at?->format('d M Y H:i') ?? '—' }}</div>
           </div>
           @if($list->accounting_notes)
             <div class="alert alert-danger py-2 small">{{ $list->accounting_notes }}</div>
@@ -67,7 +67,7 @@
           ])
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>
@@ -89,20 +89,20 @@
         </div>
         <div class="modal-body">
           <div class="row mb-3 small">
-            <div class="col-md-4"><strong>Vendor</strong><br>{{ $order->vendor?->name ?? '—' }}</div>
-            <div class="col-md-4"><strong>Department</strong><br>{{ $order->storeDepartment?->name ?? '—' }}</div>
-            <div class="col-md-4"><strong>Total</strong><br>{{ $poBudgetLabel }}</div>
+            <div class="col-md-4"><strong>{{ __('Vendor') }}</strong><br>{{ $order->vendor?->name ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Department') }}</strong><br>{{ $order->storeDepartment?->name ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Total') }}</strong><br>{{ $poBudgetLabel }}</div>
           </div>
           <div class="table-responsive">
             <table class="table table-bordered table-hover ac-table mb-0">
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Item</th>
-                  <th class="text-right">Qty</th>
-                  <th class="text-right">Buying price</th>
-                  <th class="text-right">Tax</th>
-                  <th class="text-right">Line total</th>
+                  <th>{{ __('Item') }}</th>
+                  <th class="text-right">{{ __('Qty') }}</th>
+                  <th class="text-right">{{ __('Buying price') }}</th>
+                  <th class="text-right">{{ __('Tax') }}</th>
+                  <th class="text-right">{{ __('Line total') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -133,7 +133,7 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>

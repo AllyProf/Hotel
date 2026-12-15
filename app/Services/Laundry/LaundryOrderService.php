@@ -2,6 +2,7 @@
 
 namespace App\Services\Laundry;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelLaundryOrder;
@@ -16,6 +17,8 @@ use InvalidArgumentException;
 
 class LaundryOrderService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private FrontDeskPaymentService $deskPayments,
     ) {}
@@ -23,7 +26,7 @@ class LaundryOrderService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.laundry', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.laundry', []));
     }
 
     public function laundryServiceForHotel(Hotel $hotel): ?HotelPmsService
@@ -229,6 +232,19 @@ class LaundryOrderService
         ]);
 
         $order->update(['posted_to_folio' => true]);
+
+        $hotel = $order->hotel ?? Hotel::query()->find($reservation->hotel_id);
+        if ($hotel) {
+            app(\App\Services\FolioLedgerService::class)->postCharge(
+                $hotel,
+                $reservation->fresh(),
+                (float) $order->total,
+                'laundry',
+                __('Laundry :ticket', ['ticket' => $order->ticket_no]),
+                $order,
+                auth()->user(),
+            );
+        }
     }
 
     /** @param  list<array<string, mixed>>  $lines */

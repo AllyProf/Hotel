@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'New conference booking')
+@section('title', __('New conference booking'))
 
 @push('styles')
   @include('hotel.pms.services.partials._card-styles')
@@ -33,8 +33,8 @@
   <div class="app-title">
     <div><h1><i class="fa fa-plus"></i> New event booking</h1></div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.conference.index') }}">Conference</a></li>
-      <li class="breadcrumb-item">New</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.conference.index') }}">{{ __('Conference') }}</a></li>
+      <li class="breadcrumb-item">{{ __('New') }}</li>
     </ul>
   </div>
 
@@ -43,14 +43,14 @@
 
     @if($rates->isEmpty())
       <div class="sv-section">
-        <p class="text-muted">No active conference rates. <a href="{{ route('hotel.services.show', $service) }}#conference-rates">Configure packages</a> first.</p>
+        <p class="text-muted">No active conference rates. <a href="{{ route('hotel.services.show', $service) }}#conference-rates">{{ __('Configure packages') }}</a> first.</p>
       </div>
     @else
       <form method="POST" action="{{ route('hotel.conference.store') }}" class="sv-section">
         @csrf
 
         <div class="sw-panel">
-          <p class="sw-panel__title">Event</p>
+          <p class="sw-panel__title">{{ __('Event') }}</p>
           <div class="row">
             <div class="col-md-4">
               <div class="form-group">
@@ -60,19 +60,19 @@
             </div>
             <div class="col-md-3">
               <div class="form-group">
-                <label class="control-label">Organizer</label>
+                <label class="control-label">{{ __('Organizer') }}</label>
                 <input type="text" class="form-control" name="organizer_name" maxlength="120" value="{{ old('organizer_name') }}">
               </div>
             </div>
             <div class="col-md-3">
               <div class="form-group">
-                <label class="control-label">Company</label>
+                <label class="control-label">{{ __('Company') }}</label>
                 <input type="text" class="form-control" name="company_name" maxlength="120" value="{{ old('company_name') }}">
               </div>
             </div>
             <div class="col-md-2">
               <div class="form-group">
-                <label class="control-label">Delegates</label>
+                <label class="control-label">{{ __('Delegates') }}</label>
                 <input type="number" class="form-control js-cf-delegates" name="delegates" min="1" value="{{ old('delegates', 10) }}">
               </div>
             </div>
@@ -80,14 +80,14 @@
           <div class="row">
             <div class="col-md-3">
               <div class="form-group mb-0">
-                <label class="control-label">Start</label>
+                <label class="control-label">{{ __('Start') }}</label>
                 <input type="datetime-local" class="form-control js-cf-start" name="starts_at" required
                   value="{{ old('starts_at', now()->format('Y-m-d\T08:00')) }}">
               </div>
             </div>
             <div class="col-md-3">
               <div class="form-group mb-0">
-                <label class="control-label">End</label>
+                <label class="control-label">{{ __('End') }}</label>
                 <input type="datetime-local" class="form-control js-cf-end" name="ends_at" required
                   value="{{ old('ends_at', now()->addDay()->format('Y-m-d\T17:00')) }}">
               </div>
@@ -96,13 +96,13 @@
         </div>
 
         <div class="sw-panel">
-          <p class="sw-panel__title">Guest link</p>
+          <p class="sw-panel__title">{{ __('Guest link') }}</p>
           <div class="row">
             <div class="col-md-4">
               <div class="form-group">
-                <label class="control-label">In-house guest</label>
+                <label class="control-label">{{ __('In-house guest') }}</label>
                 <select class="form-control js-cf-reservation" name="cm_reservation_id">
-                  <option value="">External / walk-in</option>
+                  <option value="">{{ __('External / walk-in') }}</option>
                   @foreach($reservations as $res)
                     <option value="{{ $res->id }}" data-room="{{ $res->roomUnit?->room_number }}" data-guest="{{ $res->guestName() }}"
                       {{ (int) old('cm_reservation_id', $prefillReservationId ?? 0) === (int) $res->id ? 'selected' : '' }}>
@@ -114,7 +114,7 @@
             </div>
             <div class="col-md-2">
               <div class="form-group">
-                <label class="control-label">Room</label>
+                <label class="control-label">{{ __('Room') }}</label>
                 <input type="text" class="form-control js-cf-room" name="room_no" maxlength="20" value="{{ old('room_no') }}">
               </div>
             </div>
@@ -125,17 +125,17 @@
                   @if(!empty($settings['require_contact_for_external']))<span class="text-danger">*</span>@endif
                 </label>
                 <div class="sw-phone-group">
-                  <select class="js-cf-phone-code" id="cf_phone_code" aria-label="Country code"></select>
+                  <select class="js-cf-phone-code" id="cf_phone_code" aria-label="{{ __('Country code') }}"></select>
                   <input type="hidden" class="js-cf-phone-country-code" name="contact_phone_country_code"
                     value="{{ old('contact_phone_country_code', $defaultPhoneCode ?? '+255') }}">
                   <input type="tel" class="form-control js-cf-phone-local" name="contact_phone" maxlength="40"
-                    value="{{ old('contact_phone') }}" placeholder="Phone number" autocomplete="tel-national">
+                    value="{{ old('contact_phone') }}" placeholder="{{ __('Phone number') }}" autocomplete="tel-national">
                 </div>
               </div>
             </div>
             <div class="col-md-4 js-cf-external">
               <div class="form-group mb-0">
-                <label class="control-label">Email <span class="text-muted font-weight-normal">(optional)</span></label>
+                <label class="control-label">Email <span class="text-muted font-weight-normal">{{ __('(optional)') }}</span></label>
                 <div class="sw-email-wrap">
                   <input type="email" class="form-control js-cf-email" name="contact_email" maxlength="160"
                     value="{{ old('contact_email') }}" placeholder="name@example.com" autocomplete="email">
@@ -147,13 +147,13 @@
         </div>
 
         <div class="sw-panel">
-          <p class="sw-panel__title">Package &amp; pricing</p>
+          <p class="sw-panel__title">{{ __('Package &amp; pricing') }}</p>
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="control-label">Rate / package</label>
+                <label class="control-label">{{ __('Rate / package') }}</label>
                 <select class="form-control js-cf-rate" name="hotel_pms_conference_rate_id" required>
-                  <option value="">Select…</option>
+                  <option value="">{{ __('Select…') }}</option>
                   @foreach($rates as $rate)
                     <option value="{{ $rate->id }}"
                       data-unit="{{ $rate->pricing_unit }}"
@@ -168,24 +168,24 @@
             </div>
             <div class="col-md-2 js-cf-qty-wrap" style="display:none;">
               <div class="form-group">
-                <label class="control-label js-cf-qty-label">Half-days</label>
+                <label class="control-label js-cf-qty-label">{{ __('Half-days') }}</label>
                 <input type="number" step="0.5" min="0.5" class="form-control js-cf-billing" name="billing_quantity" value="{{ old('billing_quantity', 1) }}">
               </div>
             </div>
             @if($service->amount_editable)
               <div class="col-md-4">
-                <label class="control-label">Discount</label>
+                <label class="control-label">{{ __('Discount') }}</label>
                 <div class="sw-discount-wrap">
                   <select class="form-control form-control-sm js-cf-discount-type" name="discount_type">
-                    <option value="percent" {{ old('discount_type', 'percent') === 'percent' ? 'selected' : '' }}>By %</option>
-                    <option value="amount" {{ old('discount_type') === 'amount' ? 'selected' : '' }}>By amount</option>
+                    <option value="percent" {{ old('discount_type', 'percent') === 'percent' ? 'selected' : '' }}>{{ __('By %') }}</option>
+                    <option value="amount" {{ old('discount_type') === 'amount' ? 'selected' : '' }}>{{ __('By amount') }}</option>
                   </select>
                   <input type="number" step="0.01" min="0" class="form-control form-control-sm js-cf-discount-value" name="discount_value" value="{{ old('discount_value', 0) }}">
                 </div>
               </div>
             @endif
             <div class="col-md-4">
-              <label class="control-label">Estimated total</label>
+              <label class="control-label">{{ __('Estimated total') }}</label>
               <div class="sw-total-summary">
                 <span>Subtotal: <strong class="js-cf-subtotal">—</strong></span>
                 @if($service->amount_editable)
@@ -200,12 +200,12 @@
         @include('hotel.pms.partials._desk-payment-fields', ['paymentOptions' => $paymentOptions ?? []])
 
         <div class="form-group">
-          <label class="control-label">Notes</label>
+          <label class="control-label">{{ __('Notes') }}</label>
           <input type="text" class="form-control" name="notes" maxlength="500" value="{{ old('notes') }}">
         </div>
 
         <button type="submit" class="btn btn-sv" style="width:auto;padding:8px 22px;"><i class="fa fa-check"></i> Save booking</button>
-        <a href="{{ route('hotel.conference.index') }}" class="btn btn-light border ml-2">Cancel</a>
+        <a href="{{ route('hotel.conference.index') }}" class="btn btn-light border ml-2">{{ __('Cancel') }}</a>
       </form>
     @endif
   </div></div></div>

@@ -1,6 +1,6 @@
 @php
   $badgeClass = match ($status ?? '') {
-    'pending', 'open', 'dirty', 'stored' => 'badge-warning',
+    'pending', 'open', 'dirty', 'stored', 'awaiting_inspection' => 'badge-warning',
     'lost' => 'badge-info',
     'found' => 'badge-primary',
     'in_progress', 'waiting_parts' => 'badge-info',
@@ -11,4 +11,4 @@
     default => 'badge-light',
   };
 @endphp
-<span class="badge {{ $badgeClass }}">{{ $label ?? $status }}</span>
+<span class="badge {{ $badgeClass }}">{{ __((string) ($label ?? $status)) }}</span>

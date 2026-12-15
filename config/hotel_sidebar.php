@@ -1,8 +1,11 @@
 <?php
 
 /**
- * Hotel sidebar menu — grouped like Aiosell Live.
- * Each group/item lists plan feature keys; visible when the hotel plan includes any of them.
+ * Hotel sidebar menu — original Aiosell-style layout,
+ * with current Operations + Physical Security kept intact.
+ *
+ * Visibility: plan features (if listed) and permissions (if listed).
+ * Hotel admins bypass permission checks.
  */
 return [
     'account_group' => [
@@ -16,7 +19,10 @@ return [
             ['label' => 'Branches', 'icon' => 'fa fa-sitemap', 'features' => ['groups_chain_hotels_system'], 'route' => 'hotel.branches.index', 'route_is' => 'hotel.branches.*'],
             ['label' => 'Roles & Permissions', 'icon' => 'fa fa-shield', 'features' => ['hr_employee_management_system'], 'route' => 'hotel.roles.index', 'route_is' => 'hotel.roles.*'],
             ['label' => 'Staff', 'icon' => 'fa fa-users', 'features' => ['hr_employee_management_system'], 'route' => 'hotel.staff.index', 'route_is' => 'hotel.staff.*'],
-            ['label' => 'Invoices', 'icon' => 'fa fa-file-text-o', 'route' => null, 'route_is' => null],
+            ['label' => 'Invitations', 'icon' => 'fa fa-envelope', 'features' => ['hr_employee_management_system'], 'route' => 'hotel.invitations.index', 'route_is' => 'hotel.invitations.*', 'permissions' => ['staff.manage']],
+            ['label' => 'Access & Security', 'icon' => 'fa fa-lock', 'features' => ['hr_employee_management_system'], 'route' => 'hotel.access-security.index', 'route_is' => 'hotel.access-security.*', 'permissions' => ['staff.manage', 'roles.manage', 'audit.view', 'access.security.manage']],
+            ['label' => 'Audit Logs', 'icon' => 'fa fa-list-alt', 'route' => 'hotel.audit-logs.index', 'route_is' => 'hotel.audit-logs.*', 'permissions' => ['audit.view', 'settings.view']],
+            ['label' => 'Invoices', 'icon' => 'fa fa-file-text-o', 'route' => 'hotel.invoices.index', 'route_is' => 'hotel.invoices.*'],
         ],
     ],
 
@@ -61,9 +67,47 @@ return [
                 ['label' => 'Conference', 'icon' => 'fa fa-users', 'features' => ['property_management_system'], 'route' => 'hotel.conference.index', 'route_is' => 'hotel.conference.*'],
                 ['label' => 'Reports', 'icon' => 'fa fa-file-text-o', 'features' => ['property_management_system'], 'route' => 'hotel.reports.index', 'route_is' => 'hotel.reports.*'],
                 ['label' => 'Expenses', 'icon' => 'fa fa-dollar', 'features' => ['accounting_expenses_system'], 'route' => 'hotel.expenses.index', 'route_is' => 'hotel.expenses.*'],
-                ['label' => 'Leads', 'icon' => 'fa fa-bars', 'features' => ['crm_leads_management_system']],
+                ['label' => 'Leads', 'icon' => 'fa fa-bars', 'features' => ['crm_leads_management_system'], 'route' => 'hotel.crm.index', 'route_is' => 'hotel.crm.*'],
                 ['label' => 'Payment Gateway', 'icon' => 'fa fa-link', 'features' => ['property_management_system'], 'route' => 'hotel.payment-gateway.index', 'route_is' => 'hotel.payment-gateway.*'],
                 ['label' => 'Logs', 'icon' => 'fa fa-file-text-o', 'features' => ['property_management_system'], 'route' => 'hotel.logs.index', 'route_is' => 'hotel.logs.*'],
+            ],
+        ],
+        [
+            'key' => 'operations',
+            'label' => 'Operations',
+            'icon' => 'fa fa-briefcase',
+            'features' => ['property_management_system', 'physical_security_management'],
+            'permissions' => [
+                'pms.view',
+                'pms.manage',
+                'pms.guest_services',
+                'pms.folio',
+                'pms.reservations',
+                'hk.view',
+                'security.view',
+                'security.lost_found.manage',
+                'ops.tasks.view',
+                'ops.tasks.manage',
+                'ops.approvals.view',
+                'ops.approvals.manage',
+                'dashboard.view',
+                'departments.view',
+                'hr.view',
+                'hr.manage',
+                'staff.view',
+                'staff.manage',
+            ],
+            'items' => [
+                ['label' => 'Departments', 'icon' => 'fa fa-sitemap', 'features' => ['property_management_system', 'hr_employee_management_system'], 'route' => 'hotel.departments.index', 'route_is' => 'hotel.departments.*', 'permissions' => ['departments.view', 'hr.view', 'hr.manage', 'staff.view', 'staff.manage']],
+                ['label' => 'Guest Services', 'icon' => 'fa fa-bell-o', 'features' => ['property_management_system'], 'capabilities' => ['pms.core'], 'route' => 'hotel.guest-services.index', 'route_is' => 'hotel.guest-services.*', 'permissions' => ['pms.guest_services', 'pms.manage', 'pms.view']],
+                ['label' => 'Lost & Found', 'icon' => 'fa fa-search', 'features' => ['property_management_system', 'physical_security_management'], 'capabilities' => ['pms.core'], 'route' => 'hotel.lost-found.index', 'route_is' => 'hotel.lost-found.*', 'permissions' => ['pms.view', 'pms.manage', 'hk.view', 'security.view', 'security.lost_found.manage']],
+                ['label' => 'Services', 'icon' => 'fa fa-th-large', 'features' => ['property_management_system'], 'capabilities' => ['pms.core'], 'route' => 'hotel.services.index', 'route_is' => 'hotel.services.*', 'permissions' => ['pms.view', 'pms.manage', 'pms.folio']],
+                ['label' => 'Laundry', 'icon' => 'fa fa-shirtsinbulk', 'features' => ['property_management_system'], 'capabilities' => ['pms.core'], 'route' => 'hotel.laundry.index', 'route_is' => 'hotel.laundry.*', 'permissions' => ['pms.view', 'pms.manage', 'pms.folio']],
+                ['label' => 'Swimming Pool', 'icon' => 'fa fa-tint', 'features' => ['property_management_system'], 'capabilities' => ['pms.core'], 'route' => 'hotel.swimming.index', 'route_is' => 'hotel.swimming.*', 'permissions' => ['pms.view', 'pms.manage', 'pms.folio']],
+                ['label' => 'Conference', 'icon' => 'fa fa-users', 'features' => ['property_management_system'], 'capabilities' => ['pms.advanced_groups'], 'route' => 'hotel.conference.index', 'route_is' => 'hotel.conference.*', 'permissions' => ['pms.view', 'pms.manage', 'pms.reservations']],
+                ['label' => 'Ops Tasks', 'icon' => 'fa fa-tasks', 'features' => ['property_management_system'], 'route' => 'hotel.ops.tasks.index', 'route_is' => 'hotel.ops.tasks.*', 'permissions' => ['ops.tasks.view', 'ops.tasks.manage']],
+                ['label' => 'Notifications', 'icon' => 'fa fa-bell', 'features' => ['property_management_system'], 'route' => 'hotel.ops.notifications.index', 'route_is' => 'hotel.ops.notifications.*', 'permissions' => ['dashboard.view', 'ops.tasks.view', 'ops.tasks.manage']],
+                ['label' => 'Approvals', 'icon' => 'fa fa-check-square-o', 'features' => ['property_management_system'], 'route' => 'hotel.ops.approvals.index', 'route_is' => 'hotel.ops.approvals.*', 'permissions' => ['ops.approvals.view', 'ops.approvals.manage']],
             ],
         ],
         [
@@ -88,6 +132,46 @@ return [
                 ['label' => 'Accounts', 'icon' => 'fa fa-calculator', 'features' => ['accounting_expenses_system'], 'route' => 'hotel.accounts.index', 'route_is' => 'hotel.accounts.*'],
                 ['label' => 'HR', 'icon' => 'fa fa-id-badge', 'features' => ['hr_employee_management_system'], 'route' => 'hotel.hr.index', 'route_is' => 'hotel.hr.*'],
                 ['label' => 'Banquets', 'icon' => 'fa fa-university', 'features' => ['banquets_management_system']],
+            ],
+        ],
+        [
+            'key' => 'physical_security',
+            'label' => 'Physical Security',
+            'icon' => 'fa fa-shield',
+            'features' => ['physical_security_management'],
+            'permissions' => [
+                'security.view',
+                'security.personnel.manage',
+                'security.devices.view',
+                'security.devices.manage',
+                'security.shifts.view',
+                'security.shifts.manage',
+                'security.patrol',
+                'security.patrols.manage',
+                'security.incidents.view',
+                'security.incidents.report',
+                'security.incidents.manage',
+                'security.visitors.view',
+                'security.visitors.manage',
+                'security.access.view',
+                'security.access.manage',
+                'security.alerts.view',
+                'security.alerts.manage',
+                'security.reports.view',
+                'security.lost_found.manage',
+            ],
+            'items' => [
+                ['label' => 'Security Dashboard', 'icon' => 'fa fa-dashboard', 'route' => 'hotel.security.dashboard', 'route_is' => 'hotel.security.dashboard', 'permissions' => ['security.view']],
+                ['label' => 'Personnel', 'icon' => 'fa fa-users', 'route' => 'hotel.security.personnel.index', 'route_is' => 'hotel.security.personnel.*', 'permissions' => ['security.personnel.manage']],
+                ['label' => 'CCTV & Devices', 'icon' => 'fa fa-video-camera', 'route' => 'hotel.security.devices.index', 'route_is' => 'hotel.security.devices.*', 'permissions' => ['security.devices.view', 'security.devices.manage']],
+                ['label' => 'Access Control', 'icon' => 'fa fa-key', 'route' => 'hotel.security.access.index', 'route_is' => 'hotel.security.access.*', 'permissions' => ['security.access.view', 'security.access.manage']],
+                ['label' => 'Guard Shifts', 'icon' => 'fa fa-clock-o', 'route' => 'hotel.security.shifts.index', 'route_is' => 'hotel.security.shifts.*', 'permissions' => ['security.shifts.view', 'security.shifts.manage']],
+                ['label' => 'Patrols & Checkpoints', 'icon' => 'fa fa-map-marker', 'route' => 'hotel.security.patrols.index', 'route_is' => 'hotel.security.patrols.*', 'permissions' => ['security.patrol', 'security.patrols.manage']],
+                ['label' => 'Incidents', 'icon' => 'fa fa-exclamation-triangle', 'route' => 'hotel.security.incidents.index', 'route_is' => 'hotel.security.incidents.*', 'permissions' => ['security.incidents.view', 'security.incidents.report', 'security.incidents.manage']],
+                ['label' => 'Visitors', 'icon' => 'fa fa-id-card-o', 'route' => 'hotel.security.visitors.index', 'route_is' => 'hotel.security.visitors.*', 'permissions' => ['security.visitors.view', 'security.visitors.manage']],
+                ['label' => 'Emergency Alerts', 'icon' => 'fa fa-bell', 'route' => 'hotel.security.alerts.index', 'route_is' => 'hotel.security.alerts.*', 'permissions' => ['security.alerts.view', 'security.alerts.manage']],
+                ['label' => 'Lost & Found', 'icon' => 'fa fa-search', 'route' => 'hotel.lost-found.index', 'route_params' => ['from' => 'security'], 'route_is' => 'hotel.lost-found.*', 'permissions' => ['security.view', 'security.lost_found.manage']],
+                ['label' => 'Security Reports', 'icon' => 'fa fa-bar-chart', 'route' => 'hotel.security.reports.index', 'route_is' => 'hotel.security.reports.*', 'permissions' => ['security.reports.view']],
             ],
         ],
         [

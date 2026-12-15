@@ -18,6 +18,11 @@ class Hotel extends Model
         'name',
         'slug',
         'display_name',
+        'legal_name',
+        'logo_path',
+        'sidebar_logo_scale',
+        'property_type',
+        'star_rating',
         'email',
         'tin',
         'phone',
@@ -49,7 +54,26 @@ class Hotel extends Model
         return [
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
+            'star_rating' => 'integer',
+            'sidebar_logo_scale' => 'decimal:1',
         ];
+    }
+
+    public function logoUrl(): ?string
+    {
+        $path = trim((string) ($this->logo_path ?? ''));
+        if ($path === '') {
+            return null;
+        }
+
+        $path = ltrim(str_replace('\\', '/', $path), '/');
+        $base = rtrim(request()->getBasePath(), '/');
+
+        if (\Illuminate\Support\Facades\Storage::disk('public')->exists($path)) {
+            return $base.'/storage/'.$path;
+        }
+
+        return $base.'/media/'.$path;
     }
 
     protected static function booted(): void
@@ -61,7 +85,8 @@ class Hotel extends Model
         });
 
         static::created(function (Hotel $hotel) {
-            $hotel->ensureMainBranch();
+            // Same isolated module baseline for every hotel (Primeland, Demo Grand, future).
+            app(\App\Services\HotelProvisioningService::class)->provision($hotel);
         });
     }
 
@@ -146,6 +171,11 @@ class Hotel extends Model
         return $this->hasMany(CmReservation::class);
     }
 
+    public function saasInvoices(): HasMany
+    {
+        return $this->hasMany(HotelSaasInvoice::class);
+    }
+
     public function pmsServices(): HasMany
     {
         return $this->hasMany(HotelPmsService::class);
@@ -171,9 +201,73 @@ class Hotel extends Model
         return $this->hasMany(User::class)->where('role', User::ROLE_HOTEL_STAFF);
     }
 
+    public function securityPersonnel(): HasMany
+    {
+        return $this->hasMany(HotelSecurityPersonnel::class);
+    }
+
+    public function securityDevices(): HasMany
+    {
+        return $this->hasMany(HotelSecurityDevice::class);
+    }
+
+    public function securityShifts(): HasMany
+    {
+        return $this->hasMany(HotelSecurityShift::class);
+    }
+
+    public function securityPatrols(): HasMany
+    {
+        return $this->hasMany(HotelSecurityPatrol::class);
+    }
+
+    public function securityIncidents(): HasMany
+    {
+        return $this->hasMany(HotelSecurityIncident::class);
+    }
+
+    public function securityVisitors(): HasMany
+    {
+        return $this->hasMany(HotelSecurityVisitor::class);
+    }
+
+    public function securityAlerts(): HasMany
+    {
+        return $this->hasMany(HotelSecurityAlert::class);
+    }
+
     public function hasFeature(string $key): bool
     {
         return (bool) $this->plan?->hasFeature($key);
+    }
+
+    /** @param  list<string>  $keys */
+    public function hasAnyFeature(array $keys): bool
+    {
+        foreach ($keys as $key) {
+            if ($this->hasFeature($key)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    public function hasCapability(string $key): bool
+    {
+        return (bool) $this->plan?->hasCapability($key);
+    }
+
+    /** @param  list<string>  $keys */
+    public function hasAnyCapability(array $keys): bool
+    {
+        foreach ($keys as $key) {
+            if ($this->hasCapability($key)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function supportsMultiBranch(): bool
@@ -215,6 +309,29 @@ class Hotel extends Model
         }
 
         return $this->rooms()->count() < $max;
+    }
+
+    public function maxUsers(): int
+    {
+        return (int) ($this->plan?->max_users ?? 0);
+    }
+
+    public function canAddUser(): bool
+    {
+        $max = $this->maxUsers();
+
+        if ($max === 0) {
+            return true;
+        }
+
+        return $this->users()->count() < $max;
+    }
+
+    public function hasOverdueSaasInvoice(): bool
+    {
+        return $this->saasInvoices()
+            ->where('status', HotelSaasInvoice::STATUS_OVERDUE)
+            ->exists();
     }
 
     public function branchesLimitLabel(): string

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Live Bookings')
+@section('title', __('Live Bookings'))
 
 @push('styles')
   <style>
@@ -137,12 +137,12 @@
     }
 
     .lb-table thead th {
-      background: var(--lb-brand);
-      color: #fff;
+      background: var(--lb-brand) !important;
+      color: #fff !important;
       font-size: 12px;
       font-weight: 700;
       padding: 9px 10px;
-      border: 1px solid var(--lb-brand-dark);
+      border: 1px solid var(--lb-brand-dark) !important;
       white-space: nowrap;
       vertical-align: middle;
     }
@@ -431,19 +431,19 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-columns"></i> Live Bookings</h1>
+      <h1><i class="fa fa-columns"></i> {{ __('Live Bookings') }}</h1>
       <p>OTA reservations from Channel Manager webhooks · checks for updates every {{ $pollIntervalSeconds }} seconds</p>
     </div>
     <div class="d-flex align-items-center" style="gap:12px;">
       <span class="lb-live-badge" id="lbLiveBadge">
         <span class="lb-live-badge__dot"></span>
-        <span id="lbLiveBadgeText">Live</span>
+        <span id="lbLiveBadgeText">{{ __('Live') }}</span>
       </span>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">Dashboard</a></li>
-      <li class="breadcrumb-item">Live Bookings</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('Dashboard') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Live Bookings') }}</li>
     </ul>
   </div>
 
@@ -461,41 +461,41 @@
           <div class="lb-toolbar">
             <div class="lb-filters">
               <div class="lb-field lb-field--filter">
-                <label for="filter_by">Filter</label>
+                <label for="filter_by">{{ __('Filter') }}</label>
                 <select class="form-control form-control-sm" id="filter_by" name="filter_by">
-                  <option value="booking_date" {{ $filters['filter_by'] === 'booking_date' ? 'selected' : '' }}>Booking Date</option>
-                  <option value="checkin" {{ $filters['filter_by'] === 'checkin' ? 'selected' : '' }}>Check-in Date</option>
-                  <option value="checkout" {{ $filters['filter_by'] === 'checkout' ? 'selected' : '' }}>Check-out Date</option>
+                  <option value="booking_date" {{ $filters['filter_by'] === 'booking_date' ? 'selected' : '' }}>{{ __('Booking Date') }}</option>
+                  <option value="checkin" {{ $filters['filter_by'] === 'checkin' ? 'selected' : '' }}>{{ __('Check-in Date') }}</option>
+                  <option value="checkout" {{ $filters['filter_by'] === 'checkout' ? 'selected' : '' }}>{{ __('Check-out Date') }}</option>
                 </select>
               </div>
 
               <div class="lb-field">
-                <label for="from_date">From Date</label>
+                <label for="from_date">{{ __('From Date') }}</label>
                 <input type="date" class="form-control form-control-sm" id="from_date" name="from_date"
                   value="{{ $filters['from_date'] }}">
               </div>
 
               <div class="lb-field">
-                <label for="to_date">To Date</label>
+                <label for="to_date">{{ __('To Date') }}</label>
                 <input type="date" class="form-control form-control-sm" id="to_date" name="to_date"
                   value="{{ $filters['to_date'] }}">
               </div>
 
               <div class="lb-field">
-                <label>&nbsp;</label>
-                <button type="submit" class="btn btn-sm btn-primary btn-lb-primary d-block">Submit</button>
+                <label class="d-block">&nbsp;</label>
+                <button type="submit" class="btn btn-sm btn-primary btn-lb-primary d-block">{{ __('Submit') }}</button>
               </div>
 
               <span class="lb-toolbar-divider" aria-hidden="true"></span>
 
               <div class="lb-field lb-field--search">
-                <label for="lb_search">Search</label>
+                <label for="lb_search">{{ __('Search') }}</label>
                 <input type="text" class="form-control form-control-sm" id="lb_search" name="search"
-                  value="{{ $filters['search'] }}" placeholder="Booking ID, guest, channel">
+                  value="{{ $filters['search'] }}" placeholder="{{ __('Booking ID, guest, channel') }}">
               </div>
 
               <div class="lb-field lb-field--checkbox">
-                <label>&nbsp;</label>
+                <label class="d-block">&nbsp;</label>
                 <label class="lb-check-label">
                   <input type="checkbox" class="form-check-input" name="cancelled_only" value="1"
                     {{ $filters['cancelled_only'] ? 'checked' : '' }}>
@@ -506,22 +506,22 @@
               <div class="lb-field lb-field--actions">
                 <label>&nbsp;</label>
                 <div class="d-flex align-items-center" style="gap:8px;">
-                  <button type="submit" class="btn btn-sm btn-light border">Apply</button>
+                  <button type="submit" class="btn btn-sm btn-light border">{{ __('Apply') }}</button>
                   @if($filters['search'] || $filters['cancelled_only'] || $filters['from_date'] !== now()->subDays(7)->format('Y-m-d') || $filters['to_date'] !== now()->format('Y-m-d'))
-                    <a class="btn btn-sm btn-link px-1" href="{{ route('hotel.channel-manager.live-bookings') }}">Reset</a>
+                    <a class="btn btn-sm btn-link px-1" href="{{ route('hotel.channel-manager.live-bookings') }}">{{ __('Reset') }}</a>
                   @endif
                 </div>
               </div>
             </div>
 
             <div class="lb-toolbar-actions">
-              <span class="lb-hotel-code">Hotel code: <code>{{ $hotelCode }}</code></span>
+              <span class="lb-hotel-code">{{ __('Hotel code:') }} <code>{{ $hotelCode }}</code></span>
 
-              <button type="submit" form="lbSyncForm" class="lb-toolbar-btn" title="Sync from CM">
+              <button type="submit" form="lbSyncForm" class="lb-toolbar-btn" title="{{ __('Sync from CM') }}">
                 <i class="fa fa-refresh"></i>
               </button>
 
-              <a class="lb-toolbar-btn" href="{{ route('hotel.channel-manager.live-bookings.export', request()->query()) }}" title="Download">
+              <a class="lb-toolbar-btn" href="{{ route('hotel.channel-manager.live-bookings.export', request()->query()) }}" title="{{ __('Download') }}">
                 <i class="fa fa-download"></i>
               </a>
             </div>
@@ -536,19 +536,19 @@
           <table class="lb-table table table-hover table-bordered mb-0">
             <thead>
               <tr>
-                <th>Channel</th>
-                <th>Booking ID</th>
-                <th>Guest</th>
-                <th>Payment</th>
-                <th>Booked On</th>
-                <th>Check-in</th>
-                <th>Check-out</th>
-                <th>Room</th>
-                <th>Nights</th>
-                <th>Rooms</th>
-                <th>Meal</th>
-                <th>Price</th>
-                <th>Status</th>
+                <th>{{ __('Channel') }}</th>
+                <th>{{ __('Booking ID') }}</th>
+                <th>{{ __('Guest') }}</th>
+                <th>{{ __('Payment') }}</th>
+                <th>{{ __('Booked On') }}</th>
+                <th>{{ __('Check-in') }}</th>
+                <th>{{ __('Check-out') }}</th>
+                <th>{{ __('Room') }}</th>
+                <th>{{ __('Nights') }}</th>
+                <th>{{ __('Rooms') }}</th>
+                <th>{{ __('Meal') }}</th>
+                <th>{{ __('Price') }}</th>
+                <th>{{ __('Status') }}</th>
                 <th></th>
               </tr>
             </thead>
@@ -591,8 +591,8 @@
                   <td>
                     <button type="button"
                             class="btn btn-sm btn-outline-secondary lb-icon-btn js-lb-view"
-                            title="View booking"
-                            aria-label="View booking"
+                            title="{{ __('View booking') }}"
+                            aria-label="{{ __('View booking') }}"
                             data-booking-id="{{ $booking->booking_id }}"
                             data-record-id="{{ $booking->id }}">
                       <i class="fa fa-eye"></i>
@@ -602,8 +602,8 @@
               @empty
                 <tr>
                   <td colspan="14" class="text-center text-muted py-4">
-                    No bookings in this date range.
-                    Run <strong>Sync from CM</strong> or <code>php artisan cm:test-apis</code> to add sample data.
+                    {{ __('No bookings in this date range.') }}
+                    {{ __('Use Sync from CM to pull the latest bookings.') }}
                   </td>
                 </tr>
               @endforelse
@@ -625,20 +625,20 @@
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header" style="background:#940000;color:#fff;">
-          <h5 class="modal-title">Booking <span id="lbModalBookingId"></span></h5>
-          <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title">{{ __('Booking') }} <span id="lbModalBookingId"></span></h5>
+          <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <div class="modal-body">
           <div id="lbModalSummary"></div>
           <details class="lb-detail-raw mt-3">
-            <summary>Raw webhook payload</summary>
+            <summary>{{ __('Raw webhook payload') }}</summary>
             <pre class="lb-modal-pre" id="lbModalPayload"></pre>
           </details>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>

@@ -37,10 +37,9 @@
 
 <div class="bar-item-sell-options mt-3" data-form-scope="{{ $formScope }}" data-sell-prefix="{{ $sellPrefix }}">
   <div class="d-flex align-items-center justify-content-between mb-2">
-    <div class="bar-item-packaging-subtitle mb-0">Selling Package (Sold as)</div>
+    <div class="bar-item-packaging-subtitle mb-0">{{ __('Selling Package (Sold as)') }}</div>
     <button type="button" class="btn btn-sm btn-outline-danger js-bar-add-sell-option">
-      <i class="fa fa-plus"></i> Add
-    </button>
+      <i class="fa fa-plus"></i>{{ __('Add') }}</button>
   </div>
 
   <div class="js-bar-sell-options-body">
@@ -52,10 +51,10 @@
       @endphp
       <div class="row js-bar-sell-option-row align-items-end">
         <div class="col-sm-4">
-          <label class="control-label small mb-1">Sale unit</label>
+          <label class="control-label small mb-1">{{ __('Sale unit') }}</label>
           <select class="form-control form-control-sm js-bar-sell-package @error($sellError($sIndex, 'package_id')) is-invalid @enderror"
             name="{{ $sellPrefix }}[{{ $sIndex }}][package_id]" data-field="package_id">
-            <option value="">Select unit</option>
+            <option value="">{{ __('Select unit') }}</option>
             @foreach($packages as $package)
               @php $pkgLabel = $package->abbreviation ?: $package->name; @endphp
               <option value="{{ $package->id }}" data-unit-label="{{ $pkgLabel }}"
@@ -65,7 +64,7 @@
           @error($sellError($sIndex, 'package_id'))<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
         </div>
         <div class="col-sm-3">
-          <label class="control-label small mb-1">Pieces per sale unit</label>
+          <label class="control-label small mb-1">{{ __('Pieces per sale unit') }}</label>
           <input type="number" class="form-control form-control-sm bar-item-no-spinners @error($sellError($sIndex, 'pieces_per_sell_unit')) is-invalid @enderror"
             name="{{ $sellPrefix }}[{{ $sIndex }}][pieces_per_sell_unit]" data-field="pieces_per_sell_unit"
             step="0.01" min="0.01" value="{{ $sellRow['pieces_per_sell_unit'] ?? 1 }}">
@@ -73,14 +72,14 @@
           @error($sellError($sIndex, 'pieces_per_sell_unit'))<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
         </div>
         <div class="col-sm-3">
-          <label class="control-label small mb-1">Sell price</label>
+          <label class="control-label small mb-1">{{ __('Sell price') }}</label>
           <input type="number" class="form-control form-control-sm bar-item-no-spinners @error($sellError($sIndex, 'unit_price')) is-invalid @enderror"
             name="{{ $sellPrefix }}[{{ $sIndex }}][unit_price]" data-field="unit_price"
             step="0.01" min="0" value="{{ $sellRow['unit_price'] ?? '' }}" placeholder="0">
           @error($sellError($sIndex, 'unit_price'))<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
         </div>
         <div class="col-sm-2 text-right pb-1">
-          <button type="button" class="btn btn-sm btn-link text-danger p-0 js-bar-remove-sell-option" title="Remove"
+          <button type="button" class="btn btn-sm btn-link text-danger p-0 js-bar-remove-sell-option" title="{{ __('Remove') }}"
             @if(count($sellOptionsRows) <= 1) disabled @endif>
             <i class="fa fa-times fa-lg"></i>
           </button>
@@ -96,9 +95,9 @@
   <template class="js-bar-sell-option-template">
     <div class="row js-bar-sell-option-row align-items-end">
       <div class="col-sm-4">
-        <label class="control-label small mb-1">Sale unit</label>
+        <label class="control-label small mb-1">{{ __('Sale unit') }}</label>
         <select class="form-control form-control-sm js-bar-sell-package" data-field="package_id">
-          <option value="">Select unit</option>
+          <option value="">{{ __('Select unit') }}</option>
           @foreach($packages as $package)
             @php $pkgLabel = $package->abbreviation ?: $package->name; @endphp
             <option value="{{ $package->id }}" data-unit-label="{{ $pkgLabel }}">{{ $pkgLabel }}</option>
@@ -106,18 +105,18 @@
         </select>
       </div>
       <div class="col-sm-3">
-        <label class="control-label small mb-1">Pieces per sale unit</label>
+        <label class="control-label small mb-1">{{ __('Pieces per sale unit') }}</label>
         <input type="number" class="form-control form-control-sm bar-item-no-spinners" data-field="pieces_per_sell_unit"
           step="0.01" min="0.01" value="1">
-        <span class="js-bar-sell-unit-hint">piece in 1 unit</span>
+        <span class="js-bar-sell-unit-hint">{{ __('piece in 1 unit') }}</span>
       </div>
       <div class="col-sm-3">
-        <label class="control-label small mb-1">Sell price</label>
+        <label class="control-label small mb-1">{{ __('Sell price') }}</label>
         <input type="number" class="form-control form-control-sm bar-item-no-spinners" data-field="unit_price"
           step="0.01" min="0" value="" placeholder="0">
       </div>
       <div class="col-sm-2 text-right pb-1">
-        <button type="button" class="btn btn-sm btn-link text-danger p-0 js-bar-remove-sell-option" title="Remove">
+        <button type="button" class="btn btn-sm btn-link text-danger p-0 js-bar-remove-sell-option" title="{{ __('Remove') }}">
           <i class="fa fa-times fa-lg"></i>
         </button>
       </div>

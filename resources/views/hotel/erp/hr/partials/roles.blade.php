@@ -1,8 +1,8 @@
 @php $roles = $payload['roles'] ?? collect(); @endphp
 
 <div class="hr-toolbar">
-  <a href="{{ route('hotel.roles.create') }}" class="btn btn-hr-outline">Create role</a>
-  <a href="{{ route('hotel.roles.index') }}" class="btn btn-hr-outline">Full roles manager</a>
+  <a href="{{ route('hotel.roles.create') }}" class="btn btn-hr-outline">{{ __('Create role') }}</a>
+  <a href="{{ route('hotel.roles.index') }}" class="btn btn-hr-outline">{{ __('Full roles manager') }}</a>
 </div>
 
 <div class="hr-content">
@@ -10,9 +10,9 @@
     <table class="table table-bordered table-hover hr-table mb-0">
       <thead>
         <tr>
-          <th>Role</th>
-          <th>Staff</th>
-          <th>Permissions</th>
+          <th>{{ __('Role') }}</th>
+          <th>{{ __('Staff') }}</th>
+          <th>{{ __('Permissions') }}</th>
           <th></th>
         </tr>
       </thead>
@@ -27,11 +27,11 @@
             </td>
             <td>{{ $role->users_count }}</td>
             <td>{{ count($role->permissionList()) }}</td>
-            <td><a href="{{ route('hotel.roles.edit', $role) }}" class="btn btn-sm btn-primary">Edit</a></td>
+            <td><a href="{{ route('hotel.roles.edit', $role) }}" class="btn btn-sm btn-primary">{{ __('Edit') }}</a></td>
           </tr>
         @empty
           <tr>
-            <td colspan="4" class="text-center text-muted py-4">No roles.</td>
+            <td colspan="4" class="text-center text-muted py-4">{{ __('No roles.') }}</td>
           </tr>
         @endforelse
       </tbody>

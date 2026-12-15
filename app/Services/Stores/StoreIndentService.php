@@ -2,6 +2,7 @@
 
 namespace App\Services\Stores;
 
+use App\Auditing\Support\RecordsErpAudit;
 use App\Models\Hotel;
 use App\Models\HotelStoreIndent;
 use App\Models\HotelStoreIndentItem;
@@ -12,6 +13,8 @@ use InvalidArgumentException;
 
 class StoreIndentService
 {
+    use RecordsErpAudit;
+
     public function __construct(
         private StoreDepartmentStockService $departmentStock,
     ) {}
@@ -203,7 +206,17 @@ class StoreIndentService
                 'received_by' => null,
             ]);
 
-            return $indent->fresh(['department', 'items']);
+            $fresh = $indent->fresh(['department', 'items']);
+            $this->auditErp(
+                $hotel,
+                'stores.indent.approved',
+                'Indent '.$fresh->indent_number.' approved (stock issued)',
+                $fresh,
+                ['status' => $fresh->status],
+                $fresh->indent_number,
+            );
+
+            return $fresh;
         });
     }
 

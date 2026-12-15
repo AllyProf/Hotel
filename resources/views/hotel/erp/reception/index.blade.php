@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Reception · Procurement')
+@section('title', __('Reception · Procurement'))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
@@ -9,12 +9,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-desktop"></i> Reception <small class="text-muted">Purchase orders</small></h1>
+      <h1><i class="fa fa-desktop"></i>{{ __('Reception') }}<small class="text-muted">{{ __('Purchase orders') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">Reception</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Reception') }}</li>
     </ul>
   </div>
 
@@ -36,7 +36,7 @@
           <li class="nav-item">
             <a class="nav-link {{ ($tab ?? '') === $key ? 'active' : '' }}"
               href="{{ route('hotel.reception.index', ['tab' => $key, 'department' => request('department')]) }}">
-              {{ $label }}
+              {{ __($label) }}
               @if($key === 'stock-receive' && ($stockReceivePendingCount ?? 0) > 0)
                 <span class="badge badge-warning ml-1">{{ $stockReceivePendingCount }}</span>
               @endif

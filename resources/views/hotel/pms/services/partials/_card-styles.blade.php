@@ -185,5 +185,10 @@
   .btn-sv:hover {
     background: var(--sv-brand-dark) !important;
     border-color: var(--sv-brand-dark) !important;
+    color: #fff !important;
+  }
+
+  .btn-sv:hover * {
+    color: #fff !important;
   }
 </style>

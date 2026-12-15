@@ -4,7 +4,9 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Plan;
+use App\Services\PlanCapabilityService;
 use App\Services\PlanFeatureService;
+use App\Services\PlatformActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -12,7 +14,11 @@ use Illuminate\View\View;
 
 class PlanController extends Controller
 {
-    public function __construct(private PlanFeatureService $features) {}
+    public function __construct(
+        private PlanFeatureService $features,
+        private PlanCapabilityService $capabilities,
+        private PlatformActivityLogger $activity,
+    ) {}
 
     public function index(): View
     {
@@ -23,18 +29,22 @@ class PlanController extends Controller
 
     public function create(): View
     {
-        $featureOptions = $this->features->all();
-
-        return view('admin.plans.create', compact('featureOptions'));
+        return view('admin.plans.create', [
+            'featureOptions' => $this->features->all(),
+            'capabilityGroups' => $this->capabilities->grouped(),
+            'selectedCapabilities' => [],
+        ]);
     }
 
     public function store(Request $request): RedirectResponse
     {
         $validated = $this->validatePlan($request);
         $validated['features'] = array_values($validated['features'] ?? []);
+        $validated['capabilities'] = array_values($validated['capabilities'] ?? []);
         $validated['is_active'] = $request->boolean('is_active', true);
 
-        Plan::create($validated);
+        $plan = Plan::create($validated);
+        $this->activity->log('plan.created', 'Created plan '.$plan->name, null, $plan);
 
         return redirect()
             ->route('admin.plans.index')
@@ -43,18 +53,23 @@ class PlanController extends Controller
 
     public function edit(Plan $plan): View
     {
-        $featureOptions = $this->features->all();
-
-        return view('admin.plans.edit', compact('plan', 'featureOptions'));
+        return view('admin.plans.edit', [
+            'plan' => $plan,
+            'featureOptions' => $this->features->all(),
+            'capabilityGroups' => $this->capabilities->grouped(),
+            'selectedCapabilities' => $plan->enabledCapabilityKeys(),
+        ]);
     }
 
     public function update(Request $request, Plan $plan): RedirectResponse
     {
         $validated = $this->validatePlan($request, $plan->id);
         $validated['features'] = array_values($validated['features'] ?? []);
+        $validated['capabilities'] = array_values($validated['capabilities'] ?? []);
         $validated['is_active'] = $request->boolean('is_active');
 
         $plan->update($validated);
+        $this->activity->log('plan.updated', 'Updated plan '.$plan->name, null, $plan);
 
         return redirect()
             ->route('admin.plans.index')
@@ -75,6 +90,8 @@ class PlanController extends Controller
             'sort_order' => ['nullable', 'integer', 'min:0'],
             'features' => ['nullable', 'array'],
             'features.*' => ['string', Rule::in($this->features->keys())],
+            'capabilities' => ['nullable', 'array'],
+            'capabilities.*' => ['string', Rule::in($this->capabilities->keys())],
         ]);
     }
 }

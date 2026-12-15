@@ -14,10 +14,10 @@
         · {{ \App\Models\HotelStoreConsumption::formatQuantity($viewStoreConsumption->totalQuantity()) }} total qty
       </p>
       @if($roomLabels !== [])
-        <p class="text-muted small mb-0 mt-1"><strong>Room(s):</strong> {{ implode(', ', $roomLabels) }}</p>
+        <p class="text-muted small mb-0 mt-1"><strong>{{ __('Room(s):') }}</strong> {{ implode(', ', $roomLabels) }}</p>
       @endif
     </div>
-    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
   </div>
   <div class="modal-body pt-0 pb-0">
     <div class="stores-modal-divider"></div>
@@ -25,12 +25,12 @@
       <table class="table table-bordered stores-po-list-table mb-0">
         <thead>
           <tr>
-            <th>Item</th>
-            <th class="text-right">Qty</th>
+            <th>{{ __('Item') }}</th>
+            <th class="text-right">{{ __('Qty') }}</th>
             @if($consumptionShowRoomDistribution ?? false)
-              <th>Room(s)</th>
+              <th>{{ __('Room(s)') }}</th>
             @endif
-            <th>Comments</th>
+            <th>{{ __('Comments') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -52,7 +52,7 @@
         </tbody>
         <tfoot>
           <tr>
-            <th>Total</th>
+            <th>{{ __('Total') }}</th>
             <th class="text-right">{{ \App\Models\HotelStoreConsumption::formatQuantity($viewStoreConsumption->totalQuantity()) }}</th>
             @if($consumptionShowRoomDistribution ?? false)
               <th></th>
@@ -64,6 +64,6 @@
     </div>
   </div>
   <div class="modal-footer stores-po-modal-footer">
-    <button type="button" class="btn btn-stores-cancel" data-dismiss="modal">Close</button>
+    <button type="button" class="btn btn-stores-cancel" data-dismiss="modal">{{ __('Close') }}</button>
   </div>
 </div>

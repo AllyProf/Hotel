@@ -5,10 +5,10 @@
   $inputId = $id ?? $inputName;
   $selectClass = trim('form-control '.($class ?? ''));
   $labels = [
-    'EP' => 'Room only',
-    'CP' => 'With breakfast',
-    'MAP' => 'Half board',
-    'AP' => 'Full board',
+    'EP' => __('Room only'),
+    'CP' => __('With breakfast'),
+    'MAP' => __('Half board'),
+    'AP' => __('Full board'),
   ];
 @endphp
 

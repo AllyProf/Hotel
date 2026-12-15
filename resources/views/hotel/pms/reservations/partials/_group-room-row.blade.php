@@ -46,7 +46,7 @@
     </div>
     <div class="text-center">
       @if(!empty($showRemove))
-        <button type="button" class="gb-remove-row js-gb-remove-row" title="Remove row">&times;</button>
+        <button type="button" class="gb-remove-row js-gb-remove-row" title="{{ __('Remove row') }}">&times;</button>
       @endif
     </div>
   </div>

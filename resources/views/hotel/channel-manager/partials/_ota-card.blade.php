@@ -17,9 +17,9 @@
       <span class="ota-card__name">{{ $ota['name'] }}</span>
     </div>
     @if($isMapped)
-      <span class="badge badge-success ota-card__badge">Connected</span>
+      <span class="badge badge-success ota-card__badge">{{ __('Connected') }}</span>
     @else
-      <span class="badge badge-secondary ota-card__badge">Not set up</span>
+      <span class="badge badge-secondary ota-card__badge">{{ __('Not set up') }}</span>
     @endif
   </div>
 
@@ -31,14 +31,14 @@
   </div>
 
   <div class="ota-card__body">
-    <button type="button" class="btn btn-secondary btn-sm btn-block mb-2">Get your hotel code</button>
+    <button type="button" class="btn btn-secondary btn-sm btn-block mb-2">{{ __('Get your hotel code') }}</button>
 
     <input type="text"
       class="form-control form-control-sm mb-2 js-ota-hotel-code"
-      placeholder="Hotel Code"
+      placeholder="{{ __('Hotel Code') }}"
       value="{{ $connection['hotel_code'] ?? '' }}">
 
-    <button type="button" class="btn btn-secondary btn-sm btn-block mb-3 js-ota-fetch">Fetch Hotel Info</button>
+    <button type="button" class="btn btn-secondary btn-sm btn-block mb-3 js-ota-fetch">{{ __('Fetch Hotel Info') }}</button>
 
     <div class="ota-card__fetch-area js-ota-fetch-area">
       @if($isMapped)
@@ -46,12 +46,12 @@
         <div class="mt-2">Connected · {{ $connection['hotel_code'] }}</div>
       @else
         <i class="fa fa-cloud-download"></i>
-        <div>Fetch to map</div>
+        <div>{{ __('Fetch to map') }}</div>
       @endif
     </div>
 
     <div class="form-group mb-2">
-      <label class="control-label small mb-1">Currency</label>
+      <label class="control-label small mb-1">{{ __('Currency') }}</label>
       <select class="form-control form-control-sm js-ota-currency">
         @foreach(['USD', 'INR', 'EUR', 'GBP', 'TZS'] as $currency)
           <option value="{{ $currency }}" {{ ($connection['currency'] ?? 'USD') === $currency ? 'selected' : '' }}>{{ $currency }}</option>
@@ -60,7 +60,7 @@
     </div>
 
     <div class="form-group mb-3">
-      <label class="control-label small mb-1">Rate Multiplier</label>
+      <label class="control-label small mb-1">{{ __('Rate Multiplier') }}</label>
       <div class="ota-stepper js-ota-stepper">
         <button type="button" class="ota-step-minus">−</button>
         <input type="text" class="js-ota-multiplier" value="{{ number_format((float) ($connection['rate_multiplier'] ?? 1), 1, '.', '') }}" readonly>
@@ -68,6 +68,6 @@
       </div>
     </div>
 
-    <button type="button" class="btn btn-primary btn-block js-ota-submit">Submit Mapping</button>
+    <button type="button" class="btn btn-primary btn-block js-ota-submit">{{ __('Submit Mapping') }}</button>
   </div>
 </div>

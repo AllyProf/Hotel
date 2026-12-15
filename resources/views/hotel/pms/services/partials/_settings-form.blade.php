@@ -22,15 +22,15 @@
 
     @if($service->isLaundry())
       <p class="text-muted small mb-3">
-        Laundry is priced per item in <strong>Item Prices</strong> below (each row has its own currency and unit).
-        Set a <strong>default currency</strong> here for new price rows and tickets; change hotel-wide currency under Settings → Hotel if needed.
+        Laundry is priced per item in <strong>{{ __('Item Prices') }}</strong> below (each row has its own currency and unit).
+        Set a <strong>{{ __('default currency') }}</strong> here for new price rows and tickets; change hotel-wide currency under Settings → Hotel if needed.
       </p>
       <input type="hidden" name="amount" value="0">
       <input type="hidden" name="pricing_unit" value="{{ old('pricing_unit', $service->pricing_unit ?: 'per_use') }}">
       <div class="row">
         <div class="col-md-4">
           <div class="form-group mb-3">
-            <label class="control-label">Default currency</label>
+            <label class="control-label">{{ __('Default currency') }}</label>
             @include('partials._currency-select', [
               'name' => 'currency',
               'selected' => $serviceCurrency,
@@ -41,17 +41,17 @@
         </div>
         <div class="col-md-4">
           <div class="form-group mb-3">
-            <label class="control-label">Tax</label>
+            <label class="control-label">{{ __('Tax') }}</label>
             <select class="form-control js-sv-tax-mode" name="tax_mode" required>
-              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>No Tax</option>
+              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>{{ __('No Tax') }}</option>
               <option value="vat" {{ $taxMode === 'vat' ? 'selected' : '' }}>{{ $vatLabel }}</option>
-              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>Custom</option>
+              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>{{ __('Custom') }}</option>
             </select>
             <input type="hidden" name="tax_category" class="js-sv-tax-category-value"
               value="{{ $taxMode === 'vat' ? $vatLabel : ($taxMode === 'custom' ? $currentTax : 'No Tax') }}">
             <div class="js-sv-tax-custom-wrap mt-2" style="{{ $taxMode === 'custom' ? '' : 'display:none;' }}">
               <input type="text" class="form-control js-sv-tax-custom-input" maxlength="60"
-                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="Tax name">
+                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="{{ __('Tax name') }}">
             </div>
             @error('tax_category')<div class="text-danger small">{{ $message }}</div>@enderror
           </div>
@@ -62,7 +62,7 @@
         $confDefaultCurrency = in_array($serviceCurrency, ['TZS', 'USD'], true) ? $serviceCurrency : 'TZS';
       @endphp
       <p class="text-muted small mb-3">
-        Event pricing is set in <strong>Conference rates &amp; packages</strong> below (per day, half-day, delegate, or fixed).
+        Event pricing is set in <strong>{{ __('Conference rates &amp; packages') }}</strong> below (per day, half-day, delegate, or fixed).
         Default currency applies to new rate rows.
       </p>
       <input type="hidden" name="amount" value="0">
@@ -70,26 +70,26 @@
       <div class="row">
         <div class="col-md-4">
           <div class="form-group mb-3">
-            <label class="control-label">Default currency (TZS / USD)</label>
+            <label class="control-label">{{ __('Default currency (TZS / USD)') }}</label>
             <select class="form-control" name="currency" required>
-              <option value="TZS" {{ $confDefaultCurrency === 'TZS' ? 'selected' : '' }}>TZS — TZ Shilling</option>
-              <option value="USD" {{ $confDefaultCurrency === 'USD' ? 'selected' : '' }}>USD — US Dollar</option>
+              <option value="TZS" {{ $confDefaultCurrency === 'TZS' ? 'selected' : '' }}>{{ __('TZS — TZ Shilling') }}</option>
+              <option value="USD" {{ $confDefaultCurrency === 'USD' ? 'selected' : '' }}>{{ __('USD — US Dollar') }}</option>
             </select>
           </div>
         </div>
         <div class="col-md-4">
           <div class="form-group mb-3">
-            <label class="control-label">Tax</label>
+            <label class="control-label">{{ __('Tax') }}</label>
             <select class="form-control js-sv-tax-mode" name="tax_mode" required>
-              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>No Tax</option>
+              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>{{ __('No Tax') }}</option>
               <option value="vat" {{ $taxMode === 'vat' ? 'selected' : '' }}>{{ $vatLabel }}</option>
-              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>Custom</option>
+              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>{{ __('Custom') }}</option>
             </select>
             <input type="hidden" name="tax_category" class="js-sv-tax-category-value"
               value="{{ $taxMode === 'vat' ? $vatLabel : ($taxMode === 'custom' ? $currentTax : 'No Tax') }}">
             <div class="js-sv-tax-custom-wrap mt-2" style="{{ $taxMode === 'custom' ? '' : 'display:none;' }}">
               <input type="text" class="form-control js-sv-tax-custom-input" maxlength="60"
-                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="Tax name">
+                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="{{ __('Tax name') }}">
             </div>
           </div>
         </div>
@@ -99,7 +99,7 @@
         $swimDefaultCurrency = in_array($serviceCurrency, ['TZS', 'USD'], true) ? $serviceCurrency : 'TZS';
       @endphp
       <p class="text-muted small mb-3">
-        Pool pricing is configured in <strong>Pool rate plans</strong> below (per person / hour / day, adult vs child, TZS or USD).
+        Pool pricing is configured in <strong>{{ __('Pool rate plans') }}</strong> below (per person / hour / day, adult vs child, TZS or USD).
         Default currency here is used when new rate rows are created.
       </p>
       <input type="hidden" name="amount" value="0">
@@ -107,27 +107,27 @@
       <div class="row">
         <div class="col-md-4">
           <div class="form-group mb-3">
-            <label class="control-label">Default currency (TZS / USD)</label>
+            <label class="control-label">{{ __('Default currency (TZS / USD)') }}</label>
             <select class="form-control" name="currency" required>
-              <option value="TZS" {{ $swimDefaultCurrency === 'TZS' ? 'selected' : '' }}>TZS — TZ Shilling</option>
-              <option value="USD" {{ $swimDefaultCurrency === 'USD' ? 'selected' : '' }}>USD — US Dollar</option>
+              <option value="TZS" {{ $swimDefaultCurrency === 'TZS' ? 'selected' : '' }}>{{ __('TZS — TZ Shilling') }}</option>
+              <option value="USD" {{ $swimDefaultCurrency === 'USD' ? 'selected' : '' }}>{{ __('USD — US Dollar') }}</option>
             </select>
             @error('currency')<div class="text-danger small">{{ $message }}</div>@enderror
           </div>
         </div>
         <div class="col-md-4">
           <div class="form-group mb-3">
-            <label class="control-label">Tax</label>
+            <label class="control-label">{{ __('Tax') }}</label>
             <select class="form-control js-sv-tax-mode" name="tax_mode" required>
-              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>No Tax</option>
+              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>{{ __('No Tax') }}</option>
               <option value="vat" {{ $taxMode === 'vat' ? 'selected' : '' }}>{{ $vatLabel }}</option>
-              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>Custom</option>
+              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>{{ __('Custom') }}</option>
             </select>
             <input type="hidden" name="tax_category" class="js-sv-tax-category-value"
               value="{{ $taxMode === 'vat' ? $vatLabel : ($taxMode === 'custom' ? $currentTax : 'No Tax') }}">
             <div class="js-sv-tax-custom-wrap mt-2" style="{{ $taxMode === 'custom' ? '' : 'display:none;' }}">
               <input type="text" class="form-control js-sv-tax-custom-input" maxlength="60"
-                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="Tax name">
+                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="{{ __('Tax name') }}">
             </div>
             @error('tax_category')<div class="text-danger small">{{ $message }}</div>@enderror
           </div>
@@ -137,7 +137,7 @@
       <div class="row">
         <div class="col-md-3">
           <div class="form-group mb-3">
-            <label class="control-label">Currency</label>
+            <label class="control-label">{{ __('Currency') }}</label>
             @include('partials._currency-select', [
               'name' => 'currency',
               'selected' => $serviceCurrency,
@@ -148,7 +148,7 @@
         </div>
         <div class="col-md-3">
           <div class="form-group mb-3">
-            <label class="control-label">Amount</label>
+            <label class="control-label">{{ __('Amount') }}</label>
             <div class="input-group">
               <span class="input-group-text js-sv-currency-prefix">{{ $serviceCurrency }}</span>
               <input type="number" class="form-control" name="amount" step="0.01" min="0" required
@@ -159,7 +159,7 @@
         </div>
         <div class="col-md-3">
           <div class="form-group mb-3">
-            <label class="control-label">Pricing Unit</label>
+            <label class="control-label">{{ __('Pricing Unit') }}</label>
             <select class="form-control" name="pricing_unit" required>
               @foreach($pricingUnits as $key => $label)
                 <option value="{{ $key }}" {{ old('pricing_unit', $service->pricing_unit) === $key ? 'selected' : '' }}>
@@ -172,17 +172,17 @@
         </div>
         <div class="col-md-3">
           <div class="form-group mb-3">
-            <label class="control-label">Tax</label>
+            <label class="control-label">{{ __('Tax') }}</label>
             <select class="form-control js-sv-tax-mode" name="tax_mode" required>
-              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>No Tax</option>
+              <option value="no_tax" {{ $taxMode === 'no_tax' ? 'selected' : '' }}>{{ __('No Tax') }}</option>
               <option value="vat" {{ $taxMode === 'vat' ? 'selected' : '' }}>{{ $vatLabel }}</option>
-              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>Custom</option>
+              <option value="custom" {{ $taxMode === 'custom' ? 'selected' : '' }}>{{ __('Custom') }}</option>
             </select>
             <input type="hidden" name="tax_category" class="js-sv-tax-category-value"
               value="{{ $taxMode === 'vat' ? $vatLabel : ($taxMode === 'custom' ? $currentTax : 'No Tax') }}">
             <div class="js-sv-tax-custom-wrap mt-2" style="{{ $taxMode === 'custom' ? '' : 'display:none;' }}">
               <input type="text" class="form-control js-sv-tax-custom-input" maxlength="60"
-                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="Tax name">
+                value="{{ $taxMode === 'custom' ? $currentTax : '' }}" placeholder="{{ __('Tax name') }}">
             </div>
             @error('tax_category')<div class="text-danger small">{{ $message }}</div>@enderror
           </div>
@@ -212,18 +212,18 @@
           <label class="animated-checkbox js-sv-tax-inclusive-wrap" style="{{ $showTaxInclusive ? '' : 'display:none;' }}">
             <input type="checkbox" name="tax_inclusive" value="1" class="js-sv-tax-inclusive"
               {{ old('tax_inclusive', $service->tax_inclusive && $showTaxInclusive) ? 'checked' : '' }}>
-            <span class="label-text">Tax inclusive</span>
+            <span class="label-text">{{ __('Tax inclusive') }}</span>
           </label>
           <label class="animated-checkbox">
             <input type="checkbox" name="visible_on_be" value="1"
               {{ old('visible_on_be', $service->visible_on_be) ? 'checked' : '' }}>
-            <span class="label-text">Visible on booking engine</span>
+            <span class="label-text">{{ __('Visible on booking engine') }}</span>
           </label>
           @if(! $service->isLaundry())
             <label class="animated-checkbox">
               <input type="checkbox" name="amount_editable" value="1"
                 {{ old('amount_editable', $service->amount_editable) ? 'checked' : '' }}>
-              <span class="label-text">Editable at front desk</span>
+              <span class="label-text">{{ __('Editable at front desk') }}</span>
             </label>
           @else
             <input type="hidden" name="amount_editable" value="1">
@@ -231,7 +231,7 @@
           <label class="animated-checkbox">
             <input type="checkbox" name="is_active" value="1"
               {{ old('is_active', $service->is_active) ? 'checked' : '' }}>
-            <span class="label-text">Active</span>
+            <span class="label-text">{{ __('Active') }}</span>
           </label>
         </div>
       </div>

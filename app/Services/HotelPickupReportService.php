@@ -2,27 +2,27 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
-use App\Models\HotelRatePlan;
-use App\Services\ChannelManager\ChannelManagerCodeResolver;
+use App\Models\HotelRateInventory;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 
 class HotelPickupReportService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
-        private ChannelManagerCodeResolver $codes,
-        private RateInventoryService $rates,
+        private HotelAnalyticsFoundation $analytics,
     ) {}
 
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_analytics.pickup_report', []);
+        return $this->translateHotelPmsUi(config('hotel_analytics.pickup_report', []));
     }
 
     /** @return array<string, mixed> */
@@ -46,9 +46,17 @@ class HotelPickupReportService
         $pickupDate = $request->input('pickup_date', now()->format('Y-m-d'));
         $pickupFrom = $request->input('pickup_from', now()->subDays(10)->format('Y-m-d'));
         $pickupTo = $request->input('pickup_to', now()->format('Y-m-d'));
+        $maxRangeDays = (int) ($ui['max_range_days'] ?? 90);
 
         if ($pickupFrom > $pickupTo) {
             [$pickupFrom, $pickupTo] = [$pickupTo, $pickupFrom];
+        }
+
+        $from = Carbon::parse($pickupFrom)->startOfDay();
+        $to = Carbon::parse($pickupTo)->startOfDay();
+
+        if ($from->diffInDays($to) > $maxRangeDays) {
+            $pickupTo = $from->copy()->addDays($maxRangeDays)->format('Y-m-d');
         }
 
         return [
@@ -64,32 +72,41 @@ class HotelPickupReportService
     public function report(Hotel $hotel, array $filters): array
     {
         $ui = $this->uiConfig();
-        $totalRooms = $this->totalSellableRooms($hotel);
-        $currency = strtoupper($hotel->currency ?: 'USD');
-        $barPlan = $this->barRatePlan($hotel);
-        $reservations = $this->reservations($hotel);
+        $totalRooms = $this->analytics->sellableRooms($hotel);
+        $currency = $this->analytics->reportingCurrency($hotel);
+        $barPlan = $this->analytics->barRatePlan($hotel);
+        $rollingWindow = (int) ($ui['rolling_days'] ?? 7);
 
         [$pickupStart, $pickupEnd, $stayStart, $stayEnd] = $this->resolveWindows($filters, $ui);
+
+        $reservations = $this->reservations($hotel, $pickupStart, $pickupEnd, $stayStart, $stayEnd);
+        $inventory = $this->inventoryByDate($barPlan?->id, $stayStart, $stayEnd);
+        $defaults = $barPlan ? $this->analytics->defaultRates($barPlan) : ['local' => 0.0, 'international' => 0.0];
 
         $rows = [];
 
         foreach (CarbonPeriod::create($stayStart, '1 day', $stayEnd) as $day) {
             $stayDate = Carbon::parse($day)->startOfDay();
+            $dateKey = $stayDate->toDateString();
             $occupied = $this->occupiedRoomCount($reservations, $stayDate);
             $pickupStats = $this->pickupStatsForStayDate($reservations, $stayDate, $pickupStart, $pickupEnd);
-            $baseRate = $this->baseRateForDate($barPlan, $stayDate->format('Y-m-d'));
+            $baseRate = $this->analytics->displayBarRate($barPlan, $inventory->get($dateKey), $defaults);
+            $occupancyPct = $totalRooms > 0 ? round(($occupied / $totalRooms) * 100, 1) : 0.0;
 
             $rows[] = [
-                'stay_date' => $stayDate->format('Y-m-d'),
-                'stay_date_label' => $stayDate->format('d-M-Y'),
+                'stay_date' => $dateKey,
+                'stay_date_label' => $stayDate->format('d M Y'),
                 'total_rooms' => $totalRooms,
                 'rooms_occupied' => $occupied,
-                'occupancy_forecast' => $totalRooms > 0 ? round(($occupied / $totalRooms) * 100).'%' : '0%',
+                'occupancy_pct' => $occupancyPct,
+                'occupancy_forecast' => $occupancyPct.'%',
                 'pickup' => $pickupStats['pickup'],
                 'revenue' => $this->formatMoney($pickupStats['revenue']),
                 'revenue_raw' => $pickupStats['revenue'],
                 'avg_revenue' => $this->formatMoney($pickupStats['avg_revenue']),
                 'base_rate' => $this->formatRate($baseRate),
+                'base_rate_raw' => $baseRate,
+                'day_count' => 1,
             ];
         }
 
@@ -100,20 +117,82 @@ class HotelPickupReportService
         }
 
         $pickupNights = (int) collect($rows)->sum('pickup');
-        $totalRevenue = collect($rows)->sum('revenue_raw');
+        $totalRevenue = (float) collect($rows)->sum('revenue_raw');
+        $chart = $this->buildChartPayload($rows, $filters['report_type'], $rollingWindow);
 
         return [
             'rows' => array_map(function (array $row) {
-                unset($row['revenue_raw']);
+                unset($row['revenue_raw'], $row['base_rate_raw'], $row['occupancy_pct'], $row['day_count']);
 
                 return $row;
             }, $rows),
+            'chart' => $chart,
             'summary' => [
                 'room_nights_pickup' => $pickupNights,
                 'total_revenue' => $this->formatMoney($totalRevenue),
+                'total_revenue_raw' => round($totalRevenue, 2),
                 'arr' => $this->formatMoney($pickupNights > 0 ? $totalRevenue / $pickupNights : 0),
+                'avg_occupancy' => $chart['avg_occupancy'],
             ],
             'currency' => $currency,
+            'rolling_label' => match ($filters['report_type']) {
+                'week_wise' => '4-week avg',
+                'month_wise' => '3-month avg',
+                default => $rollingWindow.'-day avg',
+            },
+            'report_type' => $filters['report_type'],
+            'mode' => $filters['mode'],
+        ];
+    }
+
+    /**
+     * @param  list<array<string, mixed>>  $rows
+     * @return array<string, mixed>
+     */
+    private function buildChartPayload(array $rows, string $reportType, int $rollingWindow): array
+    {
+        $labels = [];
+        $fullLabels = [];
+        $pickup = [];
+        $occupancy = [];
+        $revenue = [];
+        $count = count($rows);
+
+        foreach ($rows as $index => $row) {
+            $fullLabels[] = (string) ($row['stay_date_label'] ?? $row['stay_date'] ?? '');
+            $pickup[] = (int) ($row['pickup'] ?? 0);
+            $occupancy[] = (float) ($row['occupancy_pct'] ?? 0);
+            $revenue[] = round((float) ($row['revenue_raw'] ?? 0), 2);
+
+            if ($reportType !== 'date_wise' || $count <= 16) {
+                $labels[] = $reportType === 'date_wise'
+                    ? Carbon::parse((string) $row['stay_date'])->format('d M')
+                    : (string) ($row['stay_date_label'] ?? '');
+            } else {
+                $day = Carbon::parse((string) $row['stay_date']);
+                $step = $count > 60 ? 7 : ($count > 31 ? 3 : 2);
+                $showTick = $index === 0
+                    || $index === $count - 1
+                    || $index % $step === 0
+                    || $day->isMonday();
+                $labels[] = $showTick ? $day->format('d M') : '';
+            }
+        }
+
+        $window = match ($reportType) {
+            'week_wise' => 4,
+            'month_wise' => 3,
+            default => max(1, $rollingWindow),
+        };
+
+        return [
+            'labels' => $labels,
+            'full_labels' => $fullLabels,
+            'pickup' => $pickup,
+            'pickup_rolling' => $this->rollingAverage($pickup, $window),
+            'occupancy' => $occupancy,
+            'revenue' => $revenue,
+            'avg_occupancy' => $occupancy === [] ? 0.0 : round(array_sum($occupancy) / count($occupancy), 1),
         ];
     }
 
@@ -154,9 +233,13 @@ class HotelPickupReportService
                 continue;
             }
 
-            $rooms = max(1, $reservation->roomCount());
+            $rooms = $reservation->analyticsRoomCount();
+            if ($rooms < 1) {
+                continue;
+            }
+
             $pickup += $rooms;
-            $revenue += $this->revenueForStayNight($reservation, $rooms);
+            $revenue += $this->revenueForStayNight($reservation);
         }
 
         return [
@@ -166,11 +249,11 @@ class HotelPickupReportService
         ];
     }
 
-    private function revenueForStayNight(CmReservation $reservation, int $rooms): float
+    private function revenueForStayNight(CmReservation $reservation): float
     {
         $nights = max(1, (int) ($reservation->roomNightCount() ?? 1));
 
-        return ((float) ($reservation->amount_after_tax ?? 0) / $nights) * $rooms;
+        return $reservation->roomAmountAfterTax() / $nights;
     }
 
     private function createdInWindow(CmReservation $reservation, Carbon $from, Carbon $to): bool
@@ -207,7 +290,7 @@ class HotelPickupReportService
             }
 
             if ($this->coversStayDate($reservation, $date)) {
-                $total += max(1, $reservation->roomCount());
+                $total += $reservation->analyticsRoomCount();
             }
         }
 
@@ -228,25 +311,32 @@ class HotelPickupReportService
             ->map(function (Collection $group, string $key) use ($period) {
                 $first = Carbon::parse($group->first()['stay_date']);
                 $label = $period === 'week'
-                    ? $first->copy()->startOfWeek()->format('d-M-Y').' - '.$first->copy()->endOfWeek()->format('d-M-Y')
+                    ? $first->copy()->startOfWeek()->format('d M').' - '.$first->copy()->endOfWeek()->format('d M Y')
                     : $first->format('M Y');
 
                 $pickup = (int) $group->sum('pickup');
-                $revenue = $group->sum('revenue_raw');
-                $occupied = (int) round($group->avg('rooms_occupied'));
+                $revenue = (float) $group->sum('revenue_raw');
+                $occupiedNights = (int) $group->sum('rooms_occupied');
                 $totalRooms = (int) ($group->first()['total_rooms'] ?? 0);
+                $dayCount = max(1, (int) $group->sum('day_count'));
+                $capacity = max(1, $totalRooms * $dayCount);
+                $occupancyPct = round(($occupiedNights / $capacity) * 100, 1);
+                $avgBase = (float) $group->avg('base_rate_raw');
 
                 return [
                     'stay_date' => $key,
                     'stay_date_label' => $label,
                     'total_rooms' => $totalRooms,
-                    'rooms_occupied' => $occupied,
-                    'occupancy_forecast' => $totalRooms > 0 ? round(($occupied / $totalRooms) * 100).'%' : '0%',
+                    'rooms_occupied' => (int) round($occupiedNights / $dayCount),
+                    'occupancy_pct' => $occupancyPct,
+                    'occupancy_forecast' => $occupancyPct.'%',
                     'pickup' => $pickup,
                     'revenue' => $this->formatMoney($revenue),
                     'revenue_raw' => $revenue,
                     'avg_revenue' => $this->formatMoney($pickup > 0 ? $revenue / $pickup : 0),
-                    'base_rate' => $group->last()['base_rate'] ?? '0',
+                    'base_rate' => $this->formatRate($avgBase),
+                    'base_rate_raw' => $avgBase,
+                    'day_count' => $dayCount,
                 ];
             })
             ->values()
@@ -254,41 +344,52 @@ class HotelPickupReportService
     }
 
     /** @return Collection<int, CmReservation> */
-    private function reservations(Hotel $hotel): Collection
+    private function reservations(Hotel $hotel, Carbon $pickupStart, Carbon $pickupEnd, Carbon $stayStart, Carbon $stayEnd): Collection
     {
-        $hotelCode = $this->codes->hotelCode($hotel);
+        $loadFrom = $pickupStart->copy()->min($stayStart->copy());
+        $loadTo = $pickupEnd->copy()->max($stayEnd->copy());
 
-        return CmReservation::query()
-            ->where(function (Builder $query) use ($hotel, $hotelCode) {
-                $query->where('hotel_id', $hotel->id)
-                    ->orWhere('hotel_code', $hotelCode);
-            })
+        return $this->analytics
+            ->scopeStayOrCreatedInWindow(
+                $this->analytics->scopeHotelReservations(CmReservation::query(), $hotel),
+                $loadFrom,
+                $loadTo
+            )
             ->get();
     }
 
-    private function barRatePlan(Hotel $hotel): ?HotelRatePlan
+    /**
+     * @return Collection<string, HotelRateInventory>
+     */
+    private function inventoryByDate(?int $planId, Carbon $from, Carbon $to): Collection
     {
-        return $hotel->ratePlans()->where('is_master', true)->first()
-            ?? $hotel->ratePlans()->orderBy('id')->first();
-    }
-
-    private function baseRateForDate(?HotelRatePlan $plan, string $dateKey): float
-    {
-        if ($plan === null) {
-            return 0;
+        if (! $planId) {
+            return collect();
         }
 
-        return $this->rates->cmRateForPlan($plan, $dateKey);
+        return HotelRateInventory::query()
+            ->where('hotel_rate_plan_id', $planId)
+            ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
+            ->get()
+            ->keyBy(fn (HotelRateInventory $row) => Carbon::parse($row->date)->toDateString());
     }
 
-    private function totalSellableRooms(Hotel $hotel): int
+    /**
+     * @param  list<int|float>  $values
+     * @return list<float>
+     */
+    private function rollingAverage(array $values, int $window): array
     {
-        $total = (int) $hotel->rooms()
-            ->where('is_enabled', true)
-            ->get()
-            ->sum(fn ($room) => max(1, (int) $room->room_count));
+        $window = max(1, $window);
+        $out = [];
 
-        return max(1, $total);
+        for ($i = 0, $n = count($values); $i < $n; $i++) {
+            $start = max(0, $i - $window + 1);
+            $slice = array_slice($values, $start, $i - $start + 1);
+            $out[] = $slice === [] ? 0.0 : round(array_sum($slice) / count($slice), 2);
+        }
+
+        return $out;
     }
 
     private function formatMoney(float $amount): string

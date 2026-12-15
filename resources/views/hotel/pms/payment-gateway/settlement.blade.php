@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Settlement Report')
+@section('title', $ui['title'] ?? __('Settlement Report'))
 
 @push('styles')
   @include('hotel.pms.payment-gateway.partials._report-styles')
@@ -9,14 +9,14 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-link"></i> {{ $ui['title'] ?? 'Settlement Report' }}</h1>
-      <p>Settlement batches and transferred amounts</p>
+      <h1><i class="fa fa-link"></i> {{ $ui['title'] ?? __('Settlement Report') }}</h1>
+      <p>{{ __('Settlement batches and transferred amounts') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.payment-gateway.index') }}">Payment Status</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Settlement Report' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.payment-gateway.index') }}">{{ __('Payment Status') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Settlement Report') }}</li>
     </ul>
   </div>
 
@@ -24,8 +24,8 @@
     <div class="col-md-12">
       <div class="tile pg-page">
         <div class="pg-header">
-          <h3>{{ $ui['title'] ?? 'Settlement Report' }}</h3>
-          <a href="{{ route('hotel.payment-gateway.index') }}" class="btn btn-sm btn-pg">Back</a>
+          <h3>{{ $ui['title'] ?? __('Settlement Report') }}</h3>
+          <a href="{{ route('hotel.payment-gateway.index') }}" class="btn btn-sm btn-pg">{{ __('Back') }}</a>
         </div>
 
         <form method="GET" action="{{ route('hotel.payment-gateway.settlement') }}" id="pgReportForm">
@@ -34,18 +34,18 @@
 
           <div class="pg-toolbar pg-toolbar--report">
             <div class="pg-field pg-field--date">
-              <label for="from_date">From Date:</label>
+              <label for="from_date">{{ __('From Date:') }}</label>
               <input type="date" class="form-control" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
             </div>
 
             <div class="pg-field pg-field--date">
-              <label for="to_date">To Date:</label>
+              <label for="to_date">{{ __('To Date:') }}</label>
               <input type="date" class="form-control" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
             </div>
 
             <div class="pg-field">
               <label>&nbsp;</label>
-              <button type="submit" class="btn btn-pg-submit">Submit</button>
+              <button type="submit" class="btn btn-pg-submit">{{ __('Submit') }}</button>
             </div>
           </div>
         </form>

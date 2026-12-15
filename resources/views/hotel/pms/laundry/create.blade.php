@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'New Laundry Ticket')
+@section('title', __('New Laundry Ticket'))
 
 @push('styles')
   @include('hotel.pms.services.partials._card-styles')
@@ -20,7 +20,7 @@
     }
     .sv-header {
       padding: 18px 20px;
-      border-bottom: 3px solid var(--sv-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .sv-header h3 {
@@ -39,8 +39,8 @@
       <p>Amounts use laundry default currency ({{ $defaultCurrency ?? 'TZS' }}) from item prices</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.laundry.index') }}">Laundry</a></li>
-      <li class="breadcrumb-item">New</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.laundry.index') }}">{{ __('Laundry') }}</a></li>
+      <li class="breadcrumb-item">{{ __('New') }}</li>
     </ul>
   </div>
 
@@ -52,7 +52,7 @@
         @endif
 
         <div class="sv-header">
-          <h3>New ticket</h3>
+          <h3>{{ __('New ticket') }}</h3>
         </div>
 
         <div class="sv-section">
@@ -62,9 +62,9 @@
       <div class="row">
         <div class="col-md-4">
           <div class="form-group">
-            <label class="control-label">In-house guest</label>
+            <label class="control-label">{{ __('In-house guest') }}</label>
             <select class="form-control js-ld-reservation" name="cm_reservation_id">
-              <option value="">Walk-in / manual room</option>
+              <option value="">{{ __('Walk-in / manual room') }}</option>
               @foreach($reservations as $res)
                 <option value="{{ $res->id }}" data-room="{{ $res->roomUnit?->room_number }}" data-guest="{{ $res->guestName() }}"
                   {{ (int) old('cm_reservation_id', $prefillReservationId ?? 0) === (int) $res->id ? 'selected' : '' }}>
@@ -79,15 +79,15 @@
             <label class="control-label">
               Room
               <span class="text-danger js-ld-room-required" style="display:none;">*</span>
-              <span class="text-muted small js-ld-room-walkin-hint">(optional for walk-in)</span>
+              <span class="text-muted small js-ld-room-walkin-hint">{{ __('(optional for walk-in)') }}</span>
             </label>
             <input type="text" class="form-control js-ld-room" name="room_no" maxlength="20" value="{{ old('room_no') }}"
-              placeholder="Optional for walk-in">
+              placeholder="{{ __('Optional for walk-in') }}">
           </div>
         </div>
         <div class="col-md-3">
           <div class="form-group">
-            <label class="control-label">Guest name</label>
+            <label class="control-label">{{ __('Guest name') }}</label>
             <input type="text" class="form-control js-ld-guest" name="guest_name" maxlength="120" value="{{ old('guest_name') }}">
           </div>
         </div>
@@ -102,15 +102,15 @@
         </div>
       </div>
 
-      <h5 class="mt-2 mb-3">Items</h5>
+      <h5 class="mt-2 mb-3">{{ __('Items') }}</h5>
       <div class="table-responsive">
         <table class="table table-bordered table-sm" id="ldLinesTable">
           <thead>
             <tr>
-              <th>Item</th>
-              <th style="width:100px;">Qty</th>
-              <th style="width:120px;">Unit price</th>
-              <th style="width:180px;">Notes</th>
+              <th>{{ __('Item') }}</th>
+              <th style="width:100px;">{{ __('Qty') }}</th>
+              <th style="width:120px;">{{ __('Unit price') }}</th>
+              <th style="width:180px;">{{ __('Notes') }}</th>
               <th style="width:48px;"></th>
             </tr>
           </thead>
@@ -118,7 +118,7 @@
             <tr class="js-ld-line">
               <td>
                 <select class="form-control form-control-sm js-ld-price-select" name="lines[0][price_id]">
-                  <option value="">Custom</option>
+                  <option value="">{{ __('Custom') }}</option>
                   @foreach($prices as $p)
                     @php
                       $unit = $p->package?->abbreviation ?: ($p->package?->name ?: 'unit');
@@ -128,11 +128,11 @@
                     </option>
                   @endforeach
                 </select>
-                <input type="text" class="form-control form-control-sm mt-1 js-ld-item-name" name="lines[0][item_name]" placeholder="Item name" maxlength="120">
+                <input type="text" class="form-control form-control-sm mt-1 js-ld-item-name" name="lines[0][item_name]" placeholder="{{ __('Item name') }}" maxlength="120">
               </td>
               <td><input type="number" class="form-control form-control-sm" name="lines[0][quantity]" value="1" min="0.01" step="0.01"></td>
               <td><input type="number" class="form-control form-control-sm js-ld-unit-price" name="lines[0][unit_price]" value="0" min="0" step="0.01"></td>
-              <td><input type="text" class="form-control form-control-sm" name="lines[0][item_notes]" maxlength="500" placeholder="Color, make…"></td>
+              <td><input type="text" class="form-control form-control-sm" name="lines[0][item_notes]" maxlength="500" placeholder="{{ __('Color, make…') }}"></td>
               <td></td>
             </tr>
           </tbody>
@@ -149,13 +149,13 @@
       @include('hotel.pms.partials._desk-payment-fields', ['paymentOptions' => $paymentOptions ?? []])
 
       <div class="form-group">
-        <label class="control-label">Order notes</label>
+        <label class="control-label">{{ __('Order notes') }}</label>
         <input type="text" class="form-control" name="notes" maxlength="500" value="{{ old('notes') }}">
       </div>
 
       <div class="d-flex flex-wrap gap-2">
-        <button type="submit" class="btn btn-sv" style="width:auto;padding:8px 22px;">Create ticket</button>
-        <a href="{{ route('hotel.laundry.index') }}" class="btn btn-light border">Cancel</a>
+        <button type="submit" class="btn btn-sv" style="width:auto;padding:8px 22px;">{{ __('Create ticket') }}</button>
+        <a href="{{ route('hotel.laundry.index') }}" class="btn btn-light border">{{ __('Cancel') }}</a>
       </div>
     </form>
         </div>
@@ -167,14 +167,14 @@
     <tr class="js-ld-line">
       <td>
         <select class="form-control form-control-sm js-ld-price-select" data-name-template="lines[__INDEX__][price_id]">
-          <option value="">Custom</option>
+          <option value="">{{ __('Custom') }}</option>
           @foreach($prices as $p)
             <option value="{{ $p->id }}" data-name="{{ $p->item_name }}" data-price="{{ $p->unit_price }}">
               {{ $p->item_name }}
             </option>
           @endforeach
         </select>
-        <input type="text" class="form-control form-control-sm mt-1 js-ld-item-name" data-name-template="lines[__INDEX__][item_name]" placeholder="Item name" maxlength="120">
+        <input type="text" class="form-control form-control-sm mt-1 js-ld-item-name" data-name-template="lines[__INDEX__][item_name]" placeholder="{{ __('Item name') }}" maxlength="120">
       </td>
       <td><input type="number" class="form-control form-control-sm" data-name-template="lines[__INDEX__][quantity]" value="1" min="0.01" step="0.01"></td>
       <td><input type="number" class="form-control form-control-sm js-ld-unit-price" data-name-template="lines[__INDEX__][unit_price]" value="0" min="0" step="0.01"></td>

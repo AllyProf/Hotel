@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Maintenance & HK')
+@section('title', __($ui['title'] ?? 'Maintenance & HK'))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
@@ -9,12 +9,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-asterisk"></i> ERP <small class="text-muted">{{ $ui['title'] ?? 'Maintenance & HK' }}</small></h1>
+      <h1><i class="fa fa-asterisk"></i>{{ __('ERP') }}<small class="text-muted">{{ __($ui['title'] ?? 'Maintenance & HK') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Maintenance & HK' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __($ui['title'] ?? 'Maintenance & HK') }}</li>
     </ul>
   </div>
 
@@ -22,18 +22,16 @@
     <div class="col-md-12">
       <div class="tile">
         <div class="tile-title-w-btn">
-          <h3 class="title">{{ $ui['title'] ?? 'Maintenance & HK' }}</h3>
+          <h3 class="title">{{ __($ui['title'] ?? 'Maintenance & HK') }}</h3>
           @if($tab === 'maintenance')
             <p>
               <button type="button" class="btn btn-primary icon-btn" data-toggle="modal" data-target="#mhNewOrderModal">
-                <i class="fa fa-plus"></i> New work order
-              </button>
+                <i class="fa fa-plus"></i>{{ __('New work order') }}</button>
             </p>
           @elseif($tab === 'lost_found')
             <p>
               <button type="button" class="btn btn-primary icon-btn" data-toggle="modal" data-target="#mhLostFoundModal">
-                <i class="fa fa-plus"></i> Log item
-              </button>
+                <i class="fa fa-plus"></i>{{ __('Log item') }}</button>
             </p>
           @endif
         </div>
@@ -53,7 +51,7 @@
             @foreach($ui['tabs'] ?? [] as $key => $label)
               <li class="nav-item">
                 <a class="nav-link {{ $tab === $key ? 'active' : '' }}"
-                  href="{{ route('hotel.maintenance-hk.index', ['tab' => $key, 'filter' => $filter]) }}">{{ $label }}
+                  href="{{ route('hotel.maintenance-hk.index', ['tab' => $key, 'filter' => $filter]) }}">{{ __($label) }}
                   @if($key === 'store-requests' && ($hkStoreRequestAwaitingReceiveCount ?? 0) > 0)
                     <span class="badge badge-warning ml-1">{{ $hkStoreRequestAwaitingReceiveCount }}</span>
                   @endif
@@ -81,9 +79,7 @@
             @elseif($tab === 'maintenance')
               @include('hotel.erp.maintenance-hk.partials.maintenance')
             @elseif($tab === 'lost_found')
-              <p class="text-muted small mb-3">
-                Log found items here only. Reception claims and closes entries under
-                <a href="{{ route('hotel.lost-found.index') }}">PMS → Lost &amp; Found</a>.
+              <p class="text-muted small mb-3">{{ __('Log found items here only. Claims and closures use the shared register under') }} <a href="{{ route('hotel.lost-found.index') }}">{{ __('Lost & Found') }}</a> ({{ __('PMS / Security') }}).
               </p>
               @include('hotel.erp.maintenance-hk.partials.lost-found', [
                 'lostFoundReturnTo' => 'maintenance_hk',
@@ -97,6 +93,12 @@
               @include('hotel.erp.maintenance-hk.partials.dept-stock')
             @elseif($tab === 'consumption')
               @include('hotel.erp.maintenance-hk.partials.consumption')
+            @elseif($tab === 'assets')
+              @include('hotel.erp.maintenance-hk.partials.assets')
+            @elseif($tab === 'pm')
+              @include('hotel.erp.maintenance-hk.partials.pm')
+            @elseif($tab === 'linen')
+              @include('hotel.erp.maintenance-hk.partials.linen')
             @endif
           @endif
         </div>

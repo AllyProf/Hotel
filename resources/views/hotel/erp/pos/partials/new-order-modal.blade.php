@@ -33,7 +33,7 @@
             <a href="{{ route('hotel.services.show', $service) }}" class="btn btn-pos-outline btn-sm" target="_blank" rel="noopener">
               {{ $posUi['add_new_service'] ?? 'Add New Service' }}
             </a>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
           </div>
         </div>
         <div class="modal-body">
@@ -154,7 +154,7 @@
                 value="{{ $posOrderService->formatDisplayAmount(0, $currency) }}">
             </div>
             <div class="pos-line-field pos-line-field-add">
-              <button type="button" class="btn btn-pos pos-add-line-btn" id="posAddLineBtn" title="Add line">
+              <button type="button" class="btn btn-pos pos-add-line-btn" id="posAddLineBtn" title="{{ __('Add line') }}">
                 <i class="fa fa-plus"></i>
               </button>
             </div>

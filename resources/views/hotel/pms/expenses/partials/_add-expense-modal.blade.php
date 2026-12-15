@@ -16,8 +16,8 @@
         @endif
 
         <div class="modal-header ex-modal__header">
-          <h5 class="modal-title">Add Expense</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title">{{ __('Add Expense') }}</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
@@ -28,9 +28,9 @@
           <div class="row">
             <div class="col-md-4">
               <div class="form-group">
-                <label class="control-label">Type of Payment</label>
+                <label class="control-label">{{ __('Type of Payment') }}</label>
                 <select class="form-control" name="payment_type" required>
-                  <option value="">Select option</option>
+                  <option value="">{{ __('Select option') }}</option>
                   @foreach($options['payment_types'] ?? [] as $value => $label)
                     <option value="{{ $value }}" @selected($defaultPayment === $value)>{{ $label }}</option>
                   @endforeach
@@ -39,15 +39,15 @@
             </div>
             <div class="col-md-4">
               <div class="form-group">
-                <label class="control-label">Amount</label>
+                <label class="control-label">{{ __('Amount') }}</label>
                 <input type="number" step="0.01" min="0" class="form-control" name="amount" value="0" required>
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-group">
-                <label class="control-label">Select Category</label>
+                <label class="control-label">{{ __('Select Category') }}</label>
                 <select class="form-control" name="category" required>
-                  <option value="">Select</option>
+                  <option value="">{{ __('Select') }}</option>
                   @foreach($options['categories'] ?? [] as $category)
                     <option value="{{ $category }}">{{ $category }}</option>
                   @endforeach
@@ -59,19 +59,19 @@
           <div class="row">
             <div class="col-md-4">
               <div class="form-group">
-                <label class="control-label">Date</label>
+                <label class="control-label">{{ __('Date') }}</label>
                 <input type="date" class="form-control" name="expense_date" value="{{ now()->format('Y-m-d') }}" required>
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-group">
-                <label class="control-label">Invoice No.</label>
+                <label class="control-label">{{ __('Invoice No.') }}</label>
                 <input type="text" class="form-control" name="invoice_no" maxlength="80">
               </div>
             </div>
             <div class="col-md-4">
               <div class="form-group">
-                <label class="control-label">Comments</label>
+                <label class="control-label">{{ __('Comments') }}</label>
                 <input type="text" class="form-control" name="comments" maxlength="2000">
               </div>
             </div>
@@ -80,7 +80,7 @@
           <div class="row">
             <div class="col-md-12">
               <div class="form-group mb-0">
-                <label class="control-label">Details</label>
+                <label class="control-label">{{ __('Details') }}</label>
                 <div class="ex-file-input">
                   <input type="text" class="form-control js-ex-file-label" readonly placeholder="">
                   <label class="ex-file-browse mb-0">
@@ -94,8 +94,8 @@
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-light border" data-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-secondary js-ex-expense-submit" disabled>Submit</button>
+          <button type="button" class="btn btn-light border" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn btn-secondary js-ex-expense-submit" disabled>{{ __('Submit') }}</button>
         </div>
       </form>
     </div>

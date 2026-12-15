@@ -245,6 +245,9 @@
 
       const $pwd = $('#staff_password');
       const $pwdConfirm = $('#staff_password_confirm');
+      const $invitationToggle = $('#staff_send_invitation');
+      const $passwordFields = $('#staff_password_fields');
+      const createRequiresPassword = $invitationToggle.length > 0;
       const $strength = $('#staff_password_strength');
       const $strengthLabel = $('#staff_password_strength_label');
       const minLen = parseInt($pwd.data('min-length'), 10) || 8;
@@ -278,6 +281,17 @@
 
       $pwd.on('input', updateStrength);
       updateStrength();
+
+      function syncInvitationFields() {
+        if (!$invitationToggle.length) return;
+        const inviting = $invitationToggle.is(':checked');
+        $passwordFields.toggle(!inviting);
+        $pwd.prop('required', createRequiresPassword && !inviting);
+        $pwdConfirm.prop('required', createRequiresPassword && !inviting);
+      }
+
+      $invitationToggle.on('change', syncInvitationFields);
+      syncInvitationFields();
 
       function bindToggle(btnSelector, input) {
         $(btnSelector).on('click', function () {

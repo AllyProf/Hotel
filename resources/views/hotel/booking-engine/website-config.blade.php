@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Website Config — Booking Engine')
+@section('title', __('Website Config — Booking Engine'))
 
 @push('styles')
   @include('hotel.booking-engine.partials._layout-styles')
@@ -9,13 +9,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-cog"></i> Website Config</h1>
-      <p>Room descriptions, amenities, policies, and tracking for the booking engine</p>
+      <h1><i class="fa fa-cog"></i> {{ __('Website Config') }}</h1>
+      <p>{{ __('Room descriptions, amenities, policies, and tracking for the booking engine') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">Website Config</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Website Config') }}</li>
     </ul>
   </div>
 

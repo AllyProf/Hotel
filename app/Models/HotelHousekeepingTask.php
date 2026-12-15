@@ -13,6 +13,12 @@ class HotelHousekeepingTask extends Model
 
     public const STATUS_COMPLETED = 'completed';
 
+    public const INSPECTION_PENDING = 'pending';
+
+    public const INSPECTION_PASSED = 'passed';
+
+    public const INSPECTION_FAILED = 'failed';
+
     protected $fillable = [
         'hotel_id',
         'hotel_room_unit_id',
@@ -27,6 +33,11 @@ class HotelHousekeepingTask extends Model
         'started_at',
         'completed_at',
         'created_by',
+        'inspection_status',
+        'inspection_checklist',
+        'inspection_notes',
+        'inspected_by',
+        'inspected_at',
     ];
 
     protected function casts(): array
@@ -35,6 +46,8 @@ class HotelHousekeepingTask extends Model
             'due_at' => 'datetime',
             'started_at' => 'datetime',
             'completed_at' => 'datetime',
+            'inspection_checklist' => 'array',
+            'inspected_at' => 'datetime',
         ];
     }
 
@@ -56,6 +69,17 @@ class HotelHousekeepingTask extends Model
     public function creator(): BelongsTo
     {
         return $this->belongsTo(User::class, 'created_by');
+    }
+
+    public function inspector(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'inspected_by');
+    }
+
+    public function awaitsInspection(): bool
+    {
+        return $this->status === self::STATUS_COMPLETED
+            && $this->inspection_status === self::INSPECTION_PENDING;
     }
 
     public function statusLabel(): string

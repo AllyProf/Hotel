@@ -1,0 +1,37 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#ffffff", "primaryTextColor": "#1c1416", "primaryBorderColor": "#7a1212", "lineColor": "#5c0d0d", "fontFamily": "Century Gothic, Segoe UI, Arial, sans-serif", "fontSize": "13px"}}}%%
+erDiagram
+  PLAN ||--o{ HOTEL : subscribed
+  HOTEL ||--o| HOTEL_SETTING : configures
+  HOTEL ||--o{ BRANCH : has
+  HOTEL ||--o{ HOTEL_ROLE : defines
+  HOTEL ||--o{ USER : employs
+  HOTEL ||--o{ HOTEL_ROOM : catalogs
+  HOTEL_ROOM ||--o{ HOTEL_ROOM_UNIT : contains
+  BRANCH ||--o{ HOTEL_ROOM_UNIT : hosts
+  HOTEL_ROLE ||--o{ USER : grants
+  BRANCH ||--o{ USER : assigns
+
+  HOTEL ||--o{ HOTEL_GUEST : crm
+  HOTEL ||--o{ HOTEL_COMPANY : corporate
+  HOTEL ||--o{ HOTEL_VENDOR : suppliers
+  HOTEL ||--o{ HOTEL_DEPARTMENT : departments
+
+  HOTEL ||--o{ CM_RESERVATION : bookings
+  HOTEL_ROOM_UNIT ||--o{ CM_RESERVATION : assigned
+  CM_RESERVATION ||--o{ HOTEL_PAYMENT_LINK : payable
+
+  HOTEL ||--o{ HOTEL_SAAS_INVOICE : billed
+  PLAN ||--o{ HOTEL_SAAS_INVOICE : priced
+
+  HOTEL ||--o{ HOTEL_POS_ORDER : sells
+  CM_RESERVATION ||--o{ HOTEL_POS_ORDER : folio
+  HOTEL ||--o{ HOTEL_PURCHASE_ORDER : buys
+  HOTEL_VENDOR ||--o{ HOTEL_PURCHASE_ORDER : fulfills
+  HOTEL ||--o{ HOTEL_STORE_INDENT : issues
+  HOTEL_DEPARTMENT ||--o{ HOTEL_STORE_INDENT : requests
+  HOTEL ||--o{ HOTEL_EXPENSE : records
+
+  HOTEL ||--o{ HOTEL_LOG : ops
+  HOTEL ||--o{ HOTEL_AUDIT_EVENT : audit
+  USER ||--o{ HOTEL_AUDIT_EVENT : acts
+  USER ||--o{ PLATFORM_ACTIVITY_LOG : platform_acts

@@ -3,11 +3,13 @@
 namespace App\Services;
 
 use App\Models\Hotel;
-use App\Models\HotelSetting;
 use App\Models\HotelStaffDocument;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rules\Password;
 
 class StaffProfileService
 {
@@ -100,6 +102,23 @@ class StaffProfileService
         }
     }
 
+    public function syncAvatar(Hotel $hotel, User $staff, Request $request): void
+    {
+        $file = $request->file('avatar');
+        if (! $file instanceof UploadedFile) {
+            return;
+        }
+
+        $oldPath = $staff->avatar_path;
+        $newPath = $file->store('staff-avatars/'.$hotel->id.'/'.$staff->id, 'public');
+        $staff->forceFill(['avatar_path' => $newPath])->save();
+
+        $ownedPrefix = 'staff-avatars/'.$hotel->id.'/'.$staff->id.'/';
+        if (is_string($oldPath) && Str::startsWith($oldPath, $ownedPrefix)) {
+            Storage::disk('public')->delete($oldPath);
+        }
+    }
+
     /** @return array<string, list<string>> */
     public function validationRulesForDocuments(Hotel $hotel, bool $isEdit, ?User $staff = null): array
     {
@@ -122,18 +141,21 @@ class StaffProfileService
         return $rules;
     }
 
-    /** @return list<string|\Illuminate\Validation\Rules\Password> */
-    public function passwordValidationRules(Hotel $hotel, bool $isEdit): array
+    /** @return list<string|Password> */
+    public function passwordValidationRules(Hotel $hotel, bool $isEdit, bool $isInvitation = false): array
     {
         $hr = $this->hrSettings($hotel);
-        $min = max(6, min(32, (int) ($hr['min_password_length'] ?? 8)));
+        $min = max(8, min(32, (int) ($hr['min_password_length'] ?? 8)));
 
-        $rules = [$isEdit ? 'nullable' : 'required', 'string', 'min:'.$min, 'confirmed'];
+        $rules = [$isEdit || $isInvitation ? 'nullable' : 'required', 'string', 'confirmed'];
 
         if (! empty($hr['require_strong_password'])) {
-            $rules[] = \Illuminate\Validation\Rules\Password::min($min)
+            $rules[] = Password::min($min)
                 ->mixedCase()
-                ->numbers();
+                ->numbers()
+                ->uncompromised();
+        } else {
+            $rules[] = Password::defaults();
         }
 
         return $rules;

@@ -11,7 +11,7 @@
     @endif
     <input type="text" class="form-control form-control-sm" data-field="item_name"
       name="prices[{{ $idx }}][item_name]" list="svLaundryGarmentList" maxlength="120" required
-      value="{{ $price?->item_name ?? '' }}" placeholder="e.g. Shirt">
+      value="{{ $price?->item_name ?? '' }}" placeholder="{{ __('e.g. Shirt') }}">
   </td>
   <td>
     <select class="form-control form-control-sm" data-field="category_id" name="prices[{{ $idx }}][category_id]">
@@ -53,7 +53,7 @@
       {{ ! $price || $price->is_active ? 'checked' : '' }}>
   </td>
   <td>
-    <button type="button" class="btn btn-sm btn-outline-danger js-sv-laundry-remove-price" title="Remove">
+    <button type="button" class="btn btn-sm btn-outline-danger js-sv-laundry-remove-price" title="{{ __('Remove') }}">
       <i class="fa fa-trash"></i>
     </button>
   </td>

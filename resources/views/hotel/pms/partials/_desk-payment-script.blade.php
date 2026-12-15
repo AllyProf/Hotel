@@ -79,7 +79,7 @@
       if (!modeSelect || !providerWrap || !providerSelect) return;
       var options = providerOptionsForMode(modeSelect.value);
       var previous = providerSelect.value || providerSelect.getAttribute('data-selected') || '';
-      providerSelect.innerHTML = '<option value="">Select provider</option>';
+      providerSelect.innerHTML = '<option value="">{{ __('Select provider') }}</option>';
       options.forEach(function (name) {
         var option = document.createElement('option');
         option.value = name;

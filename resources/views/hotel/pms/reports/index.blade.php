@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Reports')
+@section('title', $ui['title'] ?? __('Reports'))
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('panel-assets/js/plugins/select2.min.css') }}">
@@ -31,7 +31,7 @@
       align-items: flex-end;
       gap: 14px;
       padding: 0 20px 16px;
-      border-bottom: 3px solid var(--rp-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .rp-field label {
@@ -208,13 +208,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-file-text-o"></i> {{ $ui['title'] ?? 'Reports' }}</h1>
-      <p>PMS reports with date range and booking filters</p>
+      <h1><i class="fa fa-file-text-o"></i> {{ $ui['title'] ?? __('Reports') }}</h1>
+      <p>{{ __('PMS reports with date range and booking filters') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Reports' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Reports') }}</li>
     </ul>
   </div>
 
@@ -222,7 +222,7 @@
     <div class="col-md-12">
       <div class="tile rp-page">
         <div class="rp-header">
-          <h3>{{ $ui['title'] ?? 'Reports' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Reports') }}</h3>
         </div>
 
         <form method="GET" action="{{ route('hotel.reports.index') }}" id="rpFilterForm">
@@ -230,7 +230,7 @@
 
           <div class="rp-toolbar">
             <div class="rp-field rp-field--report">
-              <label for="report">Select Report</label>
+              <label for="report">{{ __('Select Report') }}</label>
               <select class="form-control js-rp-report-select" id="report" name="report">
                 @foreach($ui['categories'] ?? [] as $category)
                   <optgroup label="{{ $category['label'] }}">
@@ -245,55 +245,55 @@
             </div>
 
             <div class="rp-field rp-field--month {{ ($filters['report'] ?? '') === 'monthly_pl' ? '' : 'is-hidden' }}" id="rpMonthRangeWrap">
-              <label for="from_month">From Month:</label>
+              <label for="from_month">{{ __('From Month:') }}</label>
               <input type="month" class="form-control" id="from_month" name="from_month"
                 value="{{ $filters['from_month'] ?? now()->subMonths(5)->format('Y-m') }}">
             </div>
 
             <div class="rp-field rp-field--month {{ ($filters['report'] ?? '') === 'monthly_pl' ? '' : 'is-hidden' }}" id="rpMonthRangeWrapTo">
-              <label for="to_month">To Month:</label>
+              <label for="to_month">{{ __('To Month:') }}</label>
               <input type="month" class="form-control" id="to_month" name="to_month"
                 value="{{ $filters['to_month'] ?? now()->format('Y-m') }}">
             </div>
 
             <div class="rp-field rp-field--date rp-field--date-range {{ ($filters['report'] ?? '') === 'monthly_pl' ? 'is-hidden' : '' }}" id="rpDateRangeWrap">
-              <label for="from_date">From Date:</label>
+              <label for="from_date">{{ __('From Date:') }}</label>
               <input type="date" class="form-control" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
             </div>
 
             <div class="rp-field rp-field--date rp-field--date-range {{ ($filters['report'] ?? '') === 'monthly_pl' ? 'is-hidden' : '' }}" id="rpDateRangeWrapTo">
-              <label for="to_date">To Date:</label>
+              <label for="to_date">{{ __('To Date:') }}</label>
               <input type="date" class="form-control" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
             </div>
 
             <div class="rp-field">
               <label>&nbsp;</label>
-              <button type="submit" class="btn btn-rp">Submit</button>
+              <button type="submit" class="btn btn-rp">{{ __('Submit') }}</button>
             </div>
 
             <div class="rp-field rp-field--filter-by rp-toolbar-extra {{ ($filters['report'] ?? '') === 'monthly_pl' ? 'is-hidden' : '' }}" id="rpExtraFilters">
-              <label for="filter_by">Filter By:</label>
+              <label for="filter_by">{{ __('Filter By:') }}</label>
               <select class="form-control js-rp-filter-by" id="filter_by" name="filter_by">
-                <option value="" {{ $filters['filter_by'] === '' ? 'selected' : '' }}>All</option>
-                <option value="source" {{ $filters['filter_by'] === 'source' ? 'selected' : '' }}>Source</option>
-                <option value="segment" {{ $filters['filter_by'] === 'segment' ? 'selected' : '' }}>Segment</option>
-                <option value="room_type" {{ $filters['filter_by'] === 'room_type' ? 'selected' : '' }}>Room Type</option>
-                <option value="status" {{ $filters['filter_by'] === 'status' ? 'selected' : '' }}>Status</option>
-                <option value="rate_plan" {{ $filters['filter_by'] === 'rate_plan' ? 'selected' : '' }}>Rate Plan</option>
+                <option value="" {{ $filters['filter_by'] === '' ? 'selected' : '' }}>{{ __('All') }}</option>
+                <option value="source" {{ $filters['filter_by'] === 'source' ? 'selected' : '' }}>{{ __('Source') }}</option>
+                <option value="segment" {{ $filters['filter_by'] === 'segment' ? 'selected' : '' }}>{{ __('Segment') }}</option>
+                <option value="room_type" {{ $filters['filter_by'] === 'room_type' ? 'selected' : '' }}>{{ __('Room Type') }}</option>
+                <option value="status" {{ $filters['filter_by'] === 'status' ? 'selected' : '' }}>{{ __('Status') }}</option>
+                <option value="rate_plan" {{ $filters['filter_by'] === 'rate_plan' ? 'selected' : '' }}>{{ __('Rate Plan') }}</option>
               </select>
             </div>
 
             <div class="rp-field rp-field--filter-value rp-toolbar-extra {{ ($filters['report'] ?? '') === 'monthly_pl' ? 'is-hidden' : ($filters['filter_by'] === '' ? 'is-hidden' : '') }}" id="rpFilterValueWrap">
-              <label for="filter_value" class="js-rp-filter-value-label">Value</label>
+              <label for="filter_value" class="js-rp-filter-value-label">{{ __('Value') }}</label>
               <select class="form-control js-rp-filter-value" id="filter_value" name="filter_value">
-                <option value="">All</option>
+                <option value="">{{ __('All') }}</option>
               </select>
             </div>
 
             <div class="rp-field rp-field--guest rp-toolbar-extra {{ ($filters['report'] ?? '') === 'monthly_pl' ? 'is-hidden' : '' }}">
-              <label for="guest_search">Search Guest:</label>
+              <label for="guest_search">{{ __('Search Guest:') }}</label>
               <input type="search" class="form-control" id="guest_search" name="guest_search"
-                value="{{ $filters['guest_search'] }}" placeholder="Enter Guest Name">
+                value="{{ $filters['guest_search'] }}" placeholder="{{ __('Enter Guest Name') }}">
             </div>
           </div>
         </form>
@@ -315,7 +315,7 @@
             <div class="rp-report-title">
               {{ $result['title'] }}
               @if(empty($result['summary']['monthly_pl']))
-                <span class="text-muted" style="font-size:13px;font-weight:500;">· {{ count($result['rows']) }} {{ Str::plural('record', count($result['rows'])) }}</span>
+                <span class="text-muted" style="font-size:13px;font-weight:500;">· {{ count($result['rows']) }} {{ Str::plural(__('record'), count($result['rows'])) }}</span>
               @endif
             </div>
 

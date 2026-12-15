@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('title', 'Rooms')
+@section('title', __('Rooms'))
 
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-bed"></i> Rooms</h1>
+      <h1><i class="fa fa-bed"></i> {{ __('Rooms') }}</h1>
       <p>Manage room types for {{ $hotel->name }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">Dashboard</a></li>
-      <li class="breadcrumb-item"><a href="#">Rooms</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('Dashboard') }}</a></li>
+      <li class="breadcrumb-item"><a href="#">{{ __('Rooms') }}</a></li>
     </ul>
   </div>
 
@@ -19,11 +19,11 @@
     <div class="col-md-12">
       <div class="tile">
         <div class="tile-title-w-btn">
-          <h3 class="title">All Room Types</h3>
+          <h3 class="title">{{ __('All Room Types') }}</h3>
           <p>
             @if($canAddRoom)
               <a class="btn btn-primary icon-btn" href="{{ route('hotel.rooms.create') }}">
-                <i class="fa fa-plus"></i> Add Room
+                <i class="fa fa-plus"></i> {{ __('Add Room') }}
               </a>
             @else
               <span class="text-muted small">
@@ -44,13 +44,13 @@
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Room Type</th>
-                  <th>Rooms</th>
-                  <th>Room Numbers</th>
-                  <th>Max Guests</th>
-                  <th>Pricing</th>
-                  <th>Status</th>
-                  <th>Actions</th>
+                  <th>{{ __('Room Type') }}</th>
+                  <th>{{ __('Rooms') }}</th>
+                  <th>{{ __('Room Numbers') }}</th>
+                  <th>{{ __('Max Guests') }}</th>
+                  <th>{{ __('Pricing') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  <th>{{ __('Actions') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -107,27 +107,27 @@
                             @endif
                           </small>
                         @else
-                          <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}" class="small">Set prices</a>
+                          <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}" class="small">{{ __('Set prices') }}</a>
                         @endif
                       @else
-                        <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}" class="small">Set prices</a>
+                        <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}" class="small">{{ __('Set prices') }}</a>
                       @endif
                     </td>
                     <td>
                       @if($room->is_enabled)
-                        <span class="badge badge-success">Active</span>
+                        <span class="badge badge-success">{{ __('Active') }}</span>
                       @else
-                        <span class="badge badge-secondary">Inactive</span>
+                        <span class="badge badge-secondary">{{ __('Inactive') }}</span>
                       @endif
                     </td>
                     <td>
                       <a class="btn btn-sm btn-primary" href="{{ route('hotel.rooms.edit', $room) }}">
-                        <i class="fa fa-edit"></i> Edit
+                        <i class="fa fa-edit"></i> {{ __('Edit') }}
                       </a>
                       <form action="{{ route('hotel.rooms.destroy', $room) }}" method="POST" class="d-inline js-swal-delete">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="btn btn-sm btn-danger" data-title="Delete room?" data-text="This will permanently remove {{ $room->name }}.">
+                        <button type="submit" class="btn btn-sm btn-danger" data-title="{{ __('Delete room?') }}" data-text="This will permanently remove {{ $room->name }}.">
                           <i class="fa fa-trash"></i>
                         </button>
                       </form>
@@ -138,7 +138,7 @@
                     <td colspan="8" class="text-center text-muted py-4">
                       No rooms yet.
                       @if($canAddRoom)
-                        <a href="{{ route('hotel.rooms.create') }}">Add your first room</a> — only 4 fields to fill in.
+                        <a href="{{ route('hotel.rooms.create') }}">{{ __('Add your first room') }}</a> — only 4 fields to fill in.
                       @endif
                     </td>
                   </tr>
@@ -150,8 +150,8 @@
 
           <p class="text-muted small mt-3 mb-0">
             <i class="fa fa-info-circle"></i>
-            Manage prices under <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}">Settings → Prices</a>.
-            Update daily availability under <a href="{{ route('hotel.channel-manager.update-rooms') }}">Update Rooms</a>.
+            Manage prices under <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}">{{ __('Settings → Prices') }}</a>.
+            Update daily availability under <a href="{{ route('hotel.channel-manager.update-rooms') }}">{{ __('Update Rooms') }}</a>.
           </p>
         </div>
       </div>

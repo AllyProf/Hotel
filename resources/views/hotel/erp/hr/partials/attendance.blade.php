@@ -5,23 +5,23 @@
 
 <form method="GET" action="{{ route('hotel.hr.index') }}" class="hr-toolbar">
   <input type="hidden" name="tab" value="attendance">
-  <label class="mb-0 mr-2 small font-weight-bold">Date</label>
+  <label class="mb-0 mr-2 small font-weight-bold">{{ __('Date') }}</label>
   <input type="date" name="work_date" class="form-control" style="width:auto;" value="{{ $workDate }}">
-  <button type="submit" class="btn btn-hr-outline">Load</button>
+  <button type="submit" class="btn btn-hr-outline">{{ __('Load') }}</button>
 </form>
 
 <div class="hr-content">
   @if($sheet === [])
-    <p class="text-muted py-4">No active staff to mark attendance.</p>
+    <p class="text-muted py-4">{{ __('No active staff to mark attendance.') }}</p>
   @else
     <div class="table-responsive">
       <table class="table table-bordered table-hover hr-table mb-0">
         <thead>
           <tr>
-            <th>Staff</th>
-            <th>Department</th>
-            <th>Status</th>
-            <th>Notes</th>
+            <th>{{ __('Staff') }}</th>
+            <th>{{ __('Department') }}</th>
+            <th>{{ __('Status') }}</th>
+            <th>{{ __('Notes') }}</th>
             <th></th>
           </tr>
         </thead>
@@ -42,10 +42,10 @@
                   <input type="hidden" name="user_id" value="{{ $member->id }}">
                   <select name="status" class="form-control form-control-sm" required>
                     @foreach($attendanceStatuses as $value => $label)
-                      <option value="{{ $value }}" {{ $currentStatus === $value ? 'selected' : '' }}>{{ $label }}</option>
+                      <option value="{{ $value }}" {{ $currentStatus === $value ? 'selected' : '' }}>{{ __($label) }}</option>
                     @endforeach
                   </select>
-                  <input type="text" name="notes" class="form-control form-control-sm" placeholder="Notes" maxlength="255"
+                  <input type="text" name="notes" class="form-control form-control-sm" placeholder="{{ __('Notes') }}" maxlength="255"
                     value="{{ $entry?->notes }}">
                   <button type="submit" class="btn btn-sm btn-hr" data-title="Save attendance?" data-text="Update status for {{ $member->name }}?" data-confirm="Save">Save</button>
                 </form>

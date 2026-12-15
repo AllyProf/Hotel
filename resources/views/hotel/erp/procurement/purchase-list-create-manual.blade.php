@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'New purchase list')
+@section('title', __('New purchase list'))
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('panel-assets/css/select2.min.css') }}">
@@ -77,7 +77,7 @@
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
       <li class="breadcrumb-item"><a href="{{ $indexUrl }}">{{ $procLabel ?? 'Procurement' }}</a></li>
-      <li class="breadcrumb-item">New list</li>
+      <li class="breadcrumb-item">{{ __('New list') }}</li>
     </ul>
   </div>
 
@@ -98,21 +98,21 @@
       @if($reviseList)
         @if($returnMessage = $reviseList->storeReturnNotes())
           <div class="alert alert-warning py-2">
-            <strong>Store message:</strong> {{ $returnMessage }}
+            <strong>{{ __('Store message:') }}</strong> {{ $returnMessage }}
           </div>
         @endif
-        <p class="text-muted small mb-3">Adjust items, then send to the store again.</p>
+        <p class="text-muted small mb-3">{{ __('Adjust items, then send to the store again.') }}</p>
       @endif
 
       @if($lockDept)
         <input type="hidden" name="hotel_department_id" value="{{ $deptId }}">
         <div class="form-group">
-          <label class="control-label">Requesting department</label>
+          <label class="control-label">{{ __('Requesting department') }}</label>
           <p class="form-control-plaintext font-weight-bold mb-0">{{ $deptName }}</p>
         </div>
       @else
         <div class="form-group">
-          <label class="control-label">Department</label>
+          <label class="control-label">{{ __('Department') }}</label>
           <select class="form-control" name="hotel_department_id" id="manualPlDepartment" required>
             @foreach($departments as $department)
               <option value="{{ $department->id }}" @selected($deptId === (int) $department->id)>
@@ -124,18 +124,18 @@
       @endif
 
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-2 mt-3">
-        <label class="control-label mb-0">Items to purchase</label>
-        <button type="button" class="btn btn-sm btn-light border" id="addPlLine"><i class="fa fa-plus"></i> Add line</button>
+        <label class="control-label mb-0">{{ __('Items to purchase') }}</label>
+        <button type="button" class="btn btn-sm btn-light border" id="addPlLine"><i class="fa fa-plus"></i>{{ __('Add line') }}</button>
       </div>
 
       <div class="table-responsive">
         <table class="table table-hover table-bordered mb-0" id="manualPlLines">
           <thead>
             <tr>
-              <th style="min-width:220px">Item</th>
-              <th style="width:120px">Qty</th>
-              <th style="width:100px">Unit</th>
-              <th>Notes</th>
+              <th style="min-width:220px">{{ __('Item') }}</th>
+              <th style="width:120px">{{ __('Qty') }}</th>
+              <th style="width:100px">{{ __('Unit') }}</th>
+              <th>{{ __('Notes') }}</th>
               <th style="width:40px"></th>
             </tr>
           </thead>
@@ -152,7 +152,7 @@
                 <td>
                   <div class="manual-pl-item-select-wrap">
                     <select class="form-control js-manual-pl-item-select" name="lines[{{ $index }}][item_name]" required
-                      data-placeholder="Select or type item…">
+                      data-placeholder="{{ __('Select or type item…') }}">
                       <option value=""></option>
                       @if(filled($line['item_name'] ?? null))
                         <option value="{{ $line['item_name'] }}" selected>{{ $line['item_name'] }}</option>
@@ -185,7 +185,7 @@
                 <td><input class="form-control" name="lines[{{ $index }}][line_notes]" maxlength="255"
                   value="{{ $line['line_notes'] ?? '' }}"></td>
                 <td class="text-center align-middle">
-                  <button type="button" class="btn btn-sm btn-link text-danger p-0 remove-line" title="Remove">&times;</button>
+                  <button type="button" class="btn btn-sm btn-link text-danger p-0 remove-line" title="{{ __('Remove') }}">&times;</button>
                 </td>
               </tr>
             @endforeach
@@ -194,12 +194,12 @@
       </div>
 
       <div class="form-group mt-4 mb-0">
-        <label class="control-label">Notes for stores / procurement</label>
-        <textarea class="form-control" name="notes" rows="3" maxlength="2000" placeholder="Urgent delivery, event stock-up, etc.">{{ old('notes', ($reviseList ?? null)?->notes ?? '') }}</textarea>
+        <label class="control-label">{{ __('Notes for stores / procurement') }}</label>
+        <textarea class="form-control" name="notes" rows="3" maxlength="2000" placeholder="{{ __('Urgent delivery, event stock-up, etc.') }}">{{ old('notes', ($reviseList ?? null)?->notes ?? '') }}</textarea>
       </div>
 
       <div class="text-right mt-4">
-        <a href="{{ $indexUrl }}" class="btn btn-secondary">Cancel</a>
+        <a href="{{ $indexUrl }}" class="btn btn-secondary">{{ __('Cancel') }}</a>
         <button type="submit" class="btn btn-primary"><i class="fa fa-paper-plane"></i> {{ $reviseList ? 'Send to store again' : 'Send list' }}</button>
       </div>
     </form>

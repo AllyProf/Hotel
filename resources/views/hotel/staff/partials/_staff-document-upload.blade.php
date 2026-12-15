@@ -11,7 +11,7 @@
     <div class="staff-doc-upload__current mb-2">
       <span class="staff-doc-upload__current-icon"><i class="fa fa-check-circle"></i></span>
       <div class="staff-doc-upload__current-body">
-        <span class="staff-doc-upload__current-label">On file</span>
+        <span class="staff-doc-upload__current-label">{{ __('On file') }}</span>
         <a href="{{ $existing->url() }}" target="_blank" rel="noopener" class="staff-doc-upload__current-name">
           {{ $existing->original_name ?? 'View document' }}
         </a>
@@ -20,7 +20,7 @@
         <i class="fa fa-external-link"></i>
       </a>
     </div>
-    <p class="text-muted small mb-2 js-staff-doc-replace-hint">Upload a new file below to replace the current one.</p>
+    <p class="text-muted small mb-2 js-staff-doc-replace-hint">{{ __('Upload a new file below to replace the current one.') }}</p>
   @endif
 
   <input type="file" class="d-none js-staff-doc-input" id="{{ $inputId }}"
@@ -37,10 +37,10 @@
         @if($existing)
           Choose replacement file
         @else
-          Drop file here or <span class="staff-doc-upload__browse">browse</span>
+          Drop file here or <span class="staff-doc-upload__browse">{{ __('browse') }}</span>
         @endif
       </p>
-      <p class="staff-doc-upload__hint mb-0" id="{{ $inputId }}_hint">PDF, JPG, or PNG · maximum 10 MB</p>
+      <p class="staff-doc-upload__hint mb-0" id="{{ $inputId }}_hint">{{ __('PDF, JPG, or PNG · maximum 10 MB') }}</p>
     </div>
 
     <div class="staff-doc-upload__selected js-staff-doc-selected d-none">
@@ -51,10 +51,10 @@
       <div class="staff-doc-upload__meta">
         <span class="staff-doc-upload__filename js-staff-doc-filename"></span>
         <span class="staff-doc-upload__filesize js-staff-doc-filesize text-muted"></span>
-        <span class="staff-doc-upload__status js-staff-doc-status text-success"><i class="fa fa-check"></i> Ready to upload</span>
+        <span class="staff-doc-upload__status js-staff-doc-status text-success"><i class="fa fa-check"></i> {{ __('Ready to upload') }}</span>
       </div>
-      <button type="button" class="btn btn-sm btn-link text-danger js-staff-doc-clear" title="Remove selected file">
-        <i class="fa fa-times"></i> Remove
+      <button type="button" class="btn btn-sm btn-link text-danger js-staff-doc-clear" title="{{ __('Remove selected file') }}">
+        <i class="fa fa-times"></i> {{ __('Remove') }}
       </button>
     </div>
 

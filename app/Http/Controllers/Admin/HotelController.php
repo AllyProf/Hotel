@@ -5,7 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Hotel;
 use App\Models\Plan;
+use App\Models\PlatformDemoLead;
 use App\Models\User;
+use App\Services\HotelSettingsService;
+use App\Services\PlatformActivityLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -14,6 +17,11 @@ use Illuminate\View\View;
 
 class HotelController extends Controller
 {
+    public function __construct(
+        private PlatformActivityLogger $activity,
+        private HotelSettingsService $hotelSettings,
+    ) {}
+
     public function index(): View
     {
         $hotels = Hotel::with(['creator', 'plan', 'adminUser'])
@@ -24,11 +32,15 @@ class HotelController extends Controller
         return view('admin.hotels.index', compact('hotels'));
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
         $plans = Plan::where('is_active', true)->orderBy('sort_order')->get();
+        $lead = null;
+        if ($request->filled('lead_id')) {
+            $lead = PlatformDemoLead::query()->find($request->integer('lead_id'));
+        }
 
-        return view('admin.hotels.create', compact('plans'));
+        return view('admin.hotels.create', compact('plans', 'lead'));
     }
 
     public function store(Request $request): RedirectResponse
@@ -46,12 +58,13 @@ class HotelController extends Controller
             'plan_id' => ['required', Rule::exists('plans', 'id')->where('is_active', true)],
             'admin_name' => ['required', 'string', 'max:255'],
             'admin_email' => ['required', 'email', 'max:255', 'unique:users,email'],
-            'admin_password' => ['required', 'string', 'min:8', 'confirmed'],
+            'admin_password' => ['required', 'confirmed', \Illuminate\Validation\Rules\Password::defaults()],
+            'lead_id' => ['nullable', 'integer', 'exists:platform_demo_leads,id'],
         ]);
 
         $phone = trim(($validated['phone_country_code'] ?? '').ltrim($validated['phone'] ?? '', '0'));
 
-        DB::transaction(function () use ($validated, $request, $phone) {
+        $hotel = DB::transaction(function () use ($validated, $request, $phone) {
             $hotel = Hotel::create([
                 'name' => $validated['name'],
                 'email' => $validated['email'],
@@ -67,14 +80,28 @@ class HotelController extends Controller
                 'created_by' => $request->user()->id,
             ]);
 
-            User::create([
+            $admin = new User([
                 'name' => $validated['admin_name'],
                 'email' => $validated['admin_email'],
                 'password' => $validated['admin_password'],
-                'role' => User::ROLE_HOTEL_ADMIN,
-                'hotel_id' => $hotel->id,
             ]);
+            $admin->role = User::ROLE_HOTEL_ADMIN;
+            $admin->hotel_id = $hotel->id;
+            $admin->is_active = true;
+            $admin->save();
+
+            if (! empty($validated['lead_id'])) {
+                PlatformDemoLead::query()->whereKey($validated['lead_id'])->update([
+                    'status' => PlatformDemoLead::STATUS_CONVERTED,
+                    'converted_hotel_id' => $hotel->id,
+                ]);
+            }
+
+            return $hotel;
         });
+
+        $this->hotelSettings->ensureDefaults($hotel);
+        $this->activity->log('hotel.created', 'Created hotel '.$hotel->name, $hotel, $hotel);
 
         return redirect()
             ->route('admin.hotels.index')

@@ -13,6 +13,16 @@ class HotelSettingsService
 {
     public function ensureDefaults(Hotel $hotel): HotelSetting
     {
+        $platformOps = $this->defaultOperations();
+        $platformGuest = $this->defaultGuest();
+        try {
+            $platform = app(PlatformSettingsService::class);
+            $platformOps = $platform->operationsDefaultsForNewHotels();
+            $platformGuest = $platform->guestDefaultsForNewHotels();
+        } catch (\Throwable) {
+            // Platform settings unavailable during migrate / early boot.
+        }
+
         $settings = $hotel->settings()->firstOrCreate([], [
             'pms' => $this->defaultPms(),
             'be' => $this->defaultBe(),
@@ -20,6 +30,8 @@ class HotelSettingsService
             'whatsapp' => $this->defaultWhatsapp(),
             'laundry' => $this->defaultLaundry(),
             'reservation' => $this->defaultReservation(),
+            'operations' => $platformOps,
+            'guest' => $platformGuest,
             'hr' => $this->defaultHr(),
             'bar' => $this->defaultBar(),
             'hk_procurement' => $this->defaultDepartmentProcurement(),
@@ -30,10 +42,34 @@ class HotelSettingsService
         if (! is_array($settings->hr)) {
             $settings->update(['hr' => $this->defaultHr()]);
             $settings = $settings->fresh();
+        } else {
+            $hr = $settings->hr;
+            $defaultHr = $this->defaultHr();
+            $defaultAccess = $defaultHr['access'] ?? [];
+            $access = is_array($hr['access'] ?? null) ? $hr['access'] : [];
+            $mergedAccess = array_merge($defaultAccess, $access);
+            $nextHr = $hr;
+            if ($mergedAccess !== $access || ! isset($hr['access'])) {
+                $nextHr['access'] = $mergedAccess;
+            }
+            if ($nextHr !== $hr) {
+                $settings->update(['hr' => $nextHr]);
+                $settings = $settings->fresh();
+            }
         }
 
         if (! is_array($settings->bar)) {
             $settings->update(['bar' => $this->defaultBar()]);
+            $settings = $settings->fresh();
+        }
+
+        if (! is_array($settings->operations)) {
+            $settings->update(['operations' => $platformOps]);
+            $settings = $settings->fresh();
+        }
+
+        if (! is_array($settings->guest)) {
+            $settings->update(['guest' => $platformGuest]);
             $settings = $settings->fresh();
         }
 
@@ -215,9 +251,83 @@ class HotelSettingsService
             'checkout_time' => '11AM',
             'early_checkin_policy' => 'Early Checkin and Late Checkout will be charged Extra.',
             'cancellation_policy' => 'Cancellation can be done upto 24 hours before checkin using the link on email. No Cancellation or refund will be processed.',
+            'mail_from_name' => '',
+            'mail_reply_to' => '',
+            'social_instagram' => '',
+            'social_whatsapp' => '',
+            'social_facebook' => '',
+            'social_twitter' => '',
+            'social_youtube' => '',
+            'social_linkedin' => '',
+            'footer_locations' => [],
         ];
     }
 
+    /** @return array<string, mixed> */
+    public function defaultOperations(): array
+    {
+        return [
+            'tax_inclusive' => true,
+            'deposit_percent' => 0,
+            'deposit_required' => false,
+            'cancellation_hours' => 24,
+            'no_show_fee_percent' => 100,
+            'default_locale' => 'en',
+            'housekeeping_turnaround_hours' => 2,
+        ];
+    }
+
+    /** @return array<string, mixed> */
+    public function defaultGuest(): array
+    {
+        return [
+            'send_confirmation_email' => true,
+            'send_confirmation_sms' => false,
+            'welcome_message' => '',
+            'house_rules' => '',
+            'wifi_ssid' => '',
+            'wifi_password' => '',
+            'pets_allowed' => false,
+            'pets_policy' => '',
+            'smoking_allowed' => false,
+            'smoking_policy' => '',
+            'children_policy' => '',
+        ];
+    }
+
+    public function encryptGuestSecret(string $value): string
+    {
+        $value = trim($value);
+        if ($value === '') {
+            return '';
+        }
+
+        return \Illuminate\Support\Facades\Crypt::encryptString($value);
+    }
+
+    public function decryptGuestSecret(?string $value): string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return '';
+        }
+
+        try {
+            return \Illuminate\Support\Facades\Crypt::decryptString($value);
+        } catch (\Throwable) {
+            return $value;
+        }
+    }
+
+    /** @return array<string, mixed> */
+    public function guestForDisplay(Hotel $hotel): array
+    {
+        $this->ensureDefaults($hotel);
+        $guest = array_merge($this->defaultGuest(), is_array($hotel->settings?->guest) ? $hotel->settings->guest : []);
+        $guest['wifi_password'] = $this->decryptGuestSecret($guest['wifi_password'] ?? '');
+
+        return $guest;
+    }
     /** @return array<string, mixed> */
     public function defaultWhatsapp(): array
     {
@@ -314,14 +424,29 @@ class HotelSettingsService
                 ['key' => 'employment_contract', 'label' => 'Employment contract', 'required' => false, 'enabled' => true],
                 ['key' => 'certificates', 'label' => 'Training certificates', 'required' => false, 'enabled' => false],
             ],
+            'access' => [
+                'lockout_max_attempts' => 5,
+                'lockout_minutes' => 15,
+                'invitation_ttl_minutes' => 60,
+                'invitation_max_resends' => 5,
+                'two_factor_staff' => false,
+                'allowed_ips' => [],
+                'access_days' => ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'],
+                'access_start' => '00:00',
+                'access_end' => '23:59',
+                'timezone' => null,
+                'audit_retention_days' => null,
+            ],
         ];
     }
 
-    /** @return list<string> */
+    /** @return array<string, string> */
     public function tabs(): array
     {
         return [
-            'hotel' => 'Hotel',
+            'hotel' => 'Property',
+            'operations' => 'Operations',
+            'guest' => 'Guest experience',
             'rooms' => 'Rooms',
             'rateplan' => 'Prices',
             'amenities' => 'Amenities',
@@ -335,7 +460,7 @@ class HotelSettingsService
             'hk_procurement' => 'HK procurement',
             'laundry_procurement' => 'Laundry procurement',
             'reception_procurement' => 'Reception procurement',
-            'be' => 'BE',
+            'be' => 'Booking site',
             'whatsapp' => 'WhatsApp',
         ];
     }

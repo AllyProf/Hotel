@@ -19,12 +19,12 @@
 
   @if($packages->isEmpty())
     <p class="text-muted small mb-2">
-      No <strong>units</strong> yet — scroll to <strong>Packages</strong> below and click <strong>Import Packages</strong> (e.g. Piece, Kilogram, Bag).
+      No <strong>{{ __('units') }}</strong> yet — scroll to <strong>{{ __('Packages') }}</strong> below and click <strong>{{ __('Import Packages') }}</strong> (e.g. Piece, Kilogram, Bag).
     </p>
   @endif
   @if($categories->isEmpty())
     <p class="text-muted small mb-2">
-      No <strong>categories</strong> yet — import categories (Wash &amp; Fold, Dry Cleaning, etc.) below.
+      No <strong>{{ __('categories') }}</strong> yet — import categories (Wash &amp; Fold, Dry Cleaning, etc.) below.
     </p>
   @endif
 
@@ -34,15 +34,13 @@
 
     <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
       <div class="d-flex align-items-center gap-2">
-        <label class="control-label mb-0 small text-muted">Default currency for new rows</label>
+        <label class="control-label mb-0 small text-muted">{{ __('Default currency for new rows') }}</label>
         <select class="form-control form-control-sm js-sv-laundry-default-currency" style="width:220px;">
           @foreach($currencies as $code => $label)
             <option value="{{ $code }}" {{ $defaultCurrency === $code ? 'selected' : '' }}>{{ $code }} — {{ $label }}</option>
           @endforeach
         </select>
-        <button type="button" class="btn btn-sm btn-outline-secondary js-sv-laundry-apply-currency" title="Set every row to this currency">
-          Apply to all rows
-        </button>
+        <button type="button" class="btn btn-sm btn-outline-secondary js-sv-laundry-apply-currency" title="{{ __('Set every row to this currency') }}">{{ __('Apply to all rows') }}</button>
       </div>
       <button type="button" class="btn btn-sm btn-light border js-sv-laundry-add-price">
         <i class="fa fa-plus"></i> Add item
@@ -53,12 +51,12 @@
       <table class="table table-sm table-bordered mb-0">
         <thead>
           <tr>
-            <th>Item</th>
-            <th>Category</th>
-            <th>Unit</th>
-            <th style="width:100px;">Currency</th>
-            <th style="width:120px;">Price</th>
-            <th style="width:56px;">On</th>
+            <th>{{ __('Item') }}</th>
+            <th>{{ __('Category') }}</th>
+            <th>{{ __('Unit') }}</th>
+            <th style="width:100px;">{{ __('Currency') }}</th>
+            <th style="width:120px;">{{ __('Price') }}</th>
+            <th style="width:56px;">{{ __('On') }}</th>
             <th style="width:44px;"></th>
           </tr>
         </thead>
@@ -76,7 +74,7 @@
             ])
           @empty
             <tr class="js-sv-laundry-prices-empty">
-              <td colspan="7" class="text-muted text-center py-3">No items yet. Click <strong>Add item</strong>.</td>
+              <td colspan="7" class="text-muted text-center py-3">No items yet. Click <strong>{{ __('Add item') }}</strong>.</td>
             </tr>
           @endforelse
         </tbody>

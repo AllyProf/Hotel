@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelRoom;
@@ -14,6 +15,8 @@ use InvalidArgumentException;
 
 class CheckInService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private ChannelManagerCodeResolver $codes,
     ) {}
@@ -21,7 +24,7 @@ class CheckInService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.check_in', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.check_in', []));
     }
 
     /** @return array{date: Carbon, tab: string, stats: array<string, int>, bookings: Collection<int, CmReservation>} */
@@ -30,6 +33,7 @@ class CheckInService
         $date = $date->copy()->startOfDay();
         $bookings = match ($tab) {
             'in_house' => $this->inHouseQuery($hotel, $date)->get(),
+            'checked_in' => $this->checkedInTodayQuery($hotel, $date)->get(),
             'departures' => $this->departuresQuery($hotel, $date)->get(),
             default => $this->arrivalsQuery($hotel, $date)->get(),
         };
@@ -39,6 +43,7 @@ class CheckInService
             'tab' => $tab,
             'stats' => [
                 'arrivals' => $this->arrivalsQuery($hotel, $date)->count(),
+                'checked_in' => $this->checkedInTodayQuery($hotel, $date)->count(),
                 'in_house' => $this->inHouseQuery($hotel, $date)->count(),
                 'departures' => $this->departuresQuery($hotel, $date)->count(),
             ],
@@ -250,9 +255,13 @@ class CheckInService
         ?int $excludeReservationId = null,
         array $selectedUnitIds = [],
     ): bool {
-        if ($unit->status === HotelRoomUnit::STATUS_MAINTENANCE
-            || $unit->status === HotelRoomUnit::STATUS_INACTIVE
-            || $unit->status === HotelRoomUnit::STATUS_DIRTY) {
+        // Sellable rooms only: dirty / awaiting inspection / OOO / inactive cannot be assigned.
+        if (in_array($unit->status, [
+            HotelRoomUnit::STATUS_MAINTENANCE,
+            HotelRoomUnit::STATUS_INACTIVE,
+            HotelRoomUnit::STATUS_DIRTY,
+            HotelRoomUnit::STATUS_CLEANED,
+        ], true)) {
             return false;
         }
         if ($reservation->checkin === null || $reservation->checkout === null) {
@@ -391,6 +400,19 @@ class CheckInService
             ->with(['roomUnit'])
             ->orderBy('guest_first_name')
             ->orderBy('guest_last_name');
+    }
+
+    /** Guests who completed check-in on this calendar day (still in-house or already checked out). */
+    private function checkedInTodayQuery(Hotel $hotel, Carbon $date)
+    {
+        return CmReservation::query()
+            ->where('hotel_id', $hotel->id)
+            ->where('status', '!=', CmReservation::STATUS_CANCELLED)
+            ->whereIn('pms_status', [CmReservation::PMS_CHECKED_IN, CmReservation::PMS_CHECKED_OUT])
+            ->whereDate('checked_in_at', $date)
+            ->with(['roomUnit'])
+            ->orderByDesc('checked_in_at')
+            ->orderBy('guest_first_name');
     }
 
     private function inHouseQuery(Hotel $hotel, Carbon $date)

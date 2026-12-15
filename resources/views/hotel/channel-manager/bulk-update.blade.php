@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Bulk Update')
+@section('title', __('Bulk Update'))
 
 @push('styles')
   <style>
@@ -67,12 +67,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-dot-circle-o"></i> Bulk Update</h1>
+      <h1><i class="fa fa-dot-circle-o"></i> {{ __('Bulk Update') }}</h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="#">Channel Manager</a></li>
-      <li class="breadcrumb-item">Bulk Update</li>
+      <li class="breadcrumb-item"><a href="#">{{ __('Channel Manager') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Bulk Update') }}</li>
     </ul>
   </div>
 
@@ -89,11 +89,11 @@
                 <i class="fa fa-check-circle"></i>
                 Connected to Channel Manager API
                 @if($cmSandbox) (Aiosell sandbox) @endif
-                — changes sync to <strong>/update</strong> (inventory) and <strong>/update-rates</strong> (rates).
+                — changes sync to <strong>{{ __('/update') }}</strong> {{ __('(inventory) and') }} <strong>{{ __('/update-rates') }}</strong> (rates).
                 @if($configuredOtaCount > 0)
                   {{ $configuredOtaCount }} OTA{{ $configuredOtaCount === 1 ? '' : 's' }} mapped.
                 @else
-                  <a href="{{ route('hotel.channel-manager.ota-mapping') }}">Set up OTA Mapping</a> first.
+                  <a href="{{ route('hotel.channel-manager.ota-mapping') }}">{{ __('Set up OTA Mapping') }}</a> first.
                 @endif
               </div>
             @else
@@ -105,18 +105,18 @@
 
             <div class="bulk-row">
               <div class="bulk-field">
-                <label for="fromDate">From Date</label>
+                <label for="fromDate">{{ __('From Date') }}</label>
                 <input type="date" class="form-control form-control-sm" name="from_date" id="fromDate" value="{{ old('from_date', $today) }}" required>
               </div>
               <div class="bulk-field">
-                <label for="toDate">To Date</label>
+                <label for="toDate">{{ __('To Date') }}</label>
                 <input type="date" class="form-control form-control-sm" name="to_date" id="toDate" value="{{ old('to_date', $today) }}" required>
               </div>
               <div class="bulk-panel is-active" data-panel="restrictions_rates restrictions_inventory">
                 <div class="bulk-field">
-                  <label for="bulkChannels">Select Channel</label>
+                  <label for="bulkChannels">{{ __('Select Channel') }}</label>
                   <select name="channels[]" id="bulkChannels" class="form-control form-control-sm bulk-channel-select">
-                    <option value="all" selected>All Channels</option>
+                    <option value="all" selected>{{ __('All Channels') }}</option>
                     @foreach($otas as $ota)
                       <option value="{{ $ota['slug'] }}">{{ $ota['name'] }}</option>
                     @endforeach
@@ -125,17 +125,17 @@
               </div>
               <div class="bulk-top-actions">
                 <div class="bulk-panel" data-panel="rate ratio increment">
-                  <button type="submit" name="sync_otas" value="1" class="btn btn-bulk-outline btn-sm">Sync to OTAs</button>
+                  <button type="submit" name="sync_otas" value="1" class="btn btn-bulk-outline btn-sm">{{ __('Sync to OTAs') }}</button>
                 </div>
                 <div class="bulk-panel" data-panel="restrictions_rates restrictions_inventory">
-                  <button type="button" class="btn btn-bulk-outline btn-sm js-bulk-info" data-text="Restriction calendar view coming soon.">Restriction Calendar</button>
-                  <button type="button" class="btn btn-bulk-outline btn-sm js-bulk-info" data-text="Restriction logs coming soon.">Restriction Logs</button>
+                  <button type="button" class="btn btn-bulk-outline btn-sm js-bulk-info" data-text="{{ __('Restriction calendar view coming soon.') }}">{{ __('Restriction Calendar') }}</button>
+                  <button type="button" class="btn btn-bulk-outline btn-sm js-bulk-info" data-text="{{ __('Restriction logs coming soon.') }}">{{ __('Restriction Logs') }}</button>
                 </div>
               </div>
             </div>
 
             <div class="bulk-row align-items-center">
-              <span class="bulk-type-label">Type:</span>
+              <span class="bulk-type-label">{{ __('Type:') }}</span>
               <div class="bulk-type-group">
                 @foreach([
                   'inventory' => 'Inventory',
@@ -154,7 +154,7 @@
             </div>
 
             <div class="bulk-row align-items-center bulk-panel" data-panel="rate ratio increment restrictions_rates restrictions_inventory">
-              <span class="bulk-type-label">Weekdays:</span>
+              <span class="bulk-type-label">{{ __('Weekdays:') }}</span>
               <div class="bulk-weekdays">
                 @foreach(['all' => 'All', 'sun' => 'Sun', 'mon' => 'Mon', 'tue' => 'Tue', 'wed' => 'Wed', 'thu' => 'Thu', 'fri' => 'Fri', 'sat' => 'Sat'] as $val => $lbl)
                   <label><input type="checkbox" name="weekdays[]" value="{{ $val }}" class="js-bulk-weekday" checked> {{ $lbl }}</label>
@@ -169,8 +169,8 @@
                   <thead>
                     <tr>
                       <th class="col-check"><input type="checkbox" class="js-bulk-check-all" data-target="room"></th>
-                      <th>Room</th>
-                      <th>Inventory</th>
+                      <th>{{ __('Room') }}</th>
+                      <th>{{ __('Inventory') }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -181,7 +181,7 @@
                         <td><input type="number" name="rooms[{{ $room->id }}]" min="0" max="999" placeholder=""></td>
                       </tr>
                     @empty
-                      <tr><td colspan="3">No rooms configured.</td></tr>
+                      <tr><td colspan="3">{{ __('No rooms configured.') }}</td></tr>
                     @endforelse
                   </tbody>
                 </table>
@@ -195,8 +195,8 @@
                   <thead>
                     <tr>
                       <th class="col-check"><input type="checkbox" class="js-bulk-check-all" data-target="plan"></th>
-                      <th>Rateplans</th>
-                      <th class="js-bulk-value-col">Rates</th>
+                      <th>{{ __('Rateplans') }}</th>
+                      <th class="js-bulk-value-col">{{ __('Rates') }}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -209,20 +209,20 @@
                         </td>
                       </tr>
                     @empty
-                      <tr><td colspan="3">No rate plans configured.</td></tr>
+                      <tr><td colspan="3">{{ __('No rate plans configured.') }}</td></tr>
                     @endforelse
                   </tbody>
                 </table>
               </div>
               <div class="bulk-row mt-3 js-bulk-ratio-field" style="display:none;">
                 <div class="bulk-field">
-                  <label for="bulkRatio">Ratio (applies to selected rate plans)</label>
+                  <label for="bulkRatio">{{ __('Ratio (applies to selected rate plans)') }}</label>
                   <input type="number" step="0.1" min="0.1" name="ratio" id="bulkRatio" class="form-control form-control-sm" value="1">
                 </div>
               </div>
               <div class="bulk-row mt-3 js-bulk-increment-field" style="display:none;">
                 <div class="bulk-field">
-                  <label for="bulkIncrement">Increment (applies to selected rate plans)</label>
+                  <label for="bulkIncrement">{{ __('Increment (applies to selected rate plans)') }}</label>
                   <input type="number" step="1" name="increment" id="bulkIncrement" class="form-control form-control-sm" value="0">
                 </div>
               </div>
@@ -242,7 +242,7 @@
             </div>
 
             <div class="mt-4">
-              <button type="submit" class="btn btn-bulk-primary">Update</button>
+              <button type="submit" class="btn btn-bulk-primary">{{ __('Update') }}</button>
             </div>
           </div>
         </form>

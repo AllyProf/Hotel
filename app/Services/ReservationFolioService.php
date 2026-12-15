@@ -14,6 +14,8 @@ use InvalidArgumentException;
 
 class ReservationFolioService
 {
+    public function __construct(private FolioLedgerService $ledger) {}
+
     /** @return Collection<int, HotelPmsService> */
     public function activeServicesForHotel(Hotel $hotel): Collection
     {
@@ -182,6 +184,17 @@ class ReservationFolioService
             'amount_after_tax' => round((float) ($reservation->amount_after_tax ?? 0) + $amount, 2),
             'payload' => $payload,
         ]);
+
+        $this->ledger->postCharge(
+            $hotel,
+            $reservation->fresh(),
+            $amount,
+            'manual',
+            $serviceName.($description !== '' ? ' — '.$description : ''),
+            null,
+            $user,
+            ['currency' => $currency],
+        );
 
         return $reservation->fresh();
     }

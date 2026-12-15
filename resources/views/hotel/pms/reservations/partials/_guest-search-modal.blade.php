@@ -2,23 +2,23 @@
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Select Guest</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title">{{ __('Select Guest') }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body">
         <div class="form-group mb-3">
-          <input type="search" class="form-control" id="gbGuestSearch" placeholder="Search by name, email, or phone">
+          <input type="search" class="form-control" id="gbGuestSearch" placeholder="{{ __('Search by name, email, or phone') }}">
         </div>
         <div class="table-responsive">
           <table class="table table-hover table-sm mb-0">
             <thead>
               <tr>
                 <th></th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
+                <th>{{ __('Name') }}</th>
+                <th>{{ __('Email') }}</th>
+                <th>{{ __('Phone') }}</th>
               </tr>
             </thead>
             <tbody id="gbGuestTableBody">

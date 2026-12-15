@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Guests')
+@section('title', $ui['title'] ?? __('Guests'))
 
 @push('styles')
   <style>
@@ -224,13 +224,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-id-card-o"></i> {{ $ui['title'] ?? 'Guests' }}</h1>
-      <p>Guest profiles aggregated from reservations</p>
+      <h1><i class="fa fa-id-card-o"></i> {{ $ui['title'] ?? __('Guests') }}</h1>
+      <p>{{ __('Guest profiles aggregated from reservations') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Guests' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Guests') }}</li>
     </ul>
   </div>
 
@@ -245,14 +245,14 @@
         @endif
 
         <div class="gst-header">
-          <h3>{{ $ui['title'] ?? 'Guests' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Guests') }}</h3>
 
           <div class="gst-header-actions">
             <form method="POST" action="{{ route('hotel.guests.remove-duplicates') }}" class="d-inline mb-0 js-gst-dedupe-form">
               @csrf
               <input type="hidden" name="search" value="{{ $filters['search'] }}">
               <input type="hidden" name="per_page" value="{{ $filters['per_page'] }}">
-              <button type="submit" class="btn btn-sm btn-gst">Remove Duplicates</button>
+              <button type="submit" class="btn btn-sm btn-gst">{{ __('Remove Duplicates') }}</button>
             </form>
 
             <button type="button" class="btn btn-sm btn-gst" data-toggle="modal" data-target="#gstUploadModal">
@@ -265,8 +265,8 @@
 
             <form method="GET" action="{{ route('hotel.guests.index') }}" class="gst-search mb-0">
               <input type="hidden" name="per_page" value="{{ $filters['per_page'] }}">
-              <input type="search" name="search" value="{{ $filters['search'] }}" placeholder="Search...">
-              <button type="submit" title="Search"><i class="fa fa-search"></i></button>
+              <input type="search" name="search" value="{{ $filters['search'] }}" placeholder="{{ __('Search...') }}">
+              <button type="submit" title="{{ __('Search') }}"><i class="fa fa-search"></i></button>
             </form>
           </div>
         </div>
@@ -298,7 +298,7 @@
                   <td>{{ $guest->totalValueLabel() }}</td>
                   <td>{{ $guest->previous_stays }}</td>
                   <td>
-                    <button type="button" class="gst-action-btn js-gst-view" title="View guest"
+                    <button type="button" class="gst-action-btn js-gst-view" title="{{ __('View guest') }}"
                       data-name="{{ $guest->name }}"
                       data-phone="{{ $guest->phone }}"
                       data-email="{{ $guest->email }}"
@@ -353,24 +353,24 @@
           <input type="hidden" name="search" value="{{ $filters['search'] }}">
           <input type="hidden" name="per_page" value="{{ $filters['per_page'] }}">
           <div class="modal-header" style="background:#940000;color:#fff;">
-            <h5 class="modal-title">Upload Guests (Excel)</h5>
-            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+            <h5 class="modal-title">{{ __('Upload Guests (Excel)') }}</h5>
+            <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <div class="modal-body">
             <p class="text-muted mb-3" style="font-size:13px;">
               Upload an Excel file (.xlsx, .xls) or CSV with columns:
-              <strong>Name</strong>, Phone, Email, Total Value, Previous Stays, Currency.
+              <strong>{{ __('Name') }}</strong>, Phone, Email, Total Value, Previous Stays, Currency.
             </p>
             <div class="form-group mb-2">
-              <label class="control-label">Excel file</label>
+              <label class="control-label">{{ __('Excel file') }}</label>
               <input type="file" class="form-control-file" name="file" accept=".xlsx,.xls,.csv" required>
             </div>
-            <a href="{{ route('hotel.guests.template') }}" class="small">Download sample template</a>
+            <a href="{{ route('hotel.guests.template') }}" class="small">{{ __('Download sample template') }}</a>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
             <button type="submit" class="btn btn-primary js-gst-upload-submit" style="background:#940000;border-color:#940000;">
               <i class="fa fa-upload"></i> Upload
             </button>
@@ -384,24 +384,24 @@
     <div class="modal-dialog modal-md" role="document">
       <div class="modal-content">
         <div class="modal-header" style="background:#940000;color:#fff;">
-          <h5 class="modal-title js-gst-modal-title">Guest</h5>
-          <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title js-gst-modal-title">{{ __('Guest') }}</h5>
+          <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <div class="modal-body">
           <table class="table table-sm mb-0">
             <tbody>
-              <tr><th style="width:35%;">Name</th><td class="js-gst-modal-name"></td></tr>
-              <tr><th>Phone</th><td class="js-gst-modal-phone"></td></tr>
-              <tr><th>Email</th><td class="js-gst-modal-email"></td></tr>
-              <tr><th>Total Value</th><td class="js-gst-modal-value"></td></tr>
-              <tr><th>Previous Stays</th><td class="js-gst-modal-stays"></td></tr>
+              <tr><th style="width:35%;">{{ __('Name') }}</th><td class="js-gst-modal-name"></td></tr>
+              <tr><th>{{ __('Phone') }}</th><td class="js-gst-modal-phone"></td></tr>
+              <tr><th>{{ __('Email') }}</th><td class="js-gst-modal-email"></td></tr>
+              <tr><th>{{ __('Total Value') }}</th><td class="js-gst-modal-value"></td></tr>
+              <tr><th>{{ __('Previous Stays') }}</th><td class="js-gst-modal-stays"></td></tr>
             </tbody>
           </table>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>

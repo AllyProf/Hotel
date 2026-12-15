@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelPaymentLink;
@@ -13,6 +14,8 @@ use Illuminate\Support\Str;
 
 class PaymentGatewayDataService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private HotelSettingsService $settings,
     ) {}
@@ -20,19 +23,19 @@ class PaymentGatewayDataService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.payment_gateway', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.payment_gateway', []));
     }
 
     /** @return array<string, string> */
     public function orderStatusOptions(): array
     {
         return [
-            '' => 'All',
-            'paid' => 'Paid',
-            'pending' => 'Pending',
-            'unpaid' => 'Unpaid',
-            'failed' => 'Failed',
-            'refunded' => 'Refunded',
+            '' => __('All'),
+            'paid' => __('Paid'),
+            'pending' => __('Pending'),
+            'unpaid' => __('Unpaid'),
+            'failed' => __('Failed'),
+            'refunded' => __('Refunded'),
         ];
     }
 

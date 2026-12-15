@@ -14,6 +14,9 @@ return [
         'store-requests' => 'Request from store',
         'dept-stock' => 'Stock',
         'consumption' => 'Consumption',
+        'assets' => 'Assets',
+        'pm' => 'Preventive maintenance',
+        'linen' => 'Linen plant',
     ],
 
     'dept_stock_permission_keys' => [
@@ -43,6 +46,7 @@ return [
             'pending' => 'Pending',
             'in_progress' => 'In progress',
             'completed' => 'Cleaned',
+            'awaiting_inspection' => 'Awaiting inspection',
         ],
         'priorities' => [
             'normal' => 'Normal',
@@ -92,6 +96,26 @@ return [
             'stored' => 'In storage',
             'claimed' => 'Claimed / returned',
             'disposed' => 'Disposed',
+        ],
+    ],
+
+    'inspection' => [
+        'checklist' => [
+            'bed' => 'Bed made & linens',
+            'bathroom' => 'Bathroom',
+            'floor' => 'Floors & carpets',
+            'furniture' => 'Furniture & surfaces',
+            'lighting' => 'Lighting',
+            'ac' => 'Air conditioning',
+            'tv' => 'TV & remotes',
+            'toiletries' => 'Toiletries replenished',
+            'towels' => 'Towels',
+            'general' => 'Overall presentation',
+        ],
+        'statuses' => [
+            'pending' => 'Awaiting inspection',
+            'passed' => 'Inspection passed',
+            'failed' => 'Inspection failed',
         ],
     ],
 

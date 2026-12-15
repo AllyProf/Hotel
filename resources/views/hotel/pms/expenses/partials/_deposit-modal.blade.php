@@ -13,8 +13,8 @@
         @endif
 
         <div class="modal-header ex-modal__header">
-          <h5 class="modal-title">Deposit</h5>
-          <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title">{{ __('Deposit') }}</h5>
+          <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
@@ -25,9 +25,9 @@
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="control-label">Type of Payment</label>
+                <label class="control-label">{{ __('Type of Payment') }}</label>
                 <select class="form-control" name="payment_type" required>
-                  <option value="">Select option</option>
+                  <option value="">{{ __('Select option') }}</option>
                   @foreach($options['payment_types'] ?? [] as $value => $label)
                     <option value="{{ $value }}">{{ $label }}</option>
                   @endforeach
@@ -36,7 +36,7 @@
             </div>
             <div class="col-md-6">
               <div class="form-group">
-                <label class="control-label">Amount</label>
+                <label class="control-label">{{ __('Amount') }}</label>
                 <input type="number" step="0.01" min="0" class="form-control" name="amount" value="0" required>
               </div>
             </div>
@@ -45,13 +45,13 @@
           <div class="row">
             <div class="col-md-6">
               <div class="form-group mb-md-0">
-                <label class="control-label">Comments</label>
+                <label class="control-label">{{ __('Comments') }}</label>
                 <textarea class="form-control" name="comments" rows="4"></textarea>
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group mb-0">
-                <label class="control-label">Details</label>
+                <label class="control-label">{{ __('Details') }}</label>
                 <div class="ex-file-input">
                   <input type="text" class="form-control js-ex-file-label" readonly placeholder="">
                   <label class="ex-file-browse">
@@ -65,8 +65,8 @@
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-light border" data-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-secondary js-ex-deposit-submit" disabled>Submit</button>
+          <button type="button" class="btn btn-light border" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn btn-secondary js-ex-deposit-submit" disabled>{{ __('Submit') }}</button>
         </div>
       </form>
     </div>

@@ -7,8 +7,8 @@
   <div class="modal-dialog modal-dialog-centered modal-md" role="document">
     <div class="modal-content rates-confirm-modal">
       <div class="modal-header">
-        <h5 class="modal-title">Confirmation</h5>
-        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title">{{ __('Confirmation') }}</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -20,12 +20,12 @@
         <input type="hidden" name="ota_status" id="availFormOtaStatus" value="">
 
         <div class="modal-body">
-          <p class="rates-confirm-lead mb-1"><strong>StopSell is applied on the following channels:</strong></p>
+          <p class="rates-confirm-lead mb-1"><strong>{{ __('StopSell is applied on the following channels:') }}</strong></p>
           <ul class="rates-confirm-channels mb-3" id="confirmStoppedChannels"></ul>
           <hr class="rates-confirm-divider">
-          <p class="rates-confirm-prompt mb-3">Please specify which action you wish to do for ALL RATEPLANS ?</p>
+          <p class="rates-confirm-prompt mb-3">{{ __('Please specify which action you wish to do for ALL RATEPLANS ?') }}</p>
 
-          <p class="rates-confirm-section mb-2">Or set channels individually</p>
+          <p class="rates-confirm-section mb-2">{{ __('Or set channels individually') }}</p>
           @if(count($modalOtas))
             <div class="rates-ota-list" id="ratesOtaToggleList">
               @foreach($modalOtas as $ota)
@@ -39,26 +39,26 @@
                   <label class="rates-ota-switch mb-0">
                     <input type="checkbox" class="js-ota-channel-toggle" data-slug="{{ $ota['slug'] }}" checked>
                     <span class="rates-ota-switch-track"></span>
-                    <span class="rates-ota-switch-label js-ota-switch-label">Open</span>
+                    <span class="rates-ota-switch-label js-ota-switch-label">{{ __('Open') }}</span>
                   </label>
                 </div>
               @endforeach
             </div>
           @else
             <div class="rates-ota-empty">
-              <p class="mb-2">No channels connected yet.</p>
-              <a href="{{ route('hotel.channel-manager.ota-mapping') }}" class="btn btn-sm rates-confirm-btn">Set up in OTA Mapping</a>
+              <p class="mb-2">{{ __('No channels connected yet.') }}</p>
+              <a href="{{ route('hotel.channel-manager.ota-mapping') }}" class="btn btn-sm rates-confirm-btn">{{ __('Set up in OTA Mapping') }}</a>
             </div>
           @endif
         </div>
 
         <div class="modal-footer rates-confirm-actions">
           @if(count($modalOtas))
-            <button type="button" class="btn rates-confirm-btn js-avail-all" data-action="available">Available</button>
-            <button type="button" class="btn rates-confirm-btn js-avail-all" data-action="stop_sell">Stop Sell</button>
-            <button type="submit" class="btn rates-confirm-btn rates-confirm-btn-outline">Save</button>
+            <button type="button" class="btn rates-confirm-btn js-avail-all" data-action="available">{{ __('Available') }}</button>
+            <button type="button" class="btn rates-confirm-btn js-avail-all" data-action="stop_sell">{{ __('Stop Sell') }}</button>
+            <button type="submit" class="btn rates-confirm-btn rates-confirm-btn-outline">{{ __('Save') }}</button>
           @else
-            <a href="{{ route('hotel.channel-manager.ota-mapping') }}" class="btn rates-confirm-btn">OTA Mapping Setup</a>
+            <a href="{{ route('hotel.channel-manager.ota-mapping') }}" class="btn rates-confirm-btn">{{ __('OTA Mapping Setup') }}</a>
           @endif
         </div>
       </form>
@@ -71,8 +71,8 @@
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content rates-event-modal">
       <div class="modal-header">
-        <h5 class="modal-title" id="createEventModalTitle">Create Event</h5>
-        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title" id="createEventModalTitle">{{ __('Create Event') }}</h5>
+        <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -94,50 +94,50 @@
               </label>
             </div>
             <div class="col-md-8">
-              <label class="rates-event-label">Market Demand</label>
+              <label class="rates-event-label">{{ __('Market Demand') }}</label>
               <select name="market_demand" class="form-control form-control-sm">
-                <option value="">Select</option>
-                <option value="high">High</option>
-                <option value="medium">Medium</option>
-                <option value="low">Low</option>
+                <option value="">{{ __('Select') }}</option>
+                <option value="high">{{ __('High') }}</option>
+                <option value="medium">{{ __('Medium') }}</option>
+                <option value="low">{{ __('Low') }}</option>
               </select>
             </div>
           </div>
 
           <div class="row">
             <div class="col-md-6 mb-3">
-              <label class="rates-event-label">Name *</label>
-              <input type="text" name="name" class="form-control form-control-sm" placeholder="Event name" required>
+              <label class="rates-event-label">{{ __('Name *') }}</label>
+              <input type="text" name="name" class="form-control form-control-sm" placeholder="{{ __('Event name') }}" required>
             </div>
             <div class="col-md-6 mb-3">
-              <label class="rates-event-label">Venue</label>
-              <input type="text" name="venue" class="form-control form-control-sm" placeholder="Venue">
+              <label class="rates-event-label">{{ __('Venue') }}</label>
+              <input type="text" name="venue" class="form-control form-control-sm" placeholder="{{ __('Venue') }}">
             </div>
           </div>
 
           <div class="row">
             <div class="col-md-3 mb-0">
-              <label class="rates-event-label">Start date *</label>
+              <label class="rates-event-label">{{ __('Start date *') }}</label>
               <input type="date" name="event_start" id="eventStartField" class="form-control form-control-sm" required>
             </div>
             <div class="col-md-3 mb-0">
-              <label class="rates-event-label">End date *</label>
+              <label class="rates-event-label">{{ __('End date *') }}</label>
               <input type="date" name="event_end" id="eventEndField" class="form-control form-control-sm" required>
             </div>
             <div class="col-md-3 mb-0">
-              <label class="rates-event-label">PAX</label>
+              <label class="rates-event-label">{{ __('PAX') }}</label>
               <input type="number" name="pax" min="0" class="form-control form-control-sm" placeholder="0">
             </div>
             <div class="col-md-3 mb-0">
-              <label class="rates-event-label">Value</label>
+              <label class="rates-event-label">{{ __('Value') }}</label>
               <input type="number" name="value" min="0" step="0.01" class="form-control form-control-sm" placeholder="0">
             </div>
           </div>
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-light btn-sm" data-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn rates-event-save">Save</button>
+          <button type="button" class="btn btn-light btn-sm" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn rates-event-save">{{ __('Save') }}</button>
         </div>
       </form>
     </div>

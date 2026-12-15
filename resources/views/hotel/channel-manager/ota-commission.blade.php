@@ -1,11 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'OTA Commission')
+@section('title', __('OTA Commission'))
 
 @push('styles')
   <style>
     .ota-commission-filter {
-      border-top: 3px solid #940000;
       padding: 20px;
     }
     .ota-commission-filter .control-label {
@@ -37,12 +36,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-percent"></i> OTAs <small class="text-muted">OTA Commission</small></h1>
+      <h1><i class="fa fa-percent"></i> {{ __('OTAs') }} <small class="text-muted">{{ __('OTA Commission') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="#">OTAs</a></li>
-      <li class="breadcrumb-item"><a href="#">OTA Commission</a></li>
+      <li class="breadcrumb-item"><a href="#">{{ __('OTAs') }}</a></li>
+      <li class="breadcrumb-item"><a href="#">{{ __('OTA Commission') }}</a></li>
     </ul>
   </div>
 
@@ -55,7 +54,7 @@
             <div class="row align-items-end">
               <div class="col-md-3 col-sm-6">
                 <div class="form-group mb-md-0">
-                  <label class="control-label">Start Date:</label>
+                  <label class="control-label">{{ __('Start Date:') }}</label>
                   <div class="ota-date-input-wrap">
                     <i class="fa fa-calendar"></i>
                     <input class="form-control" type="date" name="start_date" value="{{ $filters['start_date'] }}" required>
@@ -64,7 +63,7 @@
               </div>
               <div class="col-md-3 col-sm-6">
                 <div class="form-group mb-md-0">
-                  <label class="control-label">End Date:</label>
+                  <label class="control-label">{{ __('End Date:') }}</label>
                   <div class="ota-date-input-wrap">
                     <i class="fa fa-calendar"></i>
                     <input class="form-control" type="date" name="end_date" value="{{ $filters['end_date'] }}" required>
@@ -73,7 +72,7 @@
               </div>
               <div class="col-md-3 col-sm-6">
                 <div class="form-group mb-md-0">
-                  <label class="control-label">Filter:</label>
+                  <label class="control-label">{{ __('Filter:') }}</label>
                   <select class="form-control" name="filter_type" required>
                     @foreach($filterTypes as $value => $label)
                       <option value="{{ $value }}" {{ $filters['filter_type'] === $value ? 'selected' : '' }}>{{ $label }}</option>
@@ -83,7 +82,7 @@
               </div>
               <div class="col-md-3 col-sm-6">
                 <div class="form-group mb-md-0">
-                  <button type="submit" class="btn btn-primary btn-block">Submit</button>
+                  <button type="submit" class="btn btn-primary btn-block">{{ __('Submit') }}</button>
                 </div>
               </div>
             </div>
@@ -93,15 +92,15 @@
             @if(!empty($summary))
               <div class="row mt-4 mb-2">
                 <div class="col-md-3 col-sm-6">
-                  <div class="small text-muted">Bookings</div>
+                  <div class="small text-muted">{{ __('Bookings') }}</div>
                   <div class="h5 mb-0">{{ $summary['bookings'] ?? 0 }}</div>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                  <div class="small text-muted">With commission</div>
+                  <div class="small text-muted">{{ __('With commission') }}</div>
                   <div class="h5 mb-0">{{ $summary['with_commission'] ?? 0 }}</div>
                 </div>
                 <div class="col-md-3 col-sm-6">
-                  <div class="small text-muted">Total commission</div>
+                  <div class="small text-muted">{{ __('Total commission') }}</div>
                   <div class="h5 mb-0">
                     @if(($summary['total_commission'] ?? 0) > 0)
                       {{ number_format($summary['total_commission'], 2) }} {{ $summary['currency'] ?? '' }}
@@ -114,19 +113,19 @@
             @endif
 
             @if($commissions && $commissions->isEmpty())
-              <div class="ota-commission-empty">Data Not Found !</div>
+              <div class="ota-commission-empty">{{ __('Data Not Found !') }}</div>
             @elseif($commissions && $commissions->isNotEmpty())
               <div class="table-responsive mt-4">
                 <table class="table table-hover table-bordered mb-0">
                   <thead>
                     <tr>
-                      <th>OTA</th>
-                      <th>Booking ID</th>
-                      <th>Guest</th>
-                      <th>Check-in</th>
-                      <th>Check-out</th>
-                      <th>Amount</th>
-                      <th>Commission</th>
+                      <th>{{ __('OTA') }}</th>
+                      <th>{{ __('Booking ID') }}</th>
+                      <th>{{ __('Guest') }}</th>
+                      <th>{{ __('Check-in') }}</th>
+                      <th>{{ __('Check-out') }}</th>
+                      <th>{{ __('Amount') }}</th>
+                      <th>{{ __('Commission') }}</th>
                     </tr>
                   </thead>
                   <tbody>

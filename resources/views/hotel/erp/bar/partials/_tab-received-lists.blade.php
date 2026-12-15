@@ -5,9 +5,7 @@
   $procRoute = fn (string $suffix, ...$params) => \App\Support\DepartmentProcurement::route($procW, $suffix, ...$params);
 @endphp
 @if(! $isPurchaseListRecipient)
-  <div class="alert alert-info mb-3 py-2">
-    This tab is for stores / procurement recipients. Add your email or staff user under
-    <a href="{{ route('hotel.settings.index', ['tab' => $procSettingsTab]) }}">Settings</a>, or sign in as <strong>hotel admin</strong>.
+  <div class="alert alert-info mb-3 py-2">{{ __('This tab is for stores / procurement recipients. Add your email or staff user under') }}<a href="{{ route('hotel.settings.index', ['tab' => $procSettingsTab]) }}">Settings</a>, or sign in as <strong>{{ __('hotel admin') }}</strong>.
   </div>
 @endif
 
@@ -38,13 +36,13 @@
   <table class="table table-hover table-bordered mb-0">
     <thead>
       <tr>
-        <th>Reference</th>
-        <th>Department</th>
-        <th>Sent</th>
-        <th>From</th>
-        <th>Items</th>
-        <th>Status</th>
-        <th>Budget</th>
+        <th>{{ __('Reference') }}</th>
+        <th>{{ __('Department') }}</th>
+        <th>{{ __('Sent') }}</th>
+        <th>{{ __('From') }}</th>
+        <th>{{ __('Items') }}</th>
+        <th>{{ __('Status') }}</th>
+        <th>{{ __('Budget') }}</th>
         <th></th>
       </tr>
     </thead>
@@ -77,8 +75,8 @@
             @if($budgetPrepared)
               {{ number_format((float) $list->budget_total, 2) }} {{ $list->resolvedBudgetCurrency() }}
             @elseif($estimate > 0)
-              <span title="From store master buying prices">{{ number_format($estimate, 2) }} {{ $list->resolvedBudgetCurrency() }}</span>
-              <span class="text-muted small d-block">Reference</span>
+              <span title="{{ __('From store master buying prices') }}">{{ number_format($estimate, 2) }} {{ $list->resolvedBudgetCurrency() }}</span>
+              <span class="text-muted small d-block">{{ __('Reference') }}</span>
             @else
               —
             @endif
@@ -87,7 +85,7 @@
             @php
               $canVerify = app(\App\Services\Bar\BarPurchaseListService::class)->userCanVerifyPurchaseList($hotel ?? auth()->user()->hotel, auth()->user(), $list);
             @endphp
-            <a href="{{ $procRoute('purchase-lists.received.show', $list) }}" class="btn btn-sm btn-light border">View</a>
+            <a href="{{ $procRoute('purchase-lists.received.show', $list) }}" class="btn btn-sm btn-light border">{{ __('View') }}</a>
             @if($canVerify)
               <a href="{{ $procRoute('purchase-lists.respond', $list) }}" class="btn btn-sm btn-primary">
                 @if($list->isAccountingRejected())

@@ -10,6 +10,8 @@ use Illuminate\Support\Collection;
 
 class GuestStaySummaryService
 {
+    public function __construct(private FolioLedgerService $ledger) {}
+
     /**
      * @param  Collection<int, CmReservation>  $bookings
      * @return array<int, array<string, mixed>>
@@ -125,6 +127,9 @@ class GuestStaySummaryService
             ->all();
 
         $specialRequest = trim((string) ($payload['special_request'] ?? $payload['specialRequest'] ?? $payload['comments'] ?? ''));
+        $be = is_array($payload['booking_engine'] ?? null) ? $payload['booking_engine'] : [];
+        $couponCode = trim((string) ($be['coupon_code'] ?? ''));
+        $couponDiscount = isset($be['coupon_discount_amount']) ? (float) $be['coupon_discount_amount'] : null;
 
         return [
             'booking_id' => $booking->booking_id,
@@ -154,10 +159,33 @@ class GuestStaySummaryService
             'late_checkout_fee' => $booking->late_checkout_fee > 0
                 ? number_format((float) $booking->late_checkout_fee, 2).' '.($booking->currency ?? '')
                 : null,
+            'coupon_code' => $couponCode !== '' ? $couponCode : null,
+            'coupon_discount' => ($couponCode !== '' && $couponDiscount !== null && $couponDiscount > 0)
+                ? number_format($couponDiscount, 2).' '.($booking->currency ?? '')
+                : null,
+            'folio_ledger_lines' => $this->ledgerLinesForSummary($hotel, $booking),
             'laundry_tickets' => $laundryTickets,
             'folio_laundry_charges' => $folioLaundry,
             'folio_service_charges' => $manualCharges,
             'special_request' => $specialRequest !== '' ? $specialRequest : null,
         ];
+    }
+
+    /** @return list<array{label: string, amount: string, when: ?string}> */
+    private function ledgerLinesForSummary(Hotel $hotel, CmReservation $booking): array
+    {
+        if (! $this->ledger->hotelUsesLedger($hotel)) {
+            return [];
+        }
+
+        return $this->ledger->linesForReservation($hotel, $booking)
+            ->take(12)
+            ->map(fn ($tx) => [
+                'label' => (string) ($tx->description ?: $tx->subtype ?: $tx->type),
+                'amount' => number_format((float) $tx->amount, 2).' '.($tx->currency ?? $booking->currency ?? ''),
+                'when' => $tx->posted_at?->format('d/m/Y H:i'),
+            ])
+            ->values()
+            ->all();
     }
 }

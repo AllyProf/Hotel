@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Print') — {{ config('app.name', 'Hotel SaaS') }}</title>
+    <title>@yield('title', __('Print')) — {{ config('app.name', 'Hotel SaaS') }}</title>
     <link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
       *, *::before, *::after { box-sizing: border-box; }
@@ -13,7 +13,7 @@
         padding: 0;
         background: #fff;
         color: #111;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+        font-family: "Century Gothic", CenturyGothic, AppleGothic, "Segoe UI", Tahoma, sans-serif;
         font-size: 14px;
         line-height: 1.45;
       }

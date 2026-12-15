@@ -9,7 +9,7 @@
     flex-wrap: wrap;
     gap: 8px;
     padding-bottom: 14px;
-    border-bottom: 3px solid var(--be-brand);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
   .be-subnav__link {
@@ -17,20 +17,22 @@
     padding: 8px 14px;
     font-size: 13px;
     font-weight: 600;
-    color: #444;
+    color: #000 !important;
     background: #f3f4f6;
     border-radius: 4px;
     text-decoration: none;
   }
 
   .be-subnav__link:hover {
-    color: var(--be-brand);
+    color: var(--be-brand) !important;
     text-decoration: none;
     background: #fef2f2;
   }
 
-  .be-subnav__link.is-active {
-    background: var(--be-brand);
-    color: #fff;
+  .be-subnav__link.is-active,
+  .be-subnav__link.is-active:hover,
+  .be-subnav__link.is-active * {
+    background: var(--be-brand) !important;
+    color: #fff !important;
   }
 </style>

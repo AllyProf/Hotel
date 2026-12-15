@@ -20,21 +20,21 @@
       <div class="modal-content stores-invoice-detail-modal">
         <div class="modal-header">
           <h4 class="stores-invoice-detail-title mb-0">{{ $list->reference_no }} · line items</h4>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
         </div>
         <div class="modal-body">
           <div class="row mb-3 small">
-            <div class="col-md-3"><strong>Module</strong><br>{{ \App\Support\DepartmentProcurement::label($list->workflowKey()) }}</div>
-            <div class="col-md-3"><strong>Department</strong><br>{{ $list->department?->name ?? '—' }}</div>
-            <div class="col-md-3"><strong>Budget</strong><br>{{ $budgetTotalLabel }}</div>
-            <div class="col-md-3"><strong>Sent</strong><br>{{ $list->sent_at?->format('d M Y H:i') ?? '—' }}</div>
-            <div class="col-md-3 mt-2"><strong>Created by</strong><br>{{ $list->creator?->name ?? '—' }}</div>
-            <div class="col-md-3 mt-2"><strong>Price status</strong><br>{{ $list->buyingPriceStatusLabel() }}</div>
-            <div class="col-md-3 mt-2"><strong>Accounts</strong><br>{{ $list->accountingStatusLabel() }}</div>
+            <div class="col-md-3"><strong>{{ __('Module') }}</strong><br>{{ \App\Support\DepartmentProcurement::label($list->workflowKey()) }}</div>
+            <div class="col-md-3"><strong>{{ __('Department') }}</strong><br>{{ $list->department?->name ?? '—' }}</div>
+            <div class="col-md-3"><strong>{{ __('Budget') }}</strong><br>{{ $budgetTotalLabel }}</div>
+            <div class="col-md-3"><strong>{{ __('Sent') }}</strong><br>{{ $list->sent_at?->format('d M Y H:i') ?? '—' }}</div>
+            <div class="col-md-3 mt-2"><strong>{{ __('Created by') }}</strong><br>{{ $list->creator?->name ?? '—' }}</div>
+            <div class="col-md-3 mt-2"><strong>{{ __('Price status') }}</strong><br>{{ $list->buyingPriceStatusLabel() }}</div>
+            <div class="col-md-3 mt-2"><strong>{{ __('Accounts') }}</strong><br>{{ $list->accountingStatusLabel() }}</div>
             @if($linkedPo)
-              <div class="col-md-3 mt-2"><strong>Payables</strong><br>
+              <div class="col-md-3 mt-2"><strong>{{ __('Payables') }}</strong><br>
                 @if($linkedPo->isPaid())
-                  <span class="badge badge-primary">Paid</span>
+                  <span class="badge badge-primary">{{ __('Paid') }}</span>
                   @if($linkedPo->paid_at)
                     <span class="text-muted d-block">{{ $linkedPo->paid_at->format('d M Y') }}</span>
                   @endif
@@ -45,7 +45,7 @@
             @endif
           </div>
           @if($list->recipient_notes)
-            <p class="small mb-3"><strong>Store notes:</strong> {{ $list->recipient_notes }}</p>
+            <p class="small mb-3"><strong>{{ __('Store notes:') }}</strong> {{ $list->recipient_notes }}</p>
           @endif
           @include('hotel.erp.bar.partials._purchase-list-budget-table', [
             'purchaseList' => $list,
@@ -53,7 +53,7 @@
           ])
         </div>
         <div class="modal-footer stores-invoice-detail-actions">
-          <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>
@@ -70,17 +70,17 @@
       <div class="modal-content stores-invoice-detail-modal">
         <div class="modal-header">
           <h4 class="stores-invoice-detail-title mb-0">{{ $order->po_number }} · line items</h4>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
         </div>
         <div class="modal-body">
           <div class="row mb-3 small">
-            <div class="col-md-4"><strong>Vendor</strong><br>{{ $order->vendor?->name ?? '—' }}</div>
-            <div class="col-md-4"><strong>Department</strong><br>{{ $order->storeDepartment?->name ?? '—' }}</div>
-            <div class="col-md-4"><strong>Total</strong><br>{{ $poBudgetLabel }}</div>
-            <div class="col-md-4 mt-2"><strong>Created by</strong><br>{{ $order->creator?->name ?? '—' }}</div>
-            <div class="col-md-4 mt-2"><strong>Accounts</strong><br>
+            <div class="col-md-4"><strong>{{ __('Vendor') }}</strong><br>{{ $order->vendor?->name ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Department') }}</strong><br>{{ $order->storeDepartment?->name ?? '—' }}</div>
+            <div class="col-md-4"><strong>{{ __('Total') }}</strong><br>{{ $poBudgetLabel }}</div>
+            <div class="col-md-4 mt-2"><strong>{{ __('Created by') }}</strong><br>{{ $order->creator?->name ?? '—' }}</div>
+            <div class="col-md-4 mt-2"><strong>{{ __('Accounts') }}</strong><br>
               @if($order->isPaid())
-                <span class="badge badge-primary">Paid</span>
+                <span class="badge badge-primary">{{ __('Paid') }}</span>
                 @if($order->paid_at)
                   <span class="text-muted d-block">{{ $order->paid_at->format('d M Y') }}</span>
                 @endif
@@ -94,18 +94,18 @@
                 {{ $order->storeDeskAccountsDisplayLabel() }}
               @endif
             </div>
-            <div class="col-md-4 mt-2"><strong>Store review</strong><br>{{ $order->storeDeskReviewLabel() }}</div>
+            <div class="col-md-4 mt-2"><strong>{{ __('Store review') }}</strong><br>{{ $order->storeDeskReviewLabel() }}</div>
             @if($order->isPaid() && $order->paymentExpense)
-              <div class="col-md-4 mt-2"><strong>Payment posted</strong><br>
+              <div class="col-md-4 mt-2"><strong>{{ __('Payment posted') }}</strong><br>
                 {{ $accountsData->formatAccountsTableAmount((float) $order->paymentExpense->amount, $poCurrency) }}
                 <span class="text-muted d-block">{{ $order->paymentExpense->expense_date?->format('d M Y') ?? '—' }}
                   · {{ $order->paymentExpense->paymentTypeLabel() }}</span>
               </div>
             @endif
             @if($order->hasBudgetReturn())
-              <div class="col-md-4 mt-2"><strong>Budget return</strong><br>
+              <div class="col-md-4 mt-2"><strong>{{ __('Budget return') }}</strong><br>
                 <span class="text-success">{{ $accountsData->formatAccountsTableAmount((float) $order->budget_return_amount, $poCurrency) }}</span>
-                <span class="text-muted d-block">Posted to Expenses as paid in</span>
+                <span class="text-muted d-block">{{ __('Posted to Expenses as paid in') }}</span>
               </div>
             @endif
           </div>
@@ -114,11 +114,11 @@
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Item</th>
-                  <th class="text-right">Qty</th>
-                  <th class="text-right">Buying price</th>
-                  <th class="text-right">Tax</th>
-                  <th class="text-right">Line total</th>
+                  <th>{{ __('Item') }}</th>
+                  <th class="text-right">{{ __('Qty') }}</th>
+                  <th class="text-right">{{ __('Buying price') }}</th>
+                  <th class="text-right">{{ __('Tax') }}</th>
+                  <th class="text-right">{{ __('Line total') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -139,7 +139,7 @@
                   </tr>
                 @empty
                   <tr>
-                    <td colspan="6" class="text-center text-muted py-3">No lines on this PO.</td>
+                    <td colspan="6" class="text-center text-muted py-3">{{ __('No lines on this PO.') }}</td>
                   </tr>
                 @endforelse
               </tbody>
@@ -155,7 +155,7 @@
           </div>
         </div>
         <div class="modal-footer stores-invoice-detail-actions">
-          <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>

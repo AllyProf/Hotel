@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'Receive stock · '.$purchaseList->reference_no)
+@section('title', __('Receive stock · '.$purchaseList->reference_no))
 
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-truck"></i> Receive purchased stock</h1>
+      <h1><i class="fa fa-truck"></i>{{ __('Receive purchased stock') }}</h1>
       <p>{{ $purchaseList->reference_no }} · {{ $purchaseList->department?->name ?? 'Bar' }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
       <li class="breadcrumb-item"><a href="{{ route('hotel.bar.index', ['tab' => 'stock-receive']) }}">Bar · Receive stock</a></li>
       <li class="breadcrumb-item">{{ $purchaseList->reference_no }}</li>
     </ul>
@@ -27,8 +27,7 @@
     <div class="col-lg-10">
       <div class="tile">
         <div class="tile-body">
-          <p class="text-muted small mb-3">
-            Each item goes to <strong>Store</strong> or <strong>Bar</strong> stock as chosen on the purchase list.
+          <p class="text-muted small mb-3">{{ __('Each item goes to') }}<strong>{{ __('Store') }}</strong>{{ __('or') }}<strong>{{ __('Bar') }}</strong> stock as chosen on the purchase list.
             Completed {{ $purchaseList->market_completed_at?->format('d M Y H:i') ?? '—' }}.
           </p>
 
@@ -36,9 +35,9 @@
             <table class="table table-bordered">
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th class="text-center">Qty (receiving unit)</th>
-                  <th class="text-center">Send to</th>
+                  <th>{{ __('Item') }}</th>
+                  <th class="text-center">{{ __('Qty (receiving unit)') }}</th>
+                  <th class="text-center">{{ __('Send to') }}</th>
                   <th class="text-right">Sell price ({{ $currency }})</th>
                 </tr>
               </thead>
@@ -110,8 +109,7 @@
             @csrf
             <a href="{{ route('hotel.bar.index', ['tab' => 'stock-receive']) }}" class="btn btn-light border btn-sm mr-1">Back</a>
             <button type="submit" class="btn btn-success btn-sm">
-              <i class="fa fa-check"></i> Confirm receive &amp; view stock
-            </button>
+              <i class="fa fa-check"></i>{{ __('Confirm receive &amp; view stock') }}</button>
           </form>
         </div>
       </div>

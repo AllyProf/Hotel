@@ -1372,7 +1372,7 @@ class BarPurchaseListService
 
         return [[
             'package_id' => (int) ($fallbackPkgId ?: 0),
-            'unit_label' => $this->pmsPackageUnitLabel($fallbackPkg, null, $lineUnit ?: 'Sale unit'),
+            'unit_label' => $this->pmsPackageUnitLabel($fallbackPkg, null, $lineUnit ?: __('Sale unit')),
             'pieces_per_sell_unit' => 1.0,
             'unit_price' => $catalogSellRef,
         ]];

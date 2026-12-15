@@ -20,10 +20,34 @@ class HousekeepingMaintenanceService
         private HotelLogService $logs,
     ) {}
 
+    /** @param array<string, mixed> $config */
+    private function translateConfigLabels(array $config): array
+    {
+        if (isset($config['title']) && is_string($config['title'])) {
+            $config['title'] = __($config['title']);
+        }
+        if (isset($config['tabs']) && is_array($config['tabs'])) {
+            foreach ($config['tabs'] as $k => $label) {
+                if (is_string($label)) {
+                    $config['tabs'][$k] = __($label);
+                }
+            }
+        }
+        if (isset($config['room_status_labels']) && is_array($config['room_status_labels'])) {
+            foreach ($config['room_status_labels'] as $k => $label) {
+                if (is_string($label)) {
+                    $config['room_status_labels'][$k] = __($label);
+                }
+            }
+        }
+
+        return $config;
+    }
+
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_erp_hk', []);
+        return $this->translateConfigLabels(config('hotel_erp_hk', []));
     }
 
     /** @return list<array{value: int, label: string}> */
@@ -124,6 +148,15 @@ class HousekeepingMaintenanceService
                 ->where('hotel_id', $hotel->id)
                 ->where('status', HotelRoomUnit::STATUS_CLEANED)
                 ->count(),
+            'awaiting_inspection' => HotelHousekeepingTask::query()
+                ->where('hotel_id', $hotel->id)
+                ->where('status', HotelHousekeepingTask::STATUS_COMPLETED)
+                ->where('inspection_status', HotelHousekeepingTask::INSPECTION_PENDING)
+                ->count(),
+            'ready_rooms' => HotelRoomUnit::query()
+                ->where('hotel_id', $hotel->id)
+                ->where('status', HotelRoomUnit::STATUS_AVAILABLE)
+                ->count(),
         ];
 
         return ['stats' => $stats, 'tasks' => $tasks];
@@ -158,6 +191,7 @@ class HousekeepingMaintenanceService
             $task->update([
                 'status' => HotelHousekeepingTask::STATUS_COMPLETED,
                 'completed_at' => now(),
+                'inspection_status' => HotelHousekeepingTask::INSPECTION_PENDING,
             ]);
 
             $unit = $task->roomUnit;
@@ -169,8 +203,87 @@ class HousekeepingMaintenanceService
         $this->logs->record($hotel, [
             'action_type' => 'HK task completed',
             'room_no' => $task->room_no,
-            'details' => 'Room marked cleaned — '.$task->room_no,
+            'details' => 'Room cleaned — awaiting inspection — '.$task->room_no,
         ]);
+    }
+
+    /** @param  array<string, bool>  $checklist */
+    public function submitInspection(Hotel $hotel, HotelHousekeepingTask $task, bool $passed, array $checklist, ?string $notes): void
+    {
+        $this->assertHotelOwns($hotel, $task->hotel_id);
+
+        if ($task->status !== HotelHousekeepingTask::STATUS_COMPLETED) {
+            throw new \InvalidArgumentException('Task must be completed before inspection.');
+        }
+
+        if ($task->inspection_status !== HotelHousekeepingTask::INSPECTION_PENDING) {
+            throw new \InvalidArgumentException('Task is not awaiting inspection.');
+        }
+
+        DB::transaction(function () use ($hotel, $task, $passed, $checklist, $notes) {
+            $task->update([
+                'inspection_status' => $passed ? HotelHousekeepingTask::INSPECTION_PASSED : HotelHousekeepingTask::INSPECTION_FAILED,
+                'inspection_checklist' => $checklist,
+                'inspection_notes' => $notes ? trim($notes) : null,
+                'inspected_by' => auth()->id(),
+                'inspected_at' => now(),
+            ]);
+
+            $unit = $task->roomUnit;
+            if (! $unit) {
+                return;
+            }
+
+            if ($passed) {
+                if ($unit->status === HotelRoomUnit::STATUS_CLEANED) {
+                    $this->roomView->markUnitAvailable($hotel, $unit->id);
+                }
+            } else {
+                $unit->update(['status' => HotelRoomUnit::STATUS_DIRTY]);
+
+                HotelHousekeepingTask::query()->create([
+                    'hotel_id' => $hotel->id,
+                    'hotel_room_unit_id' => $unit->id,
+                    'room_no' => $unit->displayLabel(),
+                    'room_type_name' => $unit->roomType?->display_name ?: $unit->roomType?->name,
+                    'task_type' => 'checkout_clean',
+                    'status' => HotelHousekeepingTask::STATUS_PENDING,
+                    'priority' => 'normal',
+                    'due_at' => now(),
+                    'created_by' => auth()->id(),
+                ]);
+            }
+        });
+
+        $this->logs->record($hotel, [
+            'action_type' => $passed ? 'HK inspection passed' : 'HK inspection failed',
+            'room_no' => $task->room_no,
+            'details' => $task->room_no.' — '.($passed ? 'ready for sale' : 'sent back to housekeeping'),
+        ]);
+
+        $integration = app(\App\Services\Ops\OpsIntegrationService::class);
+        if ($passed) {
+            $integration->afterInspectionPassed($hotel, $task->fresh());
+        } else {
+            $integration->afterInspectionFailed($hotel, $task->fresh());
+        }
+    }
+
+    public function awaitingInspectionCount(Hotel $hotel): int
+    {
+        return HotelHousekeepingTask::query()
+            ->where('hotel_id', $hotel->id)
+            ->where('status', HotelHousekeepingTask::STATUS_COMPLETED)
+            ->where('inspection_status', HotelHousekeepingTask::INSPECTION_PENDING)
+            ->count();
+    }
+
+    public function pendingHousekeepingCount(Hotel $hotel): int
+    {
+        return HotelHousekeepingTask::query()
+            ->where('hotel_id', $hotel->id)
+            ->where('status', '!=', HotelHousekeepingTask::STATUS_COMPLETED)
+            ->count();
     }
 
     /** @return array{stats: array<string, int>, orders: Collection<int, HotelMaintenanceOrder>} */
@@ -251,6 +364,11 @@ class HousekeepingMaintenanceService
                 'details' => $order->title,
             ]);
 
+            if ($blocksRoom) {
+                app(\App\Services\Ops\OpsIntegrationService::class)
+                    ->afterMaintenanceBlocksRoom($hotel, $order);
+            }
+
             return $order;
         });
     }
@@ -300,7 +418,7 @@ class HousekeepingMaintenanceService
             }
         }
 
-        $grouped = $units->groupBy(fn (HotelRoomUnit $unit) => $unit->roomType?->display_name ?: $unit->roomType?->name ?: 'Other');
+        $grouped = $units->groupBy(fn (HotelRoomUnit $unit) => $unit->roomType?->display_name ?: $unit->roomType?->name ?: __('Other'));
 
         $groups = [];
         foreach ($grouped as $typeName => $typeUnits) {
@@ -344,7 +462,9 @@ class HousekeepingMaintenanceService
         $this->logs->record($hotel, [
             'action_type' => 'Room status updated',
             'room_no' => $unit->displayLabel(),
-            'details' => 'Status set to '.config('hotel_erp_hk.room_status_labels.'.$status, $status),
+            'details' => __('Status set to ').__(
+                config('hotel_erp_hk.room_status_labels.'.$status, $status)
+            ),
         ]);
     }
 

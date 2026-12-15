@@ -45,6 +45,7 @@ class LostFoundController extends Controller
     public function notifyGuest(Request $request, HotelLostFoundItem $item): RedirectResponse
     {
         $hotel = auth()->user()->hotel()->firstOrFail();
+        abort_unless((int) $item->hotel_id === (int) $hotel->id, 404);
 
         $data = $request->validate([
             'reservation_id' => ['required', 'integer'],
@@ -98,13 +99,17 @@ class LostFoundController extends Controller
         }
 
         return redirect()
-            ->route('hotel.lost-found.index', ['filter' => 'open'])
+            ->route('hotel.lost-found.index', array_filter([
+                'filter' => 'open',
+                'from' => $request->input('from') === 'security' ? 'security' : null,
+            ]))
             ->with('success', 'Found item logged.');
     }
 
     public function update(Request $request, HotelLostFoundItem $item): RedirectResponse
     {
         $hotel = auth()->user()->hotel()->firstOrFail();
+        abort_unless((int) $item->hotel_id === (int) $hotel->id, 404);
 
         $data = $request->validate([
             'status' => ['required', 'string', 'max:32'],
@@ -126,7 +131,10 @@ class LostFoundController extends Controller
         }
 
         return redirect()
-            ->route('hotel.lost-found.index', ['filter' => $request->input('filter', 'open')])
+            ->route('hotel.lost-found.index', array_filter([
+                'filter' => $request->input('filter', 'open'),
+                'from' => $request->input('from') === 'security' ? 'security' : null,
+            ]))
             ->with('success', $message);
     }
 }

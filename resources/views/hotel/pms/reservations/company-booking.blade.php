@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Company Booking')
+@section('title', __('Company Booking'))
 
 @push('styles')
   <style>
@@ -149,7 +149,7 @@
 
   <div class="cb-page-head">
     <h3><i class="fa fa-building"></i> Company Booking</h3>
-    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">Back</a>
+    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">{{ __('Back') }}</a>
   </div>
 
   <div class="tile">
@@ -165,11 +165,11 @@
               <div class="input-group">
                 <input type="text" class="form-control js-res-bill-to js-cb-bill-to @error('bill_to') is-invalid @enderror"
                   name="bill_to" value="{{ old('bill_to') }}"
-                  placeholder="Type company name or import registered company" required>
+                  placeholder="{{ __('Type company name or import registered company') }}" required>
                 <input type="hidden" name="bill_to_company_id" class="js-res-bill-to-company-id"
                   value="{{ old('bill_to_company_id') }}">
                 <div class="input-group-append">
-                  <button type="button" class="btn btn-outline-secondary js-res-bill-to-search" title="Import registered company">
+                  <button type="button" class="btn btn-outline-secondary js-res-bill-to-search" title="{{ __('Import registered company') }}">
                     <i class="fa fa-search"></i>
                   </button>
                 </div>
@@ -183,30 +183,30 @@
         <div class="row">
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Contact Person (Company Leader)</label>
+              <label class="control-label">{{ __('Contact Person (Company Leader)') }}</label>
               <input type="text" class="form-control js-cb-company-contact-person" name="company_contact_person"
-                value="{{ old('company_contact_person') }}" placeholder="Company leader / contact person">
+                value="{{ old('company_contact_person') }}" placeholder="{{ __('Company leader / contact person') }}">
             </div>
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Contact Email</label>
+              <label class="control-label">{{ __('Contact Email') }}</label>
               <div class="cb-email-wrap">
                 <input type="email" class="form-control js-cb-company-contact-email" name="company_contact_email"
-                  value="{{ old('company_contact_email') }}" placeholder="Enter email" autocomplete="off">
+                  value="{{ old('company_contact_email') }}" placeholder="{{ __('Enter email') }}" autocomplete="off">
                 <div class="cb-email-suggest js-cb-company-contact-email-suggest"></div>
               </div>
             </div>
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Contact Phone</label>
+              <label class="control-label">{{ __('Contact Phone') }}</label>
               <div class="cb-phone-group">
-                <select class="js-cb-company-phone-code" id="cb_company_phone_code" aria-label="Company phone country code"></select>
+                <select class="js-cb-company-phone-code" id="cb_company_phone_code" aria-label="{{ __('Company phone country code') }}"></select>
                 <input type="hidden" class="js-cb-company-phone-country-code" name="company_contact_phone_country_code"
                   value="{{ old('company_contact_phone_country_code', $options['default_phone_code'] ?? '+255') }}">
                 <input type="text" class="form-control js-cb-company-contact-phone" name="company_contact_phone"
-                  value="{{ old('company_contact_phone') }}" placeholder="Phone number">
+                  value="{{ old('company_contact_phone') }}" placeholder="{{ __('Phone number') }}">
               </div>
             </div>
           </div>
@@ -217,7 +217,7 @@
             <label class="animated-checkbox mb-0 js-cb-send-invoice-wrap">
               <input type="checkbox" name="send_invoice_to_company" value="1" class="js-cb-send-invoice"
                 {{ old('send_invoice_to_company') ? 'checked' : '' }}>
-              <span class="label-text">Send invoice by email</span>
+              <span class="label-text">{{ __('Send invoice by email') }}</span>
             </label>
             <small class="text-muted d-none js-cb-send-invoice-hint mt-1"></small>
             @error('send_invoice_to_company')<div class="text-danger small">{{ $message }}</div>@enderror
@@ -267,7 +267,7 @@
             @endforeach
           </div>
           <div class="text-right mt-2">
-            <button type="button" class="cb-add-row js-cb-add-row" title="Add room type">+</button>
+            <button type="button" class="cb-add-row js-cb-add-row" title="{{ __('Add room type') }}">+</button>
           </div>
         </div>
         @error('lines')<div class="text-danger small mb-2">{{ $message }}</div>@enderror
@@ -279,9 +279,9 @@
               <label class="control-label">Leader Name <span class="text-danger">*</span></label>
               <div class="input-group">
                 <input type="text" class="form-control js-cb-guest-name" name="guest_name"
-                  value="{{ old('guest_name') }}" placeholder="Guest group leader" required>
+                  value="{{ old('guest_name') }}" placeholder="{{ __('Guest group leader') }}" required>
                 <div class="input-group-append">
-                  <button type="button" class="btn btn-outline-secondary js-cb-guest-search" title="Search guest">
+                  <button type="button" class="btn btn-outline-secondary js-cb-guest-search" title="{{ __('Search guest') }}">
                     <i class="fa fa-search"></i>
                   </button>
                 </div>
@@ -291,23 +291,23 @@
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Leader Email</label>
+              <label class="control-label">{{ __('Leader Email') }}</label>
               <div class="cb-email-wrap">
                 <input type="email" class="form-control js-cb-guest-email" name="guest_email"
-                  value="{{ old('guest_email') }}" placeholder="Enter email" autocomplete="off">
+                  value="{{ old('guest_email') }}" placeholder="{{ __('Enter email') }}" autocomplete="off">
                 <div class="cb-email-suggest js-cb-guest-email-suggest"></div>
               </div>
             </div>
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Leader Phone</label>
+              <label class="control-label">{{ __('Leader Phone') }}</label>
               <div class="cb-phone-group">
                 <select class="js-cb-phone-code" id="cb_phone_code"></select>
                 <input type="hidden" class="js-cb-phone-country-code" name="guest_phone_country_code"
                   value="{{ old('guest_phone_country_code', $options['default_phone_code'] ?? '+255') }}">
                 <input type="text" class="form-control js-cb-guest-phone" name="guest_phone"
-                  value="{{ old('guest_phone') }}" placeholder="Phone number">
+                  value="{{ old('guest_phone') }}" placeholder="{{ __('Phone number') }}">
               </div>
             </div>
           </div>
@@ -316,9 +316,9 @@
         <div class="row">
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Country</label>
+              <label class="control-label">{{ __('Country') }}</label>
               <select class="form-control js-cb-country" id="cb_country" name="guest_country_code">
-                <option value="">Select country</option>
+                <option value="">{{ __('Select country') }}</option>
               </select>
               <input type="hidden" class="js-cb-country-name" name="guest_country"
                 value="{{ old('guest_country', $options['default_country'] ?? '') }}">
@@ -326,9 +326,9 @@
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">City</label>
+              <label class="control-label">{{ __('City') }}</label>
               <select class="form-control js-cb-city" id="cb_city" name="guest_city">
-                <option value="">Select city</option>
+                <option value="">{{ __('Select city') }}</option>
                 @if(old('guest_city'))
                   <option value="{{ old('guest_city') }}" selected>{{ old('guest_city') }}</option>
                 @endif
@@ -337,9 +337,9 @@
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Notes</label>
+              <label class="control-label">{{ __('Notes') }}</label>
               <input type="text" class="form-control" name="special_request" value="{{ old('special_request') }}"
-                placeholder="Optional booking notes">
+                placeholder="{{ __('Optional booking notes') }}">
             </div>
           </div>
         </div>
@@ -348,24 +348,24 @@
         <div class="row">
           <div class="col-md-3">
             <div class="form-group">
-              <label class="control-label">Payment Mode</label>
+              <label class="control-label">{{ __('Payment Mode') }}</label>
               <input type="text" class="form-control" value="Bill to Company" readonly>
             </div>
           </div>
           <div class="col-md-3">
             <div class="form-group">
-              <label class="control-label">Amount Paid</label>
+              <label class="control-label">{{ __('Amount Paid') }}</label>
               <input type="number" step="0.01" min="0" class="form-control js-cb-advance-amount" name="advance_amount"
                 value="{{ old('advance_amount', 0) }}">
             </div>
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Discount</label>
+              <label class="control-label">{{ __('Discount') }}</label>
               <div class="cb-discount-wrap">
                 <select class="form-control js-cb-discount-type" name="discount_type">
-                  <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>By %</option>
-                  <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>By amount</option>
+                  <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>{{ __('By %') }}</option>
+                  <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>{{ __('By amount') }}</option>
                 </select>
                 <div class="input-group">
                   <input type="number" step="0.01" min="0" @if($discountType === 'percent') max="100" @endif
@@ -374,13 +374,13 @@
                     <span class="input-group-text js-cb-discount-suffix">{{ $discountType === 'amount' ? ($options['currency'] ?? 'USD') : '%' }}</span>
                   </div>
                 </div>
-                <button type="button" class="btn btn-outline-secondary btn-sm js-cb-discount-undo">Undo</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm js-cb-discount-undo">{{ __('Undo') }}</button>
               </div>
             </div>
           </div>
           <div class="col-md-2">
             <div class="form-group">
-              <label class="control-label">Payment notes</label>
+              <label class="control-label">{{ __('Payment notes') }}</label>
               <input type="text" class="form-control" name="advance_comments" value="{{ old('advance_comments') }}">
             </div>
           </div>

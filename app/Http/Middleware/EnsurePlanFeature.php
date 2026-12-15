@@ -11,9 +11,10 @@ class EnsurePlanFeature
     public function handle(Request $request, Closure $next, string $feature): Response
     {
         $hotel = $request->user()?->hotel()->with('plan')->first();
+        $features = array_values(array_filter(array_map('trim', explode('|', $feature))));
 
-        if (! $hotel?->hasFeature($feature)) {
-            abort(403, 'This feature is not included in your subscription plan.');
+        if ($features === [] || ! $hotel?->hasAnyFeature($features)) {
+            abort(403, __('This feature is not included in your subscription plan.'));
         }
 
         return $next($request);

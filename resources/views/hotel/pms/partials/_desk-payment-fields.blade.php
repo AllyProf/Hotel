@@ -19,7 +19,7 @@
   @if($deskPaymentCompactAmount) data-compact-amount="1" @endif>
   <p class="sw-panel__title mb-1"><i class="fa fa-money"></i> Walk-in payment</p>
   @if(! $deskPaymentHideIntro)
-    <p class="text-muted small mb-3 js-desk-pay-intro">Record how the external guest paid (method, amount, reference).</p>
+    <p class="text-muted small mb-3 js-desk-pay-intro">{{ __('Record how the external guest paid (method, amount, reference).') }}</p>
   @endif
   <p class="text-warning small mb-3 js-desk-pay-wait-total" style="display:none;">
     <i class="fa fa-info-circle"></i> Set the rate and items above first — payment fields activate when there is an amount to collect.
@@ -37,10 +37,10 @@
     </div>
     <div class="col-md-3 js-desk-pay-provider-wrap d-none">
       <div class="form-group">
-        <label class="control-label js-desk-pay-provider-label">Provider</label>
+        <label class="control-label js-desk-pay-provider-label">{{ __('Provider') }}</label>
         <select class="form-control js-desk-pay-provider" name="payment_provider"
           data-selected="{{ old('payment_provider') }}">
-          <option value="">Select provider</option>
+          <option value="">{{ __('Select provider') }}</option>
         </select>
       </div>
     </div>
@@ -58,9 +58,9 @@
     </div>
     <div class="col-md-3">
       <div class="form-group">
-        <label class="control-label">Payment reference / notes</label>
+        <label class="control-label">{{ __('Payment reference / notes') }}</label>
         <input type="text" class="form-control js-desk-pay-notes" name="payment_notes" maxlength="500"
-          value="{{ old('payment_notes') }}" placeholder="Receipt no., M-Pesa ref…">
+          value="{{ old('payment_notes') }}" placeholder="{{ __('Receipt no., M-Pesa ref…') }}">
       </div>
     </div>
     <div class="col-md-12">

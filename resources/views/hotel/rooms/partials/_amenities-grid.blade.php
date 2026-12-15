@@ -2,9 +2,9 @@
   $selectedAmenities = old('amenities', $selectedAmenities ?? []);
 @endphp
 
-<h5 class="settings-section-title">Amenities</h5>
+<h5 class="settings-section-title">{{ __('Amenities') }}</h5>
 <p class="text-muted small mb-2">
-  Up to 9. <a href="{{ route('hotel.settings.index', ['tab' => 'amenities']) }}">Add custom</a>
+  Up to 9. <a href="{{ route('hotel.settings.index', ['tab' => 'amenities']) }}">{{ __('Add custom') }}</a>
 </p>
 
 @error('amenities')
@@ -17,7 +17,7 @@
       <input type="checkbox" name="amenities[]" value="{{ $key }}" class="room-amenity-check" {{ in_array($key, $selectedAmenities, true) ? 'checked' : '' }}>
       <i class="{{ $amenity['icon'] }}"></i> {{ $amenity['label'] }}
       @if(!empty($amenity['custom']))
-        <span class="badge badge-secondary badge-sm ml-1">Custom</span>
+        <span class="badge badge-secondary badge-sm ml-1">{{ __('Custom') }}</span>
       @endif
     </label>
   @endforeach

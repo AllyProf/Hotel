@@ -8,7 +8,7 @@
 @endphp
 
 @if(! $canView)
-  <p class="text-muted mb-0">You do not have permission to view department stock.</p>
+  <p class="text-muted mb-0">{{ __('You do not have permission to view department stock.') }}</p>
 @else
   @include('hotel.erp.maintenance-hk.partials.dept-stock')
 @endif

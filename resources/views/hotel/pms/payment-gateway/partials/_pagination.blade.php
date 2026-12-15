@@ -8,7 +8,7 @@
 
 <div class="pg-footer">
   <div class="pg-per-page">
-    <span>Items per page:</span>
+    <span>{{ __('Items per page:') }}</span>
     <select class="form-control js-pg-report-per-page">
       @foreach($perPageOptions ?? [20, 50, 100] as $option)
         <option value="{{ $option }}" {{ (int) ($filters['per_page'] ?? 20) === (int) $option ? 'selected' : '' }}>{{ $option }}</option>
@@ -22,12 +22,12 @@
 
   <div class="pg-nav">
     <a href="{{ $paginator->onFirstPage() ? '#' : route($routeName, $firstQuery) }}"
-      class="pg-nav-btn {{ $paginator->onFirstPage() ? 'is-disabled' : '' }}" title="First page">&laquo;</a>
+      class="pg-nav-btn {{ $paginator->onFirstPage() ? 'is-disabled' : '' }}" title="{{ __('First page') }}">&laquo;</a>
     <a href="{{ $paginator->onFirstPage() ? '#' : route($routeName, $prevQuery) }}"
-      class="pg-nav-btn {{ $paginator->onFirstPage() ? 'is-disabled' : '' }}" title="Previous page">&lsaquo;</a>
+      class="pg-nav-btn {{ $paginator->onFirstPage() ? 'is-disabled' : '' }}" title="{{ __('Previous page') }}">&lsaquo;</a>
     <a href="{{ $paginator->onLastPage() ? '#' : route($routeName, $nextQuery) }}"
-      class="pg-nav-btn {{ $paginator->onLastPage() ? 'is-disabled' : '' }}" title="Next page">&rsaquo;</a>
+      class="pg-nav-btn {{ $paginator->onLastPage() ? 'is-disabled' : '' }}" title="{{ __('Next page') }}">&rsaquo;</a>
     <a href="{{ $paginator->onLastPage() ? '#' : route($routeName, $lastQuery) }}"
-      class="pg-nav-btn {{ $paginator->onLastPage() ? 'is-disabled' : '' }}" title="Last page">&raquo;</a>
+      class="pg-nav-btn {{ $paginator->onLastPage() ? 'is-disabled' : '' }}" title="{{ __('Last page') }}">&raquo;</a>
   </div>
 </div>

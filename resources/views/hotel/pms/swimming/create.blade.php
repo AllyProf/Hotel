@@ -1,11 +1,11 @@
 @extends('layouts.app')
 
-@section('title', 'Register pool entry')
+@section('title', __('Register pool entry'))
 
 @push('styles')
   @include('hotel.pms.services.partials._card-styles')
   <style>
-    .sv-header { padding: 18px 20px; border-bottom: 3px solid var(--sv-brand); }
+    .sv-header { padding: 18px 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.08); }
     .sv-header h3 { margin: 0; font-size: 22px; font-weight: 400; color: #333; }
     .sw-panel {
       background: #fafafa;
@@ -106,8 +106,8 @@
       <h1><i class="fa fa-plus"></i> Register pool entry</h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.swimming.index') }}">Swimming</a></li>
-      <li class="breadcrumb-item">New</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.swimming.index') }}">{{ __('Swimming') }}</a></li>
+      <li class="breadcrumb-item">{{ __('New') }}</li>
     </ul>
   </div>
 
@@ -118,11 +118,11 @@
           <div class="alert alert-danger mx-3 mt-3 mb-0">{{ session('error') }}</div>
         @endif
 
-        <div class="sv-header"><h3>New entry</h3></div>
+        <div class="sv-header"><h3>{{ __('New entry') }}</h3></div>
 
         <div class="sv-section">
           @if($rates->isEmpty())
-            <p class="text-muted">No active pool rates. <a href="{{ route('hotel.services.show', $service) }}#swimming-rates">Configure rate plans</a> first.</p>
+            <p class="text-muted">No active pool rates. <a href="{{ route('hotel.services.show', $service) }}#swimming-rates">{{ __('Configure rate plans') }}</a> first.</p>
           @else
             <form method="POST" action="{{ route('hotel.swimming.store') }}" id="swEntryForm">
               @csrf
@@ -132,11 +132,11 @@
                 <div class="row">
                   <div class="col-md-3">
                     <div class="form-group mb-0">
-                      <label class="control-label">Pool date</label>
+                      <label class="control-label">{{ __('Pool date') }}</label>
                       <input type="date" class="form-control js-sw-date" name="scheduled_date" required
                         min="{{ now()->format('Y-m-d') }}"
                         value="{{ old('scheduled_date', now()->format('Y-m-d')) }}">
-                      <small class="text-muted">Register today for a future visit, or use today to enter now.</small>
+                      <small class="text-muted">{{ __('Register today for a future visit, or use today to enter now.') }}</small>
                     </div>
                   </div>
                 </div>
@@ -147,9 +147,9 @@
                 <div class="row">
                   <div class="col-md-4">
                     <div class="form-group">
-                      <label class="control-label">In-house guest</label>
+                      <label class="control-label">{{ __('In-house guest') }}</label>
                       <select class="form-control js-sw-reservation" name="cm_reservation_id">
-                        <option value="">Walk-in / external</option>
+                        <option value="">{{ __('Walk-in / external') }}</option>
                         @foreach($reservations as $res)
                           <option value="{{ $res->id }}" data-room="{{ $res->roomUnit?->room_number }}" data-guest="{{ $res->guestName() }}"
                             {{ (int) old('cm_reservation_id', $prefillReservationId ?? 0) === (int) $res->id ? 'selected' : '' }}>
@@ -161,7 +161,7 @@
                   </div>
                   <div class="col-md-2">
                     <div class="form-group">
-                      <label class="control-label">Room</label>
+                      <label class="control-label">{{ __('Room') }}</label>
                       <input type="text" class="form-control js-sw-room" name="room_no" maxlength="20" value="{{ old('room_no') }}">
                     </div>
                   </div>
@@ -181,18 +181,18 @@
                         @if($requireWalkinContact)<span class="text-danger">*</span>@endif
                       </label>
                       <div class="sw-phone-group">
-                        <select class="js-sw-phone-code" id="sw_phone_code" aria-label="Country code"></select>
+                        <select class="js-sw-phone-code" id="sw_phone_code" aria-label="{{ __('Country code') }}"></select>
                         <input type="hidden" class="js-sw-phone-country-code" name="guest_phone_country_code"
                           value="{{ old('guest_phone_country_code', $defaultPhoneCode ?? '+255') }}">
                         <input type="tel" class="form-control js-sw-phone-local" name="guest_phone" maxlength="40"
-                          value="{{ old('guest_phone') }}" placeholder="Phone number" autocomplete="tel-national">
+                          value="{{ old('guest_phone') }}" placeholder="{{ __('Phone number') }}" autocomplete="tel-national">
                       </div>
-                      <small class="text-muted">Country code + local number (walk-in).</small>
+                      <small class="text-muted">{{ __('Country code + local number (walk-in).') }}</small>
                     </div>
                   </div>
                   <div class="col-md-4">
                     <div class="form-group mb-0">
-                      <label class="control-label">Email <span class="text-muted font-weight-normal">(optional)</span></label>
+                      <label class="control-label">Email <span class="text-muted font-weight-normal">{{ __('(optional)') }}</span></label>
                       <div class="sw-email-wrap">
                         <input type="email" class="form-control js-sw-email" name="guest_email" maxlength="160"
                           value="{{ old('guest_email') }}" placeholder="name@example.com"
@@ -205,15 +205,15 @@
 
                 <div class="mt-3 js-sw-inhouse-free" style="display:none;">
                   @if($inhouseAlwaysFree)
-                    <div class="alert alert-info py-2 mb-0 small"><i class="fa fa-gift"></i> In-house pool access is <strong>complimentary</strong> per your swimming settings.</div>
+                    <div class="alert alert-info py-2 mb-0 small"><i class="fa fa-gift"></i> In-house pool access is <strong>{{ __('complimentary') }}</strong> per your swimming settings.</div>
                   @elseif($allowDeskFree)
                     <label class="animated-checkbox mb-0">
                       <input type="checkbox" name="apply_complimentary" value="1" class="js-sw-complimentary"
                         {{ old('apply_complimentary') ? 'checked' : '' }}>
-                      <span class="label-text">Complimentary for this in-house guest (no charge)</span>
+                      <span class="label-text">{{ __('Complimentary for this in-house guest (no charge)') }}</span>
                     </label>
                   @else
-                    <p class="text-muted small mb-0">In-house guests are charged using the selected rate plan.</p>
+                    <p class="text-muted small mb-0">{{ __('In-house guests are charged using the selected rate plan.') }}</p>
                   @endif
                 </div>
               </div>
@@ -223,9 +223,9 @@
                 <div class="row">
                   <div class="col-md-6">
                     <div class="form-group">
-                      <label class="control-label">Rate plan</label>
+                      <label class="control-label">{{ __('Rate plan') }}</label>
                       <select class="form-control js-sw-rate" name="hotel_pms_swimming_rate_id" required>
-                        <option value="">Select rate…</option>
+                        <option value="">{{ __('Select rate…') }}</option>
                         @foreach($rates as $rate)
                           <option value="{{ $rate->id }}"
                             data-unit="{{ $rate->pricing_unit }}"
@@ -245,19 +245,19 @@
                 <div class="row js-sw-qty-row">
                   <div class="col-md-2 js-sw-adults-wrap">
                     <div class="form-group">
-                      <label class="control-label">Adults</label>
+                      <label class="control-label">{{ __('Adults') }}</label>
                       <input type="number" class="form-control js-sw-adults" name="adults" min="0" max="{{ $maxPersons }}" value="{{ old('adults', 2) }}">
                     </div>
                   </div>
                   <div class="col-md-2 js-sw-children-wrap">
                     <div class="form-group">
-                      <label class="control-label">Children</label>
+                      <label class="control-label">{{ __('Children') }}</label>
                       <input type="number" class="form-control js-sw-children" name="children" min="0" max="{{ $maxPersons }}" value="{{ old('children', 0) }}">
                     </div>
                   </div>
                   <div class="col-md-2 js-sw-qty-other" style="display:none;">
                     <div class="form-group">
-                      <label class="control-label js-sw-qty-label">Quantity</label>
+                      <label class="control-label js-sw-qty-label">{{ __('Quantity') }}</label>
                       <input type="number" class="form-control js-sw-billing" name="billing_quantity" min="0" step="0.5" value="{{ old('billing_quantity', 1) }}">
                     </div>
                   </div>
@@ -268,11 +268,11 @@
                     @endphp
                     <div class="col-md-4">
                       <div class="form-group mb-0">
-                        <label class="control-label">Discount</label>
+                        <label class="control-label">{{ __('Discount') }}</label>
                         <div class="sw-discount-wrap">
                           <select class="form-control form-control-sm js-sw-discount-type" name="discount_type">
-                            <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>By %</option>
-                            <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>By amount</option>
+                            <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>{{ __('By %') }}</option>
+                            <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>{{ __('By amount') }}</option>
                           </select>
                           <div class="input-group input-group-sm">
                             <input type="number" step="0.01" min="0" @if($discountType === 'percent') max="100" @endif
@@ -281,14 +281,14 @@
                               <span class="input-group-text js-sw-discount-suffix">{{ $discountType === 'amount' ? ($defaultCurrency ?? 'TZS') : '%' }}</span>
                             </div>
                           </div>
-                          <button type="button" class="btn btn-outline-secondary btn-sm js-sw-discount-undo">Undo</button>
+                          <button type="button" class="btn btn-outline-secondary btn-sm js-sw-discount-undo">{{ __('Undo') }}</button>
                         </div>
                       </div>
                     </div>
                   @endif
                   <div class="col-md-{{ $service->amount_editable ? '4' : '5' }}">
                     <div class="form-group mb-0">
-                      <label class="control-label">Estimated total</label>
+                      <label class="control-label">{{ __('Estimated total') }}</label>
                       <div class="sw-total-summary">
                         <span>Subtotal: <strong class="js-sw-subtotal">—</strong></span>
                         @if($service->amount_editable)
@@ -300,20 +300,20 @@
                     </div>
                   </div>
                 </div>
-                <p class="text-muted small mb-0">Example: 2 adults + 3 children uses adult and child rates for the same pass type when configured.</p>
+                <p class="text-muted small mb-0">{{ __('Example: 2 adults + 3 children uses adult and child rates for the same pass type when configured.') }}</p>
               </div>
 
               @include('hotel.pms.partials._desk-payment-fields', ['paymentOptions' => $paymentOptions ?? []])
 
               <div class="form-group mt-2">
-                <label class="control-label">Notes</label>
+                <label class="control-label">{{ __('Notes') }}</label>
                 <input type="text" class="form-control" name="notes" maxlength="500" value="{{ old('notes') }}">
               </div>
 
               <button type="submit" class="btn btn-sv js-sw-submit" style="width:auto;padding:8px 22px;">
-                <i class="fa fa-check"></i> <span class="js-sw-submit-label">Register</span>
+                <i class="fa fa-check"></i> <span class="js-sw-submit-label">{{ __('Register') }}</span>
               </button>
-              <a href="{{ route('hotel.swimming.index') }}" class="btn btn-light border ml-2">Cancel</a>
+              <a href="{{ route('hotel.swimming.index') }}" class="btn btn-light border ml-2">{{ __('Cancel') }}</a>
             </form>
           @endif
         </div>

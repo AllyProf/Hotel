@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Auditing\Support\RecordsErpAudit;
 use App\Models\Hotel;
 use App\Models\HotelBarPurchaseList;
 use App\Models\HotelExpense;
@@ -21,15 +22,61 @@ use Illuminate\Support\Facades\Storage;
 
 class AccountsDataService
 {
+    use RecordsErpAudit;
+
     public function __construct(
         private CompanyDataService $companies,
         private ExpenseDataService $expenses,
     ) {}
 
+    /** @param array<string, mixed> $config */
+    private function translateConfigLabels(array $config): array
+    {
+        if (isset($config['title']) && is_string($config['title'])) {
+            $config['title'] = __($config['title']);
+        }
+        if (isset($config['tabs']) && is_array($config['tabs'])) {
+            foreach ($config['tabs'] as $k => $label) {
+                if (is_string($label)) {
+                    $config['tabs'][$k] = __($label);
+                }
+            }
+        }
+        foreach (['receivables', 'payables', 'reconciliation'] as $section) {
+            if (! isset($config[$section]['columns']) || ! is_array($config[$section]['columns'])) {
+                continue;
+            }
+            foreach ($config[$section]['columns'] as $i => $col) {
+                if (isset($col['label']) && is_string($col['label'])) {
+                    $config[$section]['columns'][$i]['label'] = __($col['label']);
+                }
+            }
+            if (isset($config[$section]['vendor_columns'])) {
+                foreach ($config[$section]['vendor_columns'] as $i => $col) {
+                    if (isset($col['label']) && is_string($col['label'])) {
+                        $config[$section]['vendor_columns'][$i]['label'] = __($col['label']);
+                    }
+                }
+            }
+        }
+        if (isset($config['taxes']['types']) && is_array($config['taxes']['types'])) {
+            foreach ($config['taxes']['types'] as $k => $label) {
+                if (is_string($label)) {
+                    $config['taxes']['types'][$k] = __($label);
+                }
+            }
+        }
+        if (isset($config['reconciliation']['default_pos_name']) && is_string($config['reconciliation']['default_pos_name'])) {
+            $config['reconciliation']['default_pos_name'] = __($config['reconciliation']['default_pos_name']);
+        }
+
+        return $config;
+    }
+
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_accounts', []);
+        return $this->translateConfigLabels(config('hotel_accounts', []));
     }
 
     /** @return array<string, mixed> */
@@ -581,7 +628,17 @@ class AccountsDataService
 
         $order->update(['status' => HotelPurchaseOrder::STATUS_OPEN]);
 
-        return $order->fresh(['vendor', 'items']);
+        $fresh = $order->fresh(['vendor', 'items']);
+        $this->auditErp(
+            $hotel,
+            'stores.po.approved',
+            'Purchase order '.$fresh->po_number.' approved',
+            $fresh,
+            ['status' => $fresh->status, 'total' => $fresh->total],
+            $fresh->po_number,
+        );
+
+        return $fresh;
     }
 
     public function deletePurchaseOrder(Hotel $hotel, HotelPurchaseOrder $order): void
@@ -827,7 +884,7 @@ class AccountsDataService
                 continue;
             }
 
-            $label = strtoupper((string) ($row->currency ?: $hotel->currency ?: 'Tax')).' Tax';
+            $label = strtoupper((string) ($row->currency ?: $hotel->currency ?: __('Tax'))).' Tax';
 
             if (! isset($groups[$label])) {
                 $groups[$label] = 0.0;
@@ -937,7 +994,7 @@ class AccountsDataService
         }
 
         return DB::transaction(function () use ($hotel, $order, $paymentType, $expenseDate) {
-            $vendorName = $order->vendor?->name ?: 'Vendor';
+            $vendorName = $order->vendor?->name ?: __('Vendor');
 
             $expense = HotelExpense::query()->create([
                 'hotel_id' => $hotel->id,
@@ -959,7 +1016,21 @@ class AccountsDataService
                 'hotel_expense_id' => $expense->id,
             ]);
 
-            return $order->fresh(['vendor', 'paymentExpense']);
+            $fresh = $order->fresh(['vendor', 'paymentExpense']);
+            $this->auditErp(
+                $hotel,
+                'stores.po.paid',
+                'Purchase order '.$fresh->po_number.' paid',
+                $fresh,
+                [
+                    'payment_type' => $paymentType,
+                    'amount' => $fresh->total,
+                    'expense_id' => $expense->id,
+                ],
+                $fresh->po_number,
+            );
+
+            return $fresh;
         });
     }
 
@@ -990,7 +1061,7 @@ class AccountsDataService
             return $list;
         }
 
-        $vendorName = $order->vendor?->name ?: 'Vendor';
+        $vendorName = $order->vendor?->name ?: __('Vendor');
         $paymentType = $order->paymentExpense?->payment_type ?? HotelExpense::PAYMENT_TYPES[0];
 
         return DB::transaction(function () use ($hotel, $list, $order, $returnAmount, $vendorName, $paymentType) {
@@ -1042,7 +1113,7 @@ class AccountsDataService
             return $order;
         }
 
-        $vendorName = $order->vendor?->name ?: 'Vendor';
+        $vendorName = $order->vendor?->name ?: __('Vendor');
         $paymentType = $order->paymentExpense?->payment_type ?? HotelExpense::PAYMENT_TYPES[0];
 
         return DB::transaction(function () use ($hotel, $order, $returnAmount, $vendorName, $paymentType) {

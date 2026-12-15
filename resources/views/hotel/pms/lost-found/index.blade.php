@@ -1,20 +1,29 @@
 @extends('layouts.app')
 
-@section('title', 'Lost & Found')
+@section('title', __('Lost & Found'))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
 @endpush
 
 @section('content')
+  @php $fromSecurity = request('from') === 'security'; @endphp
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-search"></i> PMS <small class="text-muted">Lost &amp; Found</small></h1>
+      <h1>
+        <i class="fa fa-search"></i>
+        {{ __('Lost & Found') }}
+        <small class="text-muted">{{ __('Shared register') }}</small>
+      </h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">Lost &amp; Found</li>
+      @if($fromSecurity)
+        <li class="breadcrumb-item"><a href="{{ route('hotel.security.dashboard') }}">{{ __('Physical Security') }}</a></li>
+      @else
+        <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      @endif
+      <li class="breadcrumb-item">{{ __('Lost &amp; Found') }}</li>
     </ul>
   </div>
 
@@ -23,12 +32,16 @@
       <div class="tile">
         <div class="tile-title-w-btn">
           <div>
-            <h3 class="title mb-1">Found property register</h3>
+            <h3 class="title mb-1">{{ __('Found property register') }}</h3>
             <p class="text-muted small mb-0">
-              Housekeeping and front desk share this list. For items linked to a room, recent guests for that room are shown below each row.
-              Mark items claimed when a guest collects them.
+              {{ __('Front desk, housekeeping, and security share one list.') }}
+              {{ __('For items linked to a room, recent guests for that room are shown below each row.') }}
+              {{ __('Mark items claimed when a guest collects them.') }}
               @if($openCount > 0)
                 <span class="badge badge-warning ml-1">{{ $openCount }} in storage</span>
+              @endif
+              @if($hotel->hasFeature('physical_security_management'))
+                · <a href="{{ route('hotel.security.dashboard') }}">{{ __('Security desk') }}</a>
               @endif
             </p>
           </div>

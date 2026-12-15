@@ -2,23 +2,27 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\Hotel;
 use App\Models\HotelRateInventory;
 use App\Models\HotelRatePlan;
 use Carbon\Carbon;
 use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
+use Illuminate\Support\Collection;
 
 class HotelDynamicPricingService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
-        private RateInventoryService $rates,
+        private HotelAnalyticsFoundation $analytics,
     ) {}
 
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_analytics.dynamic_pricing', []);
+        return $this->translateHotelPmsUi(config('hotel_analytics.dynamic_pricing', []));
     }
 
     /** @return array<string, mixed> */
@@ -26,6 +30,7 @@ class HotelDynamicPricingService
     {
         $ui = $this->uiConfig();
         $futureDays = (int) ($ui['default_future_days'] ?? 30);
+        $maxFutureSpan = (int) ($ui['max_future_days'] ?? 90);
 
         $pastDate = $request->input('past_date', now()->format('Y-m-d'));
         $futureFrom = $request->input('future_from', now()->format('Y-m-d'));
@@ -33,6 +38,13 @@ class HotelDynamicPricingService
 
         if ($futureFrom > $futureTo) {
             [$futureFrom, $futureTo] = [$futureTo, $futureFrom];
+        }
+
+        $from = Carbon::parse($futureFrom)->startOfDay();
+        $to = Carbon::parse($futureTo)->startOfDay();
+
+        if ($from->diffInDays($to) > $maxFutureSpan) {
+            $futureTo = $from->copy()->addDays($maxFutureSpan)->format('Y-m-d');
         }
 
         return [
@@ -46,17 +58,21 @@ class HotelDynamicPricingService
     public function report(Hotel $hotel, array $filters): array
     {
         $ui = $this->uiConfig();
-        $plan = $this->barRatePlan($hotel);
+        $plan = $this->analytics->barRatePlan($hotel);
         $pastDays = (int) ($ui['past_days'] ?? 10);
         $overrideMonths = (int) ($ui['override_months'] ?? 13);
+        $rollingWindow = (int) ($ui['rolling_days'] ?? 7);
 
         $pastEnd = Carbon::parse($filters['past_date'])->startOfDay();
         $pastStart = $pastEnd->copy()->subDays($pastDays - 1);
         $futureStart = Carbon::parse($filters['future_from'])->startOfDay();
         $futureEnd = Carbon::parse($filters['future_to'])->startOfDay();
 
-        $past = $this->rateSeries($plan, $pastStart, $pastEnd, 'd M');
-        $future = $this->rateSeries($plan, $futureStart, $futureEnd, 'Y-m-d');
+        $pastInventory = $this->inventoryByDate($plan, $pastStart, $pastEnd);
+        $futureInventory = $this->inventoryByDate($plan, $futureStart, $futureEnd);
+
+        $past = $this->rateSeries($plan, $pastStart, $pastEnd, $pastInventory, $rollingWindow, true);
+        $future = $this->rateSeries($plan, $futureStart, $futureEnd, $futureInventory, $rollingWindow, true);
         $override = $this->overrideMonthlySeries($plan, $overrideMonths);
 
         return [
@@ -64,50 +80,103 @@ class HotelDynamicPricingService
             'future' => $future,
             'override' => $override,
             'has_rate_plan' => $plan !== null,
+            'rate_plan_name' => $plan?->name,
             'bar_label' => 'BAR',
+            'currency' => $this->analytics->reportingCurrency($hotel),
+            'rolling_label' => $rollingWindow.'-day avg',
+            'past_days' => $pastDays,
         ];
     }
 
-    private function barRatePlan(Hotel $hotel): ?HotelRatePlan
+    /**
+     * @return Collection<string, HotelRateInventory>
+     */
+    private function inventoryByDate(?HotelRatePlan $plan, Carbon $from, Carbon $to): Collection
     {
-        $plan = $hotel->ratePlans()->with('room')->where('is_master', true)->first();
-
-        if ($plan !== null) {
-            return $plan;
+        if ($plan === null) {
+            return collect();
         }
 
-        return $hotel->ratePlans()->with('room')->orderBy('id')->first();
+        return HotelRateInventory::query()
+            ->where('hotel_rate_plan_id', $plan->id)
+            ->whereBetween('date', [$from->toDateString(), $to->toDateString()])
+            ->get()
+            ->keyBy(fn (HotelRateInventory $row) => Carbon::parse($row->date)->toDateString());
     }
 
-    /** @return array<string, mixed> */
-    private function rateSeries(?HotelRatePlan $plan, Carbon $from, Carbon $to, string $labelFormat): array
-    {
+    /**
+     * @param  Collection<string, HotelRateInventory>  $inventory
+     * @return array<string, mixed>
+     */
+    private function rateSeries(
+        ?HotelRatePlan $plan,
+        Carbon $from,
+        Carbon $to,
+        Collection $inventory,
+        int $rollingWindow,
+        bool $sparseLabels,
+    ): array {
         $labels = [];
+        $fullLabels = [];
         $values = [];
         $overrides = [];
+        $days = [];
 
         foreach (CarbonPeriod::create($from, '1 day', $to) as $day) {
-            $dateKey = Carbon::parse($day)->format('Y-m-d');
-            $labels[] = Carbon::parse($day)->format($labelFormat);
-            $rate = $this->displayRateForPlan($plan, $dateKey);
-            $isOverride = $this->hasManualOverride($plan, $dateKey);
-
-            $values[] = round($rate, 1);
-            $overrides[] = $isOverride;
+            $days[] = Carbon::parse($day)->startOfDay();
         }
 
-        $numericValues = array_filter($values, fn ($value) => $value > 0);
-        $avg = $numericValues !== [] ? array_sum($numericValues) / count($numericValues) : 50;
-        $minRate = $numericValues !== [] ? min($numericValues) : $avg;
-        $maxRate = $numericValues !== [] ? max($numericValues) : $avg;
-        $padding = max(1, ($maxRate - $minRate) * 0.1);
+        $periodCount = count($days);
+        $defaults = $plan ? $this->analytics->defaultRates($plan) : ['local' => 0, 'international' => 0];
+
+        foreach ($days as $index => $day) {
+            $dateKey = $day->toDateString();
+            $row = $inventory->get($dateKey);
+            $rate = $this->analytics->displayBarRate($plan, $row, $defaults);
+            $isOverride = $row !== null;
+
+            $fullLabels[] = $day->format('d M Y');
+            $values[] = round($rate, 2);
+            $overrides[] = $isOverride;
+
+            if (! $sparseLabels || $periodCount <= 16) {
+                $labels[] = $day->format('d M');
+            } else {
+                $step = $periodCount > 60 ? 7 : ($periodCount > 31 ? 3 : 2);
+                $showTick = $index === 0
+                    || $index === $periodCount - 1
+                    || $index % $step === 0
+                    || $day->isMonday();
+                $labels[] = $showTick ? $day->format('d M') : '';
+            }
+        }
+
+        $rolling = $this->rollingAverage($values, $rollingWindow);
+        $numericValues = array_values(array_filter($values, fn ($value) => $value > 0));
+        $avg = $numericValues !== [] ? round(array_sum($numericValues) / count($numericValues), 2) : 0.0;
+        $minRate = $numericValues !== [] ? min($numericValues) : 0.0;
+        $maxRate = $numericValues !== [] ? max($numericValues) : 0.0;
+        $padding = max(1.0, ($maxRate - $minRate) * 0.1);
+        $yMin = max(0, floor(($minRate - $padding) * 10) / 10);
+        $yMax = ceil(($maxRate + $padding) * 10) / 10;
+
+        if ($yMax <= $yMin) {
+            $yMax = $yMin + 10;
+        }
+
+        $overrideCount = count(array_filter($overrides));
 
         return [
             'labels' => $labels,
+            'full_labels' => $fullLabels,
             'values' => $values,
+            'rolling' => $rolling,
             'overrides' => $overrides,
-            'y_min' => floor(($minRate - $padding) * 10) / 10,
-            'y_max' => ceil(($maxRate + $padding) * 10) / 10,
+            'y_min' => $yMin,
+            'y_max' => $yMax,
+            'avg_rate' => $avg,
+            'override_count' => $overrideCount,
+            'day_count' => $periodCount,
         ];
     }
 
@@ -116,17 +185,24 @@ class HotelDynamicPricingService
     {
         $labels = [];
         $values = [];
+        $totals = [];
+        $overrideDaysList = [];
         $anchor = now()->startOfMonth();
+        $rangeStart = $anchor->copy()->subMonths($months - 1)->startOfMonth();
+        $rangeEnd = now()->copy()->startOfDay();
+        $inventory = $this->inventoryByDate($plan, $rangeStart, $rangeEnd);
 
         for ($offset = $months - 1; $offset >= 0; $offset--) {
             $month = $anchor->copy()->subMonths($offset);
             $monthStart = $month->copy()->startOfMonth();
             $monthEnd = $month->copy()->endOfMonth();
-            $rangeEnd = $monthEnd->gt(now()) ? now()->copy()->startOfDay() : $monthEnd->copy()->startOfDay();
+            $clipEnd = $monthEnd->gt($rangeEnd) ? $rangeEnd->copy() : $monthEnd->copy()->startOfDay();
 
-            if ($rangeEnd->lt($monthStart)) {
+            if ($clipEnd->lt($monthStart)) {
                 $labels[] = $month->format('M Y');
-                $values[] = 0;
+                $values[] = 0.0;
+                $totals[] = 0;
+                $overrideDaysList[] = 0;
 
                 continue;
             }
@@ -134,58 +210,49 @@ class HotelDynamicPricingService
             $totalDays = 0;
             $overrideDays = 0;
 
-            foreach (CarbonPeriod::create($monthStart, '1 day', $rangeEnd) as $day) {
-                $dateKey = Carbon::parse($day)->format('Y-m-d');
+            foreach (CarbonPeriod::create($monthStart, '1 day', $clipEnd) as $day) {
+                $dateKey = Carbon::parse($day)->toDateString();
                 $totalDays++;
 
-                if ($this->hasManualOverride($plan, $dateKey)) {
+                if ($inventory->has($dateKey)) {
                     $overrideDays++;
                 }
             }
 
             $labels[] = $month->format('M Y');
-            $values[] = $totalDays > 0 ? round(($overrideDays / $totalDays) * 100, 1) : 0;
+            $values[] = $totalDays > 0 ? round(($overrideDays / $totalDays) * 100, 1) : 0.0;
+            $totals[] = $totalDays;
+            $overrideDaysList[] = $overrideDays;
         }
 
         return [
             'labels' => $labels,
+            'full_labels' => $labels,
             'values' => $values,
+            'totals' => $totals,
+            'override_days' => $overrideDaysList,
+            'y_max' => 100,
         ];
     }
 
-    private function displayRateForPlan(?HotelRatePlan $plan, string $dateKey): float
+    /**
+     * @param  list<int|float>  $values
+     * @return list<float>
+     */
+    private function rollingAverage(array $values, int $window): array
     {
-        if ($plan === null) {
-            return 0;
+        $window = max(1, $window);
+        $out = [];
+
+        for ($i = 0, $n = count($values); $i < $n; $i++) {
+            $start = max(0, $i - $window + 1);
+            $slice = array_slice($values, $start, $i - $start + 1);
+            $positive = array_values(array_filter($slice, fn ($value) => (float) $value > 0));
+            $out[] = $positive === []
+                ? 0.0
+                : round(array_sum($positive) / count($positive), 2);
         }
 
-        $rates = $this->rates->rateForDate($plan, $dateKey);
-        $pricingMode = $plan->pricing_mode ?? HotelRatePlan::PRICING_BOTH;
-
-        if ($pricingMode === HotelRatePlan::PRICING_LOCAL) {
-            return (float) ($rates['local'] ?? 0);
-        }
-
-        if ($pricingMode === HotelRatePlan::PRICING_INTERNATIONAL) {
-            return (float) ($rates['international'] ?? 0);
-        }
-
-        if (($rates['international'] ?? 0) > 0) {
-            return (float) $rates['international'];
-        }
-
-        return (float) ($rates['local'] ?? 0);
-    }
-
-    private function hasManualOverride(?HotelRatePlan $plan, string $dateKey): bool
-    {
-        if ($plan === null) {
-            return false;
-        }
-
-        return HotelRateInventory::query()
-            ->where('hotel_rate_plan_id', $plan->id)
-            ->where('date', $dateKey)
-            ->exists();
+        return $out;
     }
 }

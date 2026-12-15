@@ -13,7 +13,7 @@ class EnsureHotelAdmin
         $user = $request->user();
 
         if (! $user || ! $user->isHotelAdmin()) {
-            abort(403, 'Only hotel administrators can access this area.');
+            abort(403, __('Only hotel administrators can access this area.'));
         }
 
         return $next($request);

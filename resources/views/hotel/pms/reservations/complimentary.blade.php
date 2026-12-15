@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Complimentary Booking')
+@section('title', __('Complimentary Booking'))
 
 @push('styles')
   <style>
@@ -123,14 +123,14 @@
 
   <div class="cp-page-head">
     <h3><i class="fa fa-gift"></i> Complimentary Booking</h3>
-    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">Back</a>
+    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">{{ __('Back') }}</a>
   </div>
 
   <div class="tile">
     <div class="tile-body">
       <div class="cp-info-banner">
         <i class="fa fa-gift"></i>
-        <span>Complimentary stays are recorded at <strong>zero charge</strong>. Room rate is kept internally for reference only.</span>
+        <span>Complimentary stays are recorded at <strong>{{ __('zero charge') }}</strong>. Room rate is kept internally for reference only.</span>
       </div>
 
       <form action="{{ route('hotel.reservations.complimentary.store') }}" method="POST" id="cpForm">
@@ -216,7 +216,7 @@
                 <input type="text" class="form-control js-cp-guest-name" name="guest_name"
                   value="{{ old('guest_name') }}" required>
                 <div class="input-group-append">
-                  <button type="button" class="btn btn-outline-secondary js-cp-guest-search" title="Search guest">
+                  <button type="button" class="btn btn-outline-secondary js-cp-guest-search" title="{{ __('Search guest') }}">
                     <i class="fa fa-search"></i>
                   </button>
                 </div>
@@ -226,23 +226,23 @@
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Email</label>
+              <label class="control-label">{{ __('Email') }}</label>
               <div class="cp-email-wrap">
                 <input type="email" class="form-control js-cp-guest-email" name="guest_email"
-                  value="{{ old('guest_email') }}" placeholder="Enter email" autocomplete="off">
+                  value="{{ old('guest_email') }}" placeholder="{{ __('Enter email') }}" autocomplete="off">
                 <div class="cp-email-suggest js-cp-email-suggest" role="listbox"></div>
               </div>
             </div>
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Phone</label>
+              <label class="control-label">{{ __('Phone') }}</label>
               <div class="cp-phone-group">
-                <select class="js-cp-phone-code" id="cp_phone_code" aria-label="Phone country code"></select>
+                <select class="js-cp-phone-code" id="cp_phone_code" aria-label="{{ __('Phone country code') }}"></select>
                 <input type="hidden" class="js-cp-phone-country-code" name="guest_phone_country_code"
                   value="{{ old('guest_phone_country_code', $options['default_phone_code'] ?? '+255') }}">
                 <input type="text" class="form-control js-cp-guest-phone" name="guest_phone"
-                  value="{{ old('guest_phone') }}" placeholder="Phone number">
+                  value="{{ old('guest_phone') }}" placeholder="{{ __('Phone number') }}">
               </div>
             </div>
           </div>
@@ -251,9 +251,9 @@
         <div class="row">
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Country</label>
+              <label class="control-label">{{ __('Country') }}</label>
               <select class="form-control js-cp-country" id="cp_country" name="guest_country_code">
-                <option value="">Select country</option>
+                <option value="">{{ __('Select country') }}</option>
               </select>
               <input type="hidden" class="js-cp-country-name" name="guest_country"
                 value="{{ old('guest_country', $options['default_country'] ?? '') }}">
@@ -261,9 +261,9 @@
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">City</label>
+              <label class="control-label">{{ __('City') }}</label>
               <select class="form-control js-cp-city" id="cp_city" name="guest_city">
-                <option value="">Select city</option>
+                <option value="">{{ __('Select city') }}</option>
                 @if(old('guest_city'))
                   <option value="{{ old('guest_city') }}" selected>{{ old('guest_city') }}</option>
                 @endif
@@ -278,7 +278,7 @@
             <div class="form-group">
               <label class="control-label">Reason <span class="text-danger">*</span></label>
               <select class="form-control" name="complimentary_reason" required>
-                <option value="">Select reason</option>
+                <option value="">{{ __('Select reason') }}</option>
                 @foreach($reasons as $key => $label)
                   <option value="{{ $key }}" {{ old('complimentary_reason') === $key ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach
@@ -288,9 +288,9 @@
           </div>
           <div class="col-md-8">
             <div class="form-group">
-              <label class="control-label">Notes</label>
+              <label class="control-label">{{ __('Notes') }}</label>
               <input type="text" class="form-control" name="special_request" value="{{ old('special_request') }}"
-                placeholder="Optional notes for audit trail">
+                placeholder="{{ __('Optional notes for audit trail') }}">
             </div>
           </div>
         </div>

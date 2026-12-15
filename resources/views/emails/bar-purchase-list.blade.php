@@ -6,36 +6,36 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>Bar purchase list</title>
+  <title>{{ __('Bar purchase list') }}</title>
 </head>
-<body style="font-family: Arial, sans-serif; color:#222; line-height:1.5;">
-  <h2 style="color:#940000;margin:0 0 8px;">Bar purchase list</h2>
+<body style="font-family: 'Century Gothic', CenturyGothic, AppleGothic, 'Segoe UI', Tahoma, sans-serif; color:#222; line-height:1.5;">
+  <h2 style="color:#940000;margin:0 0 8px;">{{ __('Bar purchase list') }}</h2>
   <p style="margin:0 0 16px;">
     <strong>{{ $hotelName }}</strong><br>
-    Reference: <strong>{{ $purchaseList->reference_no }}</strong><br>
-    Prepared by: {{ $purchaseList->creator?->name ?? 'Bar team' }}<br>
-    Date: {{ $purchaseList->sent_at?->format('d M Y H:i') ?? now()->format('d M Y H:i') }}
+    {{ __('Reference:') }} <strong>{{ $purchaseList->reference_no }}</strong><br>
+    {{ __('Prepared by:') }} {{ $purchaseList->creator?->name ?? __('Bar team') }}<br>
+    {{ __('Date:') }} {{ $purchaseList->sent_at?->format('d M Y H:i') ?? now()->format('d M Y H:i') }}
   </p>
 
   @if($purchaseList->notes)
-    <p style="margin:0 0 16px;"><strong>Notes:</strong> {{ $purchaseList->notes }}</p>
+    <p style="margin:0 0 16px;"><strong>{{ __('Notes:') }}</strong> {{ $purchaseList->notes }}</p>
   @endif
 
   <p style="margin:0 0 20px;">
     <a href="{{ $viewUrl }}" style="display:inline-block;background:#940000;color:#fff;text-decoration:none;padding:10px 18px;border-radius:4px;font-weight:600;">
-      Open list — review &amp; prepare budget
+      {{ __('Open list — review & prepare budget') }}
     </a>
   </p>
-  <p style="margin:0 0 20px;font-size:12px;color:#666;">Adjust quantities or costs if needed, then submit the budget. No login required. Link expires after 90 days.</p>
+  <p style="margin:0 0 20px;font-size:12px;color:#666;">{{ __('Adjust quantities or costs if needed, then submit the budget. No login required. Link expires after 90 days.') }}</p>
 
   <table cellpadding="8" cellspacing="0" border="1" style="border-collapse:collapse;width:100%;max-width:640px;font-size:14px;">
     <thead style="background:#555;color:#fff;">
       <tr>
         <th align="left">#</th>
-        <th align="left">Item</th>
-        <th align="right">Qty</th>
-        <th align="left">Unit</th>
-        <th align="left">Notes</th>
+        <th align="left">{{ __('Item') }}</th>
+        <th align="right">{{ __('Qty') }}</th>
+        <th align="left">{{ __('Unit') }}</th>
+        <th align="left">{{ __('Notes') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -51,6 +51,6 @@
     </tbody>
   </table>
 
-  <p style="margin:24px 0 0;font-size:12px;color:#666;">Sent from {{ config('app.name') }} · Bar module</p>
+  <p style="margin:24px 0 0;font-size:12px;color:#666;">{{ __('Sent from :app · Bar module', ['app' => config('app.name')]) }}</p>
 </body>
 </html>

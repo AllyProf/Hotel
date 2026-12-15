@@ -12,7 +12,7 @@
       justify-content: space-between;
       gap: 16px;
       padding: 18px 20px;
-      border-bottom: 3px solid var(--sv-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .sv-show-head h3 {
@@ -47,7 +47,7 @@
       <h1><i class="fa fa-ticket"></i> {{ $order->ticket_no }}</h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.laundry.index') }}">Laundry</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.laundry.index') }}">{{ __('Laundry') }}</a></li>
       <li class="breadcrumb-item">{{ $order->ticket_no }}</li>
     </ul>
   </div>
@@ -97,12 +97,12 @@
             <table class="table table-bordered table-sm mb-0">
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th>Category</th>
-                  <th>Qty</th>
-                  <th>Unit price</th>
-                  <th>Line total</th>
-                  <th>Notes</th>
+                  <th>{{ __('Item') }}</th>
+                  <th>{{ __('Category') }}</th>
+                  <th>{{ __('Qty') }}</th>
+                  <th>{{ __('Unit price') }}</th>
+                  <th>{{ __('Line total') }}</th>
+                  <th>{{ __('Notes') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -111,7 +111,7 @@
                     <td>
                       {{ $line->item_name }}
                       @if($line->is_complimentary)
-                        <span class="sv-badge-custom">Free</span>
+                        <span class="sv-badge-custom">{{ __('Free') }}</span>
                       @endif
                     </td>
                     <td>{{ $line->category?->name ?? '—' }}</td>
@@ -127,12 +127,12 @@
 
           @if(! $order->cm_reservation_id && (float) $order->total > 0 && ($order->payment_mode || (float) $order->amount_paid > 0))
             <div class="mt-3 pt-3 border-top">
-              <h5 class="mb-2">Walk-in payment</h5>
-              <p class="mb-1"><strong>Mode:</strong> {{ $order->payment_mode ?? '—' }}
+              <h5 class="mb-2">{{ __('Walk-in payment') }}</h5>
+              <p class="mb-1"><strong>{{ __('Mode:') }}</strong> {{ $order->payment_mode ?? '—' }}
                 @if($order->payment_provider) · {{ $order->payment_provider }} @endif
               </p>
               @if((float) $order->amount_paid > 0)
-                <p class="mb-1"><strong>Amount paid:</strong> {{ $order->formattedAmount((float) $order->amount_paid, $hotel) }}</p>
+                <p class="mb-1"><strong>{{ __('Amount paid:') }}</strong> {{ $order->formattedAmount((float) $order->amount_paid, $hotel) }}</p>
               @endif
               @if($order->payment_notes)
                 <p class="mb-0 text-muted small">{{ $order->payment_notes }}</p>
@@ -141,7 +141,7 @@
           @endif
 
           @if($order->notes)
-            <p class="text-muted mb-0 mt-3"><strong>Notes:</strong> {{ $order->notes }}</p>
+            <p class="text-muted mb-0 mt-3"><strong>{{ __('Notes:') }}</strong> {{ $order->notes }}</p>
           @endif
         </div>
       </div>
@@ -155,11 +155,11 @@
             <i class="fa fa-print"></i> Print guest bill
           </a>
           @if($order->isOpen())
-            <p class="text-muted small">Mark complete when laundry is returned to the guest.</p>
+            <p class="text-muted small">{{ __('Mark complete when laundry is returned to the guest.') }}</p>
             <form method="POST" action="{{ route('hotel.laundry.update-status', $order) }}" class="mb-3">
               @csrf
               <input type="hidden" name="status" value="delivered">
-              <button type="submit" class="btn btn-sv">Mark done</button>
+              <button type="submit" class="btn btn-sv">{{ __('Mark done') }}</button>
             </form>
           @else
             <p class="mb-3 text-success"><i class="fa fa-check"></i> This ticket is done.</p>
@@ -168,15 +168,15 @@
           @if($order->cm_reservation_id && ! $order->posted_to_folio && $order->total > 0)
             <form method="POST" action="{{ route('hotel.laundry.post-folio', $order) }}" class="mb-2">
               @csrf
-              <button type="submit" class="btn btn-sv-outline" style="width:100%;">Post charge to folio</button>
+              <button type="submit" class="btn btn-sv-outline" style="width:100%;">{{ __('Post charge to folio') }}</button>
             </form>
           @endif
 
           @if($order->reservation)
-            <a href="{{ route('hotel.reservations.show', $order->reservation) }}" class="btn btn-sv-edit mt-2">View reservation</a>
+            <a href="{{ route('hotel.reservations.show', $order->reservation) }}" class="btn btn-sv-edit mt-2">{{ __('View reservation') }}</a>
           @endif
 
-          <a href="{{ route('hotel.laundry.index') }}" class="btn btn-light border mt-2" style="width:100%;">Back to list</a>
+          <a href="{{ route('hotel.laundry.index') }}" class="btn btn-light border mt-2" style="width:100%;">{{ __('Back to list') }}</a>
         </div>
       </div>
     </div>

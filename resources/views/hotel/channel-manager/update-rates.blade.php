@@ -22,7 +22,7 @@
   - Optional “compare” row: last year same date or competitor reference rate (read-only).
 --}}
 
-@section('title', 'Update Rates')
+@section('title', __('Update Rates'))
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('assets/css/hotel-update-rates.css') }}">
@@ -31,12 +31,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-dollar"></i> Channel Manager <small class="text-muted">Update Rates</small></h1>
+      <h1><i class="fa fa-dollar"></i> {{ __('Channel Manager') }} <small class="text-muted">{{ __('Update Rates') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="#">Channel Manager</a></li>
-      <li class="breadcrumb-item">Update Rates</li>
+      <li class="breadcrumb-item"><a href="#">{{ __('Channel Manager') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Update Rates') }}</li>
     </ul>
   </div>
 
@@ -51,7 +51,7 @@
             <a href="{{ $calendarViewUrl }}" class="btn btn-rates-secondary btn-sm">
               Calendar View
             </a>
-            <button type="button" class="btn btn-rates-secondary btn-sm" id="resetRatesBtn">Reset</button>
+            <button type="button" class="btn btn-rates-secondary btn-sm" id="resetRatesBtn">{{ __('Reset') }}</button>
             <button type="submit" class="btn btn-rates-publish btn-sm" id="publishRatesBtn">
               Publish Rates
               <span class="rates-dirty-badge d-none" id="ratesDirtyBadge" aria-live="polite"></span>
@@ -60,9 +60,9 @@
 
           @if(empty($grid['roomGroups']))
             <div class="rates-empty">
-              <p class="mb-2">No rate plans yet.</p>
-              <a href="{{ route('hotel.rooms.create') }}" class="btn btn-primary btn-sm mr-2">Add a room</a>
-              <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}" class="btn btn-outline-primary btn-sm">Set base prices</a>
+              <p class="mb-2">{{ __('No rate plans yet.') }}</p>
+              <a href="{{ route('hotel.rooms.create') }}" class="btn btn-primary btn-sm mr-2">{{ __('Add a room') }}</a>
+              <a href="{{ route('hotel.settings.index', ['tab' => 'rateplan']) }}" class="btn btn-outline-primary btn-sm">{{ __('Set base prices') }}</a>
             </div>
           @else
             <div class="rates-grid-scroll" id="ratesGridScroll">
@@ -83,7 +83,7 @@
                       <th class="date-col rates-date-col-clickable js-event-open"
                           data-date="{{ $date->format('Y-m-d') }}"
                           data-label="{{ $date->format('d M') }}"
-                          title="Create event">
+                          title="{{ __('Create event') }}">
                         <i class="fa fa-calendar rates-date-head-icon"></i>
                         <span class="rates-date-head-line">{{ $date->format('D') }}</span>
                         <span class="rates-date-head-line">{{ $date->format('d M') }}</span>
@@ -93,7 +93,7 @@
                 </thead>
                 <tbody>
                   <tr class="rates-row-dark">
-                    <td class="sticky-col">Dynamic Rates</td>
+                    <td class="sticky-col">{{ __('Dynamic Rates') }}</td>
                     @foreach($grid['dateKeys'] as $dateKey)
                       <td>
                         <label class="rates-toggle">
@@ -108,19 +108,19 @@
                   </tr>
 
                   <tr class="rates-row-white">
-                    <td class="sticky-col">Available</td>
+                    <td class="sticky-col">{{ __('Available') }}</td>
                     @foreach($grid['dateKeys'] as $dateKey)
                       @php $state = $grid['inventory']['isOpen'][$dateKey] ?? 'open'; @endphp
-                      <td class="rates-available-cell js-availability-open" data-date="{{ $dateKey }}" title="Change availability">
+                      <td class="rates-available-cell js-availability-open" data-date="{{ $dateKey }}" title="{{ __('Change availability') }}">
                         <span class="rates-available-square {{ $state === 'closed' ? 'is-closed' : ($state === 'partial' ? 'is-partial' : '') }}"></span>
                       </td>
                     @endforeach
                   </tr>
 
                   <tr class="rates-row-white">
-                    <td class="sticky-col">Available Rooms (Occupancy %)</td>
+                    <td class="sticky-col">{{ __('Available Rooms (Occupancy %)') }}</td>
                     @foreach($grid['dateKeys'] as $dateKey)
-                      <td title="Occupancy from active reservations vs total sellable rooms">
+                      <td title="{{ __('Occupancy from active reservations vs total sellable rooms') }}">
                         <span class="rates-occ-value">{{ $grid['inventory']['totals'][$dateKey] ?? 0 }}</span>
                         <span class="rates-occ-pct">({{ number_format($grid['inventory']['occupancy'][$dateKey] ?? 0, 0) }} %)</span>
                       </td>
@@ -128,7 +128,7 @@
                   </tr>
 
                   <tr class="rates-row-white rates-row-compare">
-                    <td class="sticky-col">Compare · same date last year (avg.)</td>
+                    <td class="sticky-col">{{ __('Compare · same date last year (avg.)') }}</td>
                     @foreach($grid['dateKeys'] as $dateKey)
                       @php
                         $compare = $grid['compareLastYear'][$dateKey] ?? null;

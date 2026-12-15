@@ -1,11 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'OTA Content')
+@section('title', __('OTA Content'))
 
 @push('styles')
   <style>
     .ota-content-header {
-      border-top: 3px solid #940000;
       padding: 20px;
     }
     .ota-room-card {
@@ -34,12 +33,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-th"></i> OTAs <small class="text-muted">OTA Content</small></h1>
+      <h1><i class="fa fa-th"></i> {{ __('OTAs') }} <small class="text-muted">{{ __('OTA Content') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="#">OTAs</a></li>
-      <li class="breadcrumb-item">OTA Content</li>
+      <li class="breadcrumb-item"><a href="#">{{ __('OTAs') }}</a></li>
+      <li class="breadcrumb-item">{{ __('OTA Content') }}</li>
     </ul>
   </div>
 
@@ -67,12 +66,12 @@
               @endif
             @else
               <h3 class="mb-1">{{ $hotel->name }}</h3>
-              <div class="text-muted">Property content could not be loaded from Channel Manager.</div>
+              <div class="text-muted">{{ __('Property content could not be loaded from Channel Manager.') }}</div>
             @endif
           </div>
           <form method="POST" action="{{ route('hotel.channel-manager.ota-content.refresh') }}">
             @csrf
-            <button type="submit" class="btn btn-primary">Refresh from API</button>
+            <button type="submit" class="btn btn-primary">{{ __('Refresh from API') }}</button>
           </form>
         </div>
 
@@ -95,11 +94,11 @@
                   <table class="table table-sm table-bordered ota-rate-table mb-0">
                     <thead>
                       <tr>
-                        <th>Rate Plan</th>
-                        <th>Code</th>
-                        <th>Occupancy</th>
-                        <th>Meals</th>
-                        <th>Description</th>
+                        <th>{{ __('Rate Plan') }}</th>
+                        <th>{{ __('Code') }}</th>
+                        <th>{{ __('Occupancy') }}</th>
+                        <th>{{ __('Meals') }}</th>
+                        <th>{{ __('Description') }}</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -119,7 +118,7 @@
             </div>
           @endforeach
         @elseif($loaded)
-          <div class="p-4 font-weight-bold">No room content returned from Channel Manager.</div>
+          <div class="p-4 font-weight-bold">{{ __('No room content returned from Channel Manager.') }}</div>
         @endif
       </div>
     </div>

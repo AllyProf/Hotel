@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Logs')
+@section('title', $ui['title'] ?? __('Logs'))
 
 @push('styles')
   <style>
@@ -208,13 +208,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-file-text-o"></i> {{ $ui['title'] ?? 'Logs' }}</h1>
-      <p>Audit trail for inventory sync, payments, and room actions</p>
+      <h1><i class="fa fa-file-text-o"></i> {{ $ui['title'] ?? __('Logs') }}</h1>
+      <p>{{ __('Audit trail for inventory sync, payments, and room actions') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Logs' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Logs') }}</li>
     </ul>
   </div>
 
@@ -222,7 +222,7 @@
     <div class="col-md-12">
       <div class="tile lg-page">
         <div class="lg-header">
-          <h3>{{ $ui['title'] ?? 'Logs' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Logs') }}</h3>
         </div>
 
         <form method="GET" action="{{ route('hotel.logs.index') }}" id="lgFilterForm">
@@ -232,19 +232,19 @@
           <div class="lg-filter-box">
             <div class="lg-toolbar">
               <div class="lg-field lg-field--date">
-                <label for="from_date">From Date:</label>
+                <label for="from_date">{{ __('From Date:') }}</label>
                 <input type="date" class="form-control" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
               </div>
 
               <div class="lg-field lg-field--date">
-                <label for="to_date">To Date:</label>
+                <label for="to_date">{{ __('To Date:') }}</label>
                 <input type="date" class="form-control" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
               </div>
 
               <div class="lg-field lg-field--select">
-                <label for="room_type">Room Type:</label>
+                <label for="room_type">{{ __('Room Type:') }}</label>
                 <select class="form-control" id="room_type" name="room_type">
-                  <option value="" {{ $filters['room_type'] === '' ? 'selected' : '' }}>All</option>
+                  <option value="" {{ $filters['room_type'] === '' ? 'selected' : '' }}>{{ __('All') }}</option>
                   @foreach($options['room_types'] ?? [] as $roomType)
                     <option value="{{ $roomType['value'] }}" {{ $filters['room_type'] === $roomType['value'] ? 'selected' : '' }}>
                       {{ $roomType['label'] }}
@@ -254,9 +254,9 @@
               </div>
 
               <div class="lg-field lg-field--select">
-                <label for="room_no">Room No:</label>
+                <label for="room_no">{{ __('Room No:') }}</label>
                 <select class="form-control" id="room_no" name="room_no">
-                  <option value="" {{ $filters['room_no'] === '' ? 'selected' : '' }}>All</option>
+                  <option value="" {{ $filters['room_no'] === '' ? 'selected' : '' }}>{{ __('All') }}</option>
                   @foreach($options['room_numbers'] ?? [] as $roomNumber)
                     <option value="{{ $roomNumber['value'] }}" {{ $filters['room_no'] === $roomNumber['value'] ? 'selected' : '' }}>
                       {{ $roomNumber['label'] }}
@@ -266,12 +266,12 @@
               </div>
 
               <div class="lg-field lg-field--text">
-                <label for="invoice_no">Invoice No:</label>
+                <label for="invoice_no">{{ __('Invoice No:') }}</label>
                 <input type="text" class="form-control" id="invoice_no" name="invoice_no" value="{{ $filters['invoice_no'] }}">
               </div>
 
               <div class="lg-field lg-field--text">
-                <label for="booking_id">Booking Id:</label>
+                <label for="booking_id">{{ __('Booking Id:') }}</label>
                 <input type="text" class="form-control" id="booking_id" name="booking_id" value="{{ $filters['booking_id'] }}">
               </div>
 
@@ -283,7 +283,7 @@
 
               <div class="lg-field lg-submit-wrap">
                 <label>&nbsp;</label>
-                <button type="submit" class="btn btn-lg-submit">Submit</button>
+                <button type="submit" class="btn btn-lg-submit">{{ __('Submit') }}</button>
               </div>
             </div>
           </div>

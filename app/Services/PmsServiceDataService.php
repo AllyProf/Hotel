@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\Hotel;
 use App\Models\HotelPmsService;
 use Illuminate\Database\Eloquent\Builder;
@@ -10,6 +11,8 @@ use InvalidArgumentException;
 
 class PmsServiceDataService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private PmsServiceCategoryDataService $categories,
         private PmsServicePackageDataService $packages,
@@ -17,7 +20,7 @@ class PmsServiceDataService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.services', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.services', []));
     }
 
     public function query(int $hotelId): Builder

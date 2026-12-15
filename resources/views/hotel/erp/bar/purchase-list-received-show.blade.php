@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Received · '.$purchaseList->reference_no)
+@section('title', __('Received · '.$purchaseList->reference_no))
 
 @section('content')
   <div class="app-title">
@@ -9,7 +9,7 @@
       <p>{{ $purchaseList->department?->name ?? 'Department' }} · received request</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.bar.index', ['tab' => 'received']) }}">Bar · Received</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.bar.index', ['tab' => 'received']) }}">{{ __('Bar · Received') }}</a></li>
       <li class="breadcrumb-item">{{ $purchaseList->reference_no }}</li>
     </ul>
   </div>
@@ -18,35 +18,32 @@
     <div class="col-md-12">
       <div class="tile">
         <div class="tile-title-w-btn">
-          <h3 class="tile-title">What was sent</h3>
+          <h3 class="tile-title">{{ __('What was sent') }}</h3>
           <div>
             @if($purchaseList->isAccountingRejected())
               <a href="{{ route('hotel.bar.purchase-lists.respond', $purchaseList) }}" class="btn btn-primary mr-2">
-                <i class="fa fa-edit"></i> Revise budget
-              </a>
+                <i class="fa fa-edit"></i>{{ __('Revise budget') }}</a>
             @elseif($purchaseList->recipient_status !== \App\Models\HotelBarPurchaseList::RECIPIENT_BUDGET_PREPARED)
               <a href="{{ route('hotel.bar.purchase-lists.respond', $purchaseList) }}" class="btn btn-primary mr-2">
-                <i class="fa fa-edit"></i> Edit &amp; expected prices
-              </a>
+                <i class="fa fa-edit"></i>{{ __('Edit &amp; expected prices') }}</a>
             @else
-              <a href="{{ route('hotel.bar.purchase-lists.respond', $purchaseList) }}" class="btn btn-light border mr-2">View budget</a>
+              <a href="{{ route('hotel.bar.purchase-lists.respond', $purchaseList) }}" class="btn btn-light border mr-2">{{ __('View budget') }}</a>
             @endif
             <a href="{{ route('hotel.bar.index', ['tab' => 'received', 'department' => $purchaseList->hotel_department_id]) }}" class="btn btn-secondary">
-              <i class="fa fa-arrow-left"></i> Back
-            </a>
+              <i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
           </div>
         </div>
         <div class="tile-body">
           <div class="row mb-4">
-            <div class="col-md-3"><strong>Department</strong><br>{{ $purchaseList->department?->name ?? '—' }}</div>
-            <div class="col-md-3"><strong>Sent</strong><br>{{ $purchaseList->sent_at?->format('d M Y H:i') ?? '—' }}</div>
-            <div class="col-md-3"><strong>From</strong><br>{{ $purchaseList->creator?->name ?? '—' }}</div>
-            <div class="col-md-3"><strong>Status</strong><br>{{ $purchaseList->recipientStatusLabel() }}</div>
+            <div class="col-md-3"><strong>{{ __('Department') }}</strong><br>{{ $purchaseList->department?->name ?? '—' }}</div>
+            <div class="col-md-3"><strong>{{ __('Sent') }}</strong><br>{{ $purchaseList->sent_at?->format('d M Y H:i') ?? '—' }}</div>
+            <div class="col-md-3"><strong>{{ __('From') }}</strong><br>{{ $purchaseList->creator?->name ?? '—' }}</div>
+            <div class="col-md-3"><strong>{{ __('Status') }}</strong><br>{{ $purchaseList->recipientStatusLabel() }}</div>
           </div>
 
           @if($purchaseList->isAccountingRejected())
             <div class="alert alert-danger py-2">
-              <strong>Rejected by accountant.</strong>
+              <strong>{{ __('Rejected by accountant.') }}</strong>
               @if($purchaseList->accounting_notes)
                 {{ $purchaseList->accounting_notes }}
               @endif
@@ -54,7 +51,7 @@
           @endif
 
           @if($purchaseList->notes)
-            <p><strong>Request notes:</strong> {{ $purchaseList->notes }}</p>
+            <p><strong>{{ __('Request notes:') }}</strong> {{ $purchaseList->notes }}</p>
           @endif
 
           <div class="table-responsive">
@@ -62,12 +59,12 @@
               <thead>
                 <tr>
                   <th>#</th>
-                  <th>Item</th>
-                  <th class="text-right">Qty</th>
-                  <th>Unit</th>
-                  <th class="text-right">Expected price</th>
-                  <th class="text-right">Line total</th>
-                  <th>Notes</th>
+                  <th>{{ __('Item') }}</th>
+                  <th class="text-right">{{ __('Qty') }}</th>
+                  <th>{{ __('Unit') }}</th>
+                  <th class="text-right">{{ __('Expected price') }}</th>
+                  <th class="text-right">{{ __('Line total') }}</th>
+                  <th>{{ __('Notes') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -81,7 +78,7 @@
                       @if($line->unit_cost !== null)
                         {{ number_format((float) $line->unit_cost, 2) }}
                       @else
-                        <span class="text-muted">Not set</span>
+                        <span class="text-muted">{{ __('Not set') }}</span>
                       @endif
                     </td>
                     <td class="text-right">
@@ -108,7 +105,7 @@
           </div>
 
           @if($purchaseList->recipient_notes)
-            <p class="mt-3 mb-0"><strong>Recipient notes:</strong> {{ $purchaseList->recipient_notes }}</p>
+            <p class="mt-3 mb-0"><strong>{{ __('Recipient notes:') }}</strong> {{ $purchaseList->recipient_notes }}</p>
           @endif
         </div>
       </div>

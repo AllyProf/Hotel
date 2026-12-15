@@ -14,7 +14,33 @@ class RoomViewService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.room_view', []);
+        $ui = config('hotel_pms.room_view', []);
+
+        foreach ($ui['stats'] ?? [] as $key => $label) {
+            $ui['stats'][$key] = __((string) $label);
+        }
+
+        foreach ($ui['legend'] ?? [] as $index => $item) {
+            if (isset($item['label'])) {
+                $ui['legend'][$index]['label'] = __((string) $item['label']);
+            }
+        }
+
+        foreach ($ui['views'] ?? [] as $index => $view) {
+            if (isset($view['label'])) {
+                $ui['views'][$index]['label'] = __((string) $view['label']);
+            }
+        }
+
+        if (isset($ui['floor_view_label'])) {
+            $ui['floor_view_label'] = __((string) $ui['floor_view_label']);
+        }
+
+        foreach ($ui['status_labels'] ?? [] as $key => $label) {
+            $ui['status_labels'][$key] = __((string) $label);
+        }
+
+        return $ui;
     }
 
     /** @return array<string, mixed> */
@@ -203,7 +229,7 @@ class RoomViewService
             'guest' => $reservation?->guestName(),
             'channel' => $reservation?->channel,
             'booking_id' => $reservation?->booking_id,
-            'status_label' => $labels[$state] ?? ucfirst(str_replace('-', ' ', $state)),
+            'status_label' => __((string) ($labels[$state] ?? ucfirst(str_replace('-', ' ', $state)))),
             'guest_count' => $reservation ? $this->guestCountForReservation($reservation) : 0,
             'icon' => $icons[$state] ?? 'fa-star-o',
         ];

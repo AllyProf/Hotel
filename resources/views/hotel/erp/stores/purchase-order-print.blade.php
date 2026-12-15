@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Purchase list {{ $order->po_number }}</title>
   <style>
-    body { font-family: Arial, sans-serif; font-size: 13px; color: #222; margin: 24px; }
+    body { font-family: "Century Gothic", CenturyGothic, AppleGothic, "Segoe UI", Tahoma, sans-serif; font-size: 13px; color: #222; margin: 24px; }
     h1 { font-size: 18px; margin: 0 0 8px; }
     .meta { margin-bottom: 16px; line-height: 1.6; }
     table { width: 100%; border-collapse: collapse; }
@@ -17,26 +17,26 @@
 </head>
 <body>
   <div class="no-print" style="margin-bottom:16px;">
-    <button type="button" onclick="window.print()">Print</button>
+    <button type="button" onclick="window.print()">{{ __('Print') }}</button>
     <a href="{{ route('hotel.stores.index', ['tab' => 'purchase-orders']) }}">Back to Stores</a>
   </div>
   <h1>Store purchase list — {{ $order->po_number }}</h1>
   <div class="meta">
-    <div><strong>Vendor:</strong> {{ $order->vendor?->name ?? '—' }}</div>
-    <div><strong>Department:</strong> {{ $order->storeDepartment?->name ?? '—' }}</div>
-    <div><strong>Prepared by:</strong> {{ $order->creator?->name ?? '—' }}</div>
-    <div><strong>Approved for market:</strong> {{ $order->accounts_reviewed_at?->format('d M Y H:i') ?? '—' }}</div>
-    <div><strong>Currency:</strong> {{ $currency }}</div>
+    <div><strong>{{ __('Vendor:') }}</strong> {{ $order->vendor?->name ?? '—' }}</div>
+    <div><strong>{{ __('Department:') }}</strong> {{ $order->storeDepartment?->name ?? '—' }}</div>
+    <div><strong>{{ __('Prepared by:') }}</strong> {{ $order->creator?->name ?? '—' }}</div>
+    <div><strong>{{ __('Approved for market:') }}</strong> {{ $order->accounts_reviewed_at?->format('d M Y H:i') ?? '—' }}</div>
+    <div><strong>{{ __('Currency:') }}</strong> {{ $currency }}</div>
   </div>
   <table>
     <thead>
       <tr>
         <th>#</th>
-        <th>Item</th>
-        <th class="text-right">Qty</th>
-        <th class="text-right">Buying price</th>
-        <th class="text-right">Tax</th>
-        <th class="text-right">Total</th>
+        <th>{{ __('Item') }}</th>
+        <th class="text-right">{{ __('Qty') }}</th>
+        <th class="text-right">{{ __('Buying price') }}</th>
+        <th class="text-right">{{ __('Tax') }}</th>
+        <th class="text-right">{{ __('Total') }}</th>
       </tr>
     </thead>
     <tbody>

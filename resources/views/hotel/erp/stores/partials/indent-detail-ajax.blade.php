@@ -20,7 +20,7 @@
         · {{ $viewStoreIndent->statusLabel() }}
       </p>
     </div>
-    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+    <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
   </div>
   <div class="modal-body pt-0 pb-0">
     <div class="stores-modal-divider"></div>
@@ -28,10 +28,10 @@
       <table class="table table-bordered stores-po-list-table mb-0">
         <thead>
           <tr>
-            <th>Name</th>
-            <th>Qty</th>
-            <th>Sell price</th>
-            <th>Comments</th>
+            <th>{{ __('Name') }}</th>
+            <th>{{ __('Qty') }}</th>
+            <th>{{ __('Sell price') }}</th>
+            <th>{{ __('Comments') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -55,7 +55,7 @@
         </tbody>
         <tfoot>
           <tr>
-            <th>Total</th>
+            <th>{{ __('Total') }}</th>
             <th>{{ $viewStoreIndent->items->sum('quantity') }}</th>
             <th colspan="2"></th>
           </tr>
@@ -69,6 +69,6 @@
     @endif
   </div>
   <div class="modal-footer stores-po-modal-footer">
-    <button type="button" class="btn btn-stores-cancel" data-dismiss="modal">Close</button>
+    <button type="button" class="btn btn-stores-cancel" data-dismiss="modal">{{ __('Close') }}</button>
   </div>
 </div>

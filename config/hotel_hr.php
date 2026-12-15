@@ -8,6 +8,7 @@ return [
         'departments' => 'Departments',
         'roles' => 'Roles',
         'attendance' => 'Attendance',
+        'leave' => 'Leave',
     ],
 
     'attendance_statuses' => [

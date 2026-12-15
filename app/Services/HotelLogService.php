@@ -2,9 +2,13 @@
 
 namespace App\Services;
 
+use App\Auditing\HotelAuditLogger;
+use App\Auditing\Support\AuditContext;
 use App\Models\Hotel;
+use App\Models\HotelAuditEvent;
 use App\Models\HotelLog;
 use App\Models\HotelRoom;
+use App\Support\TranslatesHotelPmsUi;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -12,10 +16,12 @@ use Illuminate\Support\Facades\Auth;
 
 class HotelLogService
 {
+    use TranslatesHotelPmsUi;
+
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.logs', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.logs', []));
     }
 
     /** @return array<string, mixed> */
@@ -136,18 +142,48 @@ class HotelLogService
     public function record(Hotel $hotel, array $data): HotelLog
     {
         $user = Auth::user();
+        $context = AuditContext::capture($user, $hotel->id);
+        $actionType = (string) $data['action_type'];
+        $category = $data['category'] ?? HotelLog::CATEGORY_GENERAL;
+        $details = $data['details'] ?? null;
+
+        $audit = null;
+        try {
+            $audit = app(HotelAuditLogger::class)->log(
+                hotel: $hotel,
+                event: 'pms.'.$actionType,
+                summary: is_string($details) && $details !== '' ? $details : $actionType,
+                properties: [
+                    'booking_id' => $data['booking_id'] ?? null,
+                    'guest_name' => $data['guest_name'] ?? null,
+                    'folio_no' => $data['folio_no'] ?? null,
+                    'room_no' => $data['room_no'] ?? null,
+                    'hotel_room_id' => $data['hotel_room_id'] ?? null,
+                    'ops_category' => $category,
+                    'details' => $details,
+                ],
+                category: HotelAuditEvent::CATEGORY_PMS,
+                subjectDisplay: $data['booking_id'] ?? $data['folio_no'] ?? $data['room_no'] ?? null,
+                context: $context,
+            );
+        } catch (\Throwable) {
+            // Operational log must still succeed if audit write fails.
+        }
 
         return HotelLog::query()->create([
             'hotel_id' => $hotel->id,
-            'action_type' => $data['action_type'],
-            'category' => $data['category'] ?? HotelLog::CATEGORY_GENERAL,
+            'action_type' => $actionType,
+            'category' => $category,
             'booking_id' => $data['booking_id'] ?? null,
             'guest_name' => $data['guest_name'] ?? null,
             'folio_no' => $data['folio_no'] ?? null,
             'room_no' => $data['room_no'] ?? null,
             'hotel_room_id' => $data['hotel_room_id'] ?? null,
-            'details' => $data['details'] ?? null,
+            'details' => $details,
             'changed_by' => $data['changed_by'] ?? ($user?->email ?: 'system'),
+            'actor_user_id' => $context->actorUserId,
+            'request_id' => $context->requestId,
+            'audit_event_id' => $audit?->id,
             'logged_at' => $data['logged_at'] ?? now(),
         ]);
     }

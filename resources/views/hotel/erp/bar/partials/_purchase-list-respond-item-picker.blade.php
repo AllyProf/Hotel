@@ -16,5 +16,5 @@
   <input type="hidden" class="js-bar-respond-item-name" name="lines[{{ $lineIndex }}][item_name]"
     value="{{ $itemName }}" required>
   <input type="text" class="{{ $inputClass }} js-bar-respond-item-search" value="{{ $displayLabel }}"
-    placeholder="Search bar items…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false">
+    placeholder="{{ __('Search bar items…') }}" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false">
 </div>

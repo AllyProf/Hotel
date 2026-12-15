@@ -29,7 +29,7 @@
             <input type="search" name="search" id="storesStockSearch" class="form-control"
               placeholder="{{ $ui['search_placeholder'] ?? 'Search Item…' }}" value="{{ $filters['search'] }}">
             <div class="input-group-append">
-              <button type="submit" class="btn btn-light border" aria-label="Search"><i class="fa fa-search"></i></button>
+              <button type="submit" class="btn btn-light border" aria-label="{{ __('Search') }}"><i class="fa fa-search"></i></button>
             </div>
           </div>
         </div>
@@ -47,13 +47,13 @@
   <table class="table table-bordered table-hover stores-master-table mb-0">
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Category</th>
-        <th>Vendor</th>
-        <th class="text-right">Stock</th>
-        <th>Unit &amp; packaging</th>
-        <th class="text-right">Rate</th>
-        <th class="text-right">Value</th>
+        <th>{{ __('Name') }}</th>
+        <th>{{ __('Category') }}</th>
+        <th>{{ __('Vendor') }}</th>
+        <th class="text-right">{{ __('Stock') }}</th>
+        <th>{{ __('Unit &amp; packaging') }}</th>
+        <th class="text-right">{{ __('Rate') }}</th>
+        <th class="text-right">{{ __('Value') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -89,8 +89,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="7" class="text-center text-muted py-4">
-            No inventoried items yet. Mark items as <strong>Inventoried</strong> under Settings → Master Items, then receive goods on an invoice.
+          <td colspan="7" class="text-center text-muted py-4">{{ __('No inventoried items yet. Mark items as') }}<strong>{{ __('Inventoried') }}</strong> under Settings → Master Items, then receive goods on an invoice.
           </td>
         </tr>
       @endforelse

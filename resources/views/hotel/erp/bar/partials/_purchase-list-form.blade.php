@@ -48,19 +48,12 @@
 @endphp
 
 @if($pickableItems->isEmpty())
-  <div class="alert alert-warning mb-0">
-    No registered bar items yet.
-    <a href="{{ route('hotel.services.show', $service) }}">Set up the bar menu</a>, then return here.
+  <div class="alert alert-warning mb-0">{{ __('No registered bar items yet.') }}<a href="{{ route('hotel.services.show', $service) }}">{{ __('Set up the bar menu') }}</a>, then return here.
   </div>
 @elseif($packages->isEmpty())
-  <div class="alert alert-warning mb-0">
-    No units configured.
-    <a href="{{ route('hotel.services.show', $service) }}">Set up menu units</a> first.
-  </div>
+  <div class="alert alert-warning mb-0">{{ __('No units configured.') }}<a href="{{ route('hotel.services.show', $service) }}">{{ __('Set up menu units') }}</a>{{ __('first.') }}</div>
 @elseif($requestingDeptId <= 0)
-  <div class="alert alert-warning mb-0">
-    Bar department is not set up yet. Open <a href="{{ route('hotel.bar.index', ['tab' => 'stock']) }}">Bar</a> once or check HR departments.
-  </div>
+  <div class="alert alert-warning mb-0">{{ __('Bar department is not set up yet. Open') }}<a href="{{ route('hotel.bar.index', ['tab' => 'stock']) }}">Bar</a>{{ __('once or check HR departments.') }}</div>
 @else
   @php
     $procRoute = fn (string $suffix, ...$params) => \App\Support\DepartmentProcurement::route($procW, $suffix, ...$params);
@@ -76,36 +69,35 @@
     @if($reviseList)
       @if($returnMessage = $reviseList->storeReturnNotes())
         <div class="alert alert-warning py-2">
-          <strong>Store message:</strong> {{ $returnMessage }}
+          <strong>{{ __('Store message:') }}</strong> {{ $returnMessage }}
         </div>
       @endif
-      <p class="text-muted small mb-3">Reference <strong>{{ $reviseList->reference_no }}</strong> — adjust items, then send to the store again.</p>
+      <p class="text-muted small mb-3">{{ __('Reference') }}<strong>{{ $reviseList->reference_no }}</strong> — adjust items, then send to the store again.</p>
     @endif
 
     <div class="row">
       <div class="col-md-4">
         <div class="form-group">
-          <label class="control-label">Requesting department</label>
+          <label class="control-label">{{ __('Requesting department') }}</label>
           <p class="form-control-plaintext font-weight-bold mb-0">{{ $requestingDeptName }}</p>
         </div>
       </div>
     </div>
 
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-2">
-      <label class="control-label mb-0">Items to purchase</label>
+      <label class="control-label mb-0">{{ __('Items to purchase') }}</label>
       <button type="button" class="btn btn-sm btn-light border js-bar-pl-add-line">
-        <i class="fa fa-plus"></i> Add line
-      </button>
+        <i class="fa fa-plus"></i>{{ __('Add line') }}</button>
     </div>
 
     <div class="table-responsive">
       <table class="table table-hover table-bordered mb-0">
         <thead>
           <tr>
-            <th style="min-width:240px;">Item</th>
-            <th style="width:110px;">Qty</th>
-            <th style="width:160px;">Unit</th>
-            <th>Notes</th>
+            <th style="min-width:240px;">{{ __('Item') }}</th>
+            <th style="width:110px;">{{ __('Qty') }}</th>
+            <th style="width:160px;">{{ __('Unit') }}</th>
+            <th>{{ __('Notes') }}</th>
             <th style="width:44px;"></th>
           </tr>
         </thead>
@@ -147,7 +139,7 @@
                   value="{{ $line['line_notes'] ?? '' }}">
               </td>
               <td class="text-center align-middle">
-                <button type="button" class="btn btn-sm btn-link text-danger js-bar-pl-remove-line" title="Remove">&times;</button>
+                <button type="button" class="btn btn-sm btn-link text-danger js-bar-pl-remove-line" title="{{ __('Remove') }}">&times;</button>
               </td>
             </tr>
           @endforeach
@@ -156,15 +148,15 @@
     </div>
 
     <div class="form-group mt-4 mb-0">
-      <label class="control-label">Notes for stores / procurement</label>
-      <textarea class="form-control" name="notes" rows="3" maxlength="2000" placeholder="Urgent delivery, event stock-up, etc.">{{ old('notes', ($reviseList ?? null)?->notes ?? '') }}</textarea>
+      <label class="control-label">{{ __('Notes for stores / procurement') }}</label>
+      <textarea class="form-control" name="notes" rows="3" maxlength="2000" placeholder="{{ __('Urgent delivery, event stock-up, etc.') }}">{{ old('notes', ($reviseList ?? null)?->notes ?? '') }}</textarea>
     </div>
 
     <div class="tile-footer px-0 pb-0 mt-4">
       <button type="submit" class="btn btn-primary">
         <i class="fa fa-paper-plane"></i> {{ $reviseList ? 'Send to store again' : 'Send purchase list' }}
       </button>
-      <a class="btn btn-secondary" href="{{ $procIndexUrl }}">Cancel</a>
+      <a class="btn btn-secondary" href="{{ $procIndexUrl }}">{{ __('Cancel') }}</a>
     </div>
   </form>
 
@@ -189,7 +181,7 @@
         <input type="text" class="form-control form-control-sm" name="lines[__INDEX__][line_notes]" maxlength="255">
       </td>
       <td class="text-center align-middle">
-        <button type="button" class="btn btn-sm btn-link text-danger js-bar-pl-remove-line" title="Remove">&times;</button>
+        <button type="button" class="btn btn-sm btn-link text-danger js-bar-pl-remove-line" title="{{ __('Remove') }}">&times;</button>
       </td>
     </tr>
   </template>

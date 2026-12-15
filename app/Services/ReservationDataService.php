@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
@@ -9,10 +10,12 @@ use Illuminate\Http\Request;
 
 class ReservationDataService
 {
+    use TranslatesHotelPmsUi;
+
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.reservation_data', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.reservation_data', []));
     }
 
     /** @return array<string, mixed> */

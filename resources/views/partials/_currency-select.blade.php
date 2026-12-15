@@ -9,7 +9,7 @@
 
 <select class="{{ $class }}" name="{{ $name }}" id="{{ $id }}" @if(!empty($required)) required @endif>
   @if($allowEmpty)
-    <option value="" @selected($selected === '')>{{ $emptyLabel ?? '— Automatic —' }}</option>
+    <option value="" @selected($selected === '')>{{ $emptyLabel ?? __('— Automatic —') }}</option>
   @endif
   @foreach(config('currencies', []) as $code => $label)
     <option value="{{ $code }}" {{ $selected === $code ? 'selected' : '' }}>{{ $code }} — {{ $label }}</option>

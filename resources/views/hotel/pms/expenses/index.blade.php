@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Expenses')
+@section('title', $ui['title'] ?? __('Expenses'))
 
 @push('styles')
   <style>
@@ -28,7 +28,7 @@
       align-items: flex-end;
       gap: 14px;
       padding: 0 20px 16px;
-      border-bottom: 3px solid var(--ex-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .ex-field label {
@@ -199,13 +199,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-dollar"></i> {{ $ui['title'] ?? 'Expenses' }}</h1>
-      <p>Track hotel expenses, deposits, and payments</p>
+      <h1><i class="fa fa-dollar"></i> {{ $ui['title'] ?? __('Expenses') }}</h1>
+      <p>{{ __('Track hotel expenses, deposits, and payments') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Expenses' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Expenses') }}</li>
     </ul>
   </div>
 
@@ -217,25 +217,25 @@
         @endif
 
         <div class="ex-header">
-          <h3>{{ $ui['title'] ?? 'Expenses' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Expenses') }}</h3>
         </div>
 
         <form method="GET" action="{{ route('hotel.expenses.index') }}" id="exFilterForm">
           <div class="ex-toolbar">
             <div class="ex-field ex-field--date">
-              <label for="from_date">From Date:</label>
+              <label for="from_date">{{ __('From Date:') }}</label>
               <input type="date" class="form-control" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
             </div>
 
             <div class="ex-field ex-field--date">
-              <label for="to_date">To Date:</label>
+              <label for="to_date">{{ __('To Date:') }}</label>
               <input type="date" class="form-control" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
             </div>
 
             <div class="ex-field ex-field--select">
-              <label for="payment_type">Type:</label>
+              <label for="payment_type">{{ __('Type:') }}</label>
               <select class="form-control" id="payment_type" name="payment_type">
-                <option value="" {{ $filters['payment_type'] === '' ? 'selected' : '' }}>All</option>
+                <option value="" {{ $filters['payment_type'] === '' ? 'selected' : '' }}>{{ __('All') }}</option>
                 @foreach($options['payment_types'] ?? [] as $value => $label)
                   <option value="{{ $value }}" {{ $filters['payment_type'] === $value ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach
@@ -243,9 +243,9 @@
             </div>
 
             <div class="ex-field ex-field--select">
-              <label for="paid_type">Paid Type:</label>
+              <label for="paid_type">{{ __('Paid Type:') }}</label>
               <select class="form-control" id="paid_type" name="paid_type">
-                <option value="" {{ $filters['paid_type'] === '' ? 'selected' : '' }}>All</option>
+                <option value="" {{ $filters['paid_type'] === '' ? 'selected' : '' }}>{{ __('All') }}</option>
                 @foreach($options['paid_types'] ?? [] as $value => $label)
                   <option value="{{ $value }}" {{ $filters['paid_type'] === $value ? 'selected' : '' }}>{{ $label }}</option>
                 @endforeach
@@ -253,12 +253,8 @@
             </div>
 
             <div class="ex-actions">
-              <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exAddExpenseModal">
-                Add Expense
-              </button>
-              <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exDepositModal">
-                Deposit
-              </button>
+              <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exAddExpenseModal">{{ __('Add Expense') }}</button>
+              <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exDepositModal">{{ __('Deposit') }}</button>
             </div>
           </div>
         </form>

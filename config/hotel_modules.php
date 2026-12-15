@@ -92,10 +92,11 @@ return [
     'crm_leads_management_system' => [
         'label' => 'CRM & Leads',
         'icon' => 'fa fa-address-book',
-        'route' => null,
-        'route_is' => null,
+        'route' => 'hotel.crm.index',
+        'route_is' => 'hotel.crm.*',
         'description' => 'Capture leads and follow up with guests and corporate clients.',
         'getting_started' => 12,
+        'permissions' => ['crm.view'],
     ],
     'banquets_management_system' => [
         'label' => 'Banquets',
@@ -104,5 +105,16 @@ return [
         'route_is' => null,
         'description' => 'Plan events, banquets, and conference bookings.',
         'getting_started' => 13,
+        'coming_soon' => true,
+        'hidden' => true,
+    ],
+    'physical_security_management' => [
+        'label' => 'Physical Security',
+        'icon' => 'fa fa-shield',
+        'route' => 'hotel.security.dashboard',
+        'route_is' => 'hotel.security.*',
+        'description' => 'CCTV, access control, patrols, incidents, visitors, and emergency monitoring.',
+        'getting_started' => 14,
+        'permissions' => ['security.view'],
     ],
 ];

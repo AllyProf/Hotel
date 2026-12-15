@@ -9,7 +9,7 @@
       <form method="POST" action="{{ route('hotel.accounts.vendors.store') }}">
         @csrf
         <div class="modal-header ac-modal-header">
-          <h5 class="modal-title">Add Vendor</h5>
+          <h5 class="modal-title">{{ __('Add Vendor') }}</h5>
           <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
         </div>
         <div class="modal-body">
@@ -17,35 +17,35 @@
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="control-label">Vendor Name</label>
+                <label class="control-label">{{ __('Vendor Name') }}</label>
                 <input type="text" class="form-control" name="name" value="{{ old('name') }}" required>
               </div>
               <div class="form-group">
-                <label class="control-label">Address</label>
+                <label class="control-label">{{ __('Address') }}</label>
                 <textarea class="form-control" name="address" rows="3">{{ old('address') }}</textarea>
               </div>
               <div class="form-group">
-                <label class="control-label">Email</label>
+                <label class="control-label">{{ __('Email') }}</label>
                 <input type="email" class="form-control" name="email" value="{{ old('email') }}">
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group">
-                <label class="control-label">Contact Person</label>
+                <label class="control-label">{{ __('Contact Person') }}</label>
                 <input type="text" class="form-control" name="contact_person" value="{{ old('contact_person') }}">
               </div>
               <div class="form-group">
-                <label class="control-label">Phone</label>
+                <label class="control-label">{{ __('Phone') }}</label>
                 <div class="ac-vendor-phone-group">
-                  <select id="acVendorPhoneCode" class="form-control" aria-label="Country calling code"></select>
+                  <select id="acVendorPhoneCode" class="form-control" aria-label="{{ __('Country calling code') }}"></select>
                   <input type="hidden" name="phone_country_code" id="acVendorPhoneCountryCode" value="{{ $vendorPhoneCode }}">
                   <input type="text" class="form-control @error('phone') is-invalid @enderror" name="phone"
-                    value="{{ old('phone') }}" inputmode="tel" placeholder="Local number">
+                    value="{{ old('phone') }}" inputmode="tel" placeholder="{{ __('Local number') }}">
                 </div>
                 @error('phone')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group mb-0">
-                <label class="control-label">Region</label>
+                <label class="control-label">{{ __('Region') }}</label>
                 <select class="form-control" name="state">
                   <option value="">— Select region —</option>
                   @foreach($tanzaniaRegions as $region)
@@ -57,8 +57,8 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="background:#940000;border-color:#940000;">Submit</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn btn-primary" style="background:#940000;border-color:#940000;">{{ __('Submit') }}</button>
         </div>
       </form>
     </div>

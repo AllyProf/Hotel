@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Front Desk Check-out')
+@section('title', $ui['title'] ?? __('Front Desk Check-out'))
 
 @push('styles')
   @include('hotel.pms.check-out.partials._stay-detail-styles')
@@ -403,30 +403,30 @@
 @section('content')
   @php
     $tabTitle = match($tab) {
-      'in_house' => 'In House',
-      'checked_out' => 'Checked Out',
-      default => 'Departures',
+      'in_house' => __('In House'),
+      'checked_out' => __('Checked Out'),
+      default => __('Departures'),
     };
-    $guestLabel = Str::plural('guest', $bookings->count());
+    $guestLabel = Str::plural(__('guest'), $bookings->count());
   @endphp
 
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-sign-out"></i> {{ $ui['title'] ?? 'Front Desk Check-out' }}</h1>
+      <h1><i class="fa fa-sign-out"></i> {{ $ui['title'] ?? __('Front Desk Check-out') }}</h1>
       <p>
         @if($tab === 'departures')
-          Guests scheduled to leave today who still need to check out.
+          {{ __('Guests scheduled to leave today who still need to check out.') }}
         @elseif($tab === 'checked_out')
-          Guests who already checked out on the selected date.
+          {{ __('Guests who already checked out on the selected date.') }}
         @else
-          Guests currently in-house on the selected date.
+          {{ __('Guests currently in-house on the selected date.') }}
         @endif
       </p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">Check-out</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Check-out') }}</li>
     </ul>
   </div>
 
@@ -450,7 +450,7 @@
 
           <form method="GET" action="{{ route('hotel.check-out.index') }}" class="co-topbar__right">
             <input type="hidden" name="tab" value="{{ $tab }}">
-            <label for="co_date">Date</label>
+            <label for="co_date">{{ __('Date') }}</label>
             <div class="co-date-field">
               <span class="co-date-field__icon" aria-hidden="true"><i class="fa fa-calendar"></i></span>
               <input type="date" id="co_date" name="date" value="{{ $date->format('Y-m-d') }}" onchange="this.form.submit()">
@@ -481,23 +481,24 @@
             <table class="co-table table table-hover table-bordered mb-0">
               <thead>
                 <tr>
-                  <th>Booking ID</th>
-                  <th>Guest</th>
-                  <th>Source</th>
-                  <th>Room Type</th>
-                  <th>Room No</th>
-                  <th>Nights</th>
+                  <th>{{ __('Booking ID') }}</th>
+                  <th>{{ __('Guest') }}</th>
+                  <th>{{ __('Source') }}</th>
+                  <th>{{ __('Room Type') }}</th>
+                  <th>{{ __('Room No') }}</th>
+                  <th>{{ __('Nights') }}</th>
                   @if($tab === 'in_house')
-                    <th>Check-out</th>
+                    <th>{{ __('Check-out') }}</th>
                   @elseif($tab === 'checked_out')
-                    <th>Checked out</th>
+                    <th>{{ __('In time') }}</th>
+                    <th>{{ __('Out time') }}</th>
                   @else
-                    <th>Late</th>
+                    <th>{{ __('Late') }}</th>
                   @endif
-                  <th>Payment</th>
-                  <th class="text-center co-th-detail" title="Stay &amp; services"><i class="fa fa-list-alt"></i></th>
+                  <th>{{ __('Payment') }}</th>
+                  <th class="text-center co-th-detail" title="{{ __('Stay & services') }}"><i class="fa fa-list-alt"></i></th>
                   @if($tab !== 'checked_out')
-                    <th>Action</th>
+                    <th>{{ __('Action') }}</th>
                   @endif
                 </tr>
               </thead>
@@ -567,12 +568,12 @@
                         $nightsRemaining = $tab === 'in_house' ? $booking->nightsRemaining($date) : null;
                       @endphp
                       @if($nights)
-                        <span class="co-stay-nights">{{ $nights }} {{ Str::plural('night', $nights) }}</span>
+                        <span class="co-stay-nights">{{ $nights }} {{ Str::plural(__('night'), $nights) }}</span>
                         @if($tab === 'in_house')
                           @if($nightsRemaining === 0)
-                            <span class="co-stay-remaining">Checking out today</span>
+                            <span class="co-stay-remaining">{{ __('Checking out today') }}</span>
                           @elseif($nightsRemaining !== null && $nightsRemaining < $nights)
-                            <span class="co-stay-remaining">{{ $nightsRemaining }} {{ Str::plural('night', $nightsRemaining) }} left</span>
+                            <span class="co-stay-remaining">{{ $nightsRemaining }} {{ Str::plural(__('night'), $nightsRemaining) }} left</span>
                           @endif
                         @endif
                       @else
@@ -582,39 +583,40 @@
                     @if($tab === 'in_house')
                       <td>{{ $booking->checkoutLabel() }}</td>
                     @elseif($tab === 'checked_out')
-                      <td>{{ $booking->checked_out_at?->format('d/m/Y g:i A') ?? '—' }}</td>
+                      <td>{{ $booking->checked_in_at?->format('g:i A') ?? '—' }}</td>
+                      <td>{{ $booking->checked_out_at?->format('g:i A') ?? '—' }}</td>
                     @else
                       <td>
                         @if($isLate)
-                          <span class="co-status is-late">Late</span>
+                          <span class="co-status is-late">{{ __('Late') }}</span>
                         @else
-                          <span class="co-status is-on-time">On time</span>
+                          <span class="co-status is-on-time">{{ __('On time') }}</span>
                         @endif
                       </td>
                     @endif
                     <td class="js-co-payment-cell">
                       @if($tab === 'checked_out' || ($isPrepaid && $balanceDue <= 0))
                         @if($isPrepaid)
-                          <span class="co-payment-prepaid">Prepaid</span>
+                          <span class="co-payment-prepaid">{{ __('Prepaid') }}</span>
                         @else
-                          <span class="co-payment-paid">Paid</span>
+                          <span class="co-payment-paid">{{ __('Paid') }}</span>
                         @endif
                       @elseif($paymentCleared)
-                        <span class="co-payment-paid">Paid</span>
+                        <span class="co-payment-paid">{{ __('Paid') }}</span>
                       @else
                         <span class="co-payment-due js-co-balance-label">{{ $booking->balanceLabel() }}</span>
                       @endif
                       @if($paymentLinkUrl && !$paymentCleared)
                         <span class="co-payment-link">
-                          <a href="{{ $paymentLinkUrl }}" target="_blank" rel="noopener">Payment link sent</a>
+                          <a href="{{ $paymentLinkUrl }}" target="_blank" rel="noopener">{{ __('Payment link sent') }}</a>
                         </span>
                       @endif
                     </td>
                     <td class="text-center">
                       <a href="{{ route('hotel.check-out.stay', ['reservation' => $booking, 'date' => $date->format('Y-m-d'), 'tab' => $tab]) }}"
                          class="btn btn-sm co-stay-detail-btn"
-                         title="View stay, services &amp; charges"
-                         aria-label="View stay details">
+                         title="{{ __('View stay, services & charges') }}"
+                         aria-label="{{ __('View stay details') }}">
                         <i class="fa fa-list-alt"></i>
                       </a>
                     </td>
@@ -624,8 +626,8 @@
                         @unless($isPrepaid)
                           <button type="button"
                                   class="btn btn-sm btn-co-outline co-icon-btn js-co-pay-btn {{ $paymentCleared ? 'd-none' : '' }}"
-                                  title="Collect payment"
-                                  aria-label="Collect payment"
+                                  title="{{ __('Collect payment') }}"
+                                  aria-label="{{ __('Collect payment') }}"
                                   data-booking-id="{{ $booking->booking_id }}"
                                   data-guest="{{ $booking->guestName() }}"
                                   data-pay-url="{{ route('hotel.check-out.pay', $booking) }}"
@@ -635,8 +637,8 @@
 
                           <button type="button"
                                   class="btn btn-sm btn-co-outline co-icon-btn js-co-link-btn {{ $paymentCleared ? 'd-none' : '' }}"
-                                  title="Send payment link"
-                                  aria-label="Send payment link"
+                                  title="{{ __('Send payment link') }}"
+                                  aria-label="{{ __('Send payment link') }}"
                                   data-booking-id="{{ $booking->booking_id }}"
                                   data-guest="{{ $booking->guestName() }}"
                                   data-email="{{ $guestEmail }}"
@@ -652,7 +654,7 @@
                           <input type="hidden" name="tab" value="{{ $tab }}">
 
                           @if($tab === 'departures' && $defaultLateFee > 0)
-                            <label class="co-late-fee mb-0" title="Late check-out fee">
+                            <label class="co-late-fee mb-0" title="{{ __('Late check-out fee') }}">
                               <input type="checkbox" name="apply_late_fee" value="1" class="js-co-late-toggle" @checked($isLate)>
                               <span>Fee</span>
                               <input type="number" step="0.01" min="0" name="late_fee_amount" class="js-co-late-amount"
@@ -664,8 +666,8 @@
                           <button type="button"
                                   class="btn btn-sm btn-co-primary co-icon-btn js-co-checkout-btn {{ $paymentCleared ? '' : 'is-disabled' }}"
                                   title="{{ $paymentCleared ? 'Check out' : 'Collect payment first' }}"
-                                  aria-label="Check out guest"
-                                  data-loader-text="Checking out..."
+                                  aria-label="{{ __('Check out guest') }}"
+                                  data-loader-text="{{ __('Checking out...') }}"
                                   @unless($paymentCleared) disabled @endunless>
                             <i class="fa fa-sign-out"></i>
                           </button>
@@ -692,17 +694,17 @@
           <input type="hidden" name="tab" value="{{ $tab }}">
           <input type="hidden" name="late_fee_amount" value="" class="js-co-pay-late-fee">
           <div class="modal-header">
-            <h5 class="modal-title">Collect Payment</h5>
+            <h5 class="modal-title">{{ __('Collect Payment') }}</h5>
             <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
           </div>
           <div class="modal-body">
             <p class="mb-2 text-muted js-co-pay-guest" style="font-size:13px;"></p>
             <div class="form-group mb-2">
-              <label class="control-label">Amount</label>
+              <label class="control-label">{{ __('Amount') }}</label>
               <input type="number" step="0.01" min="0.01" name="amount" class="form-control js-co-pay-amount" required>
             </div>
             <div class="form-group mb-2">
-              <label class="control-label">Payment Mode</label>
+              <label class="control-label">{{ __('Payment Mode') }}</label>
               <select name="payment_mode" class="form-control js-co-pay-mode" required>
                 @foreach($paymentModes as $mode)
                   <option value="{{ $mode }}">{{ $mode }}</option>
@@ -712,31 +714,31 @@
             <div class="form-group mb-2 js-co-pay-provider-wrap d-none">
               <label class="control-label js-co-pay-provider-label">Provider <span class="text-danger">*</span></label>
               <select name="payment_provider" class="form-control js-co-pay-provider">
-                <option value="">Select provider</option>
+                <option value="">{{ __('Select provider') }}</option>
               </select>
             </div>
             <div class="form-group mb-2 js-co-pay-company-wrap d-none">
               <label class="control-label">Company <span class="text-danger">*</span></label>
               <select name="bill_to_company_id" class="form-control js-co-pay-company">
-                <option value="">Select company</option>
+                <option value="">{{ __('Select company') }}</option>
                 @foreach($companies as $company)
                   <option value="{{ $company['id'] }}">{{ $company['name'] }}</option>
                 @endforeach
               </select>
               @if(empty($companies))
                 <small class="text-muted d-block mt-1">
-                  No companies yet. <a href="{{ route('hotel.companies.index') }}" target="_blank" rel="noopener">Add a company</a> first.
+                  No companies yet. <a href="{{ route('hotel.companies.index') }}" target="_blank" rel="noopener">{{ __('Add a company') }}</a> first.
                 </small>
               @endif
             </div>
             <div class="form-group mb-0 js-co-pay-reference-wrap">
-              <label class="control-label js-co-pay-reference-label">Reference No.</label>
-              <input type="text" name="payment_reference" class="form-control js-co-pay-reference" maxlength="80" placeholder="Transaction / receipt reference">
+              <label class="control-label js-co-pay-reference-label">{{ __('Reference No.') }}</label>
+              <input type="text" name="payment_reference" class="form-control js-co-pay-reference" maxlength="80" placeholder="{{ __('Transaction / receipt reference') }}">
             </div>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-co-primary btn-sm" data-loader-text="Recording payment...">
+            <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">{{ __('Cancel') }}</button>
+            <button type="submit" class="btn btn-co-primary btn-sm" data-loader-text="{{ __('Recording payment...') }}">
               <i class="fa fa-check"></i> Record Payment
             </button>
           </div>
@@ -754,14 +756,12 @@
           <input type="hidden" name="tab" value="{{ $tab }}">
           <input type="hidden" name="late_fee_amount" value="" class="js-co-link-late-fee">
           <div class="modal-header">
-            <h5 class="modal-title">Send Payment Link</h5>
+            <h5 class="modal-title">{{ __('Send Payment Link') }}</h5>
             <button type="button" class="close" data-dismiss="modal"><span>&times;</span></button>
           </div>
           <div class="modal-body">
             <p class="mb-3 text-muted js-co-link-guest" style="font-size:13px;"></p>
-            <p class="mb-3" style="font-size:12px;color:#666;">
-              A secure payment link will be sent to the guest. You can also open the link from the Payment column after sending.
-            </p>
+            <p class="mb-3" style="font-size:12px;color:#666;">{{ __('A secure payment link will be sent to the guest. You can also open the link from the Payment column after sending.') }}</p>
             <div class="form-group">
               <label class="control-label">Email <span class="text-danger">*</span></label>
               <input type="email" name="email" class="form-control js-co-link-email" required maxlength="160">
@@ -782,8 +782,8 @@
             </div>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">Cancel</button>
-            <button type="submit" class="btn btn-co-primary btn-sm" data-loader-text="Sending link...">
+            <button type="button" class="btn btn-secondary btn-sm" data-dismiss="modal">{{ __('Cancel') }}</button>
+            <button type="submit" class="btn btn-co-primary btn-sm" data-loader-text="{{ __('Sending link...') }}">
               <i class="fa fa-paper-plane"></i> Send Link
             </button>
           </div>

@@ -32,8 +32,7 @@
 @if($poPaidFromAccounts)
   <div class="alert alert-info py-2">
     Accounts already paid the approved budget for {{ $purchaseList->purchaseOrder->po_number }}.
-    If market spend is lower, the difference is posted as a <strong>return (paid in)</strong> when you complete this purchase.
-  </div>
+    If market spend is lower, the difference is posted as a <strong>{{ __('return (paid in)') }}</strong>{{ __('when you complete this purchase.') }}</div>
 @endif
 
 <form method="POST" action="{{ route('hotel.bar.purchase-lists.market-complete', $purchaseList) }}" id="barMarketItemsForm" data-loader-text="Saving...">
@@ -46,25 +45,25 @@
       <div class="bar-market-stat-card bar-market-stat-card--budget">
         <span class="bar-market-stat-card__label">Budget ({{ $currency }})</span>
         <span class="bar-market-stat-card__value">{{ number_format($defaultBudget, 2, '.', ',') }}</span>
-        <span class="bar-market-stat-card__hint">Approved total for this list</span>
+        <span class="bar-market-stat-card__hint">{{ __('Approved total for this list') }}</span>
       </div>
     </div>
     <div class="col-lg-3 col-md-6">
       <div class="bar-market-stat-card bar-market-stat-card--used">
-        <span class="bar-market-stat-card__label">Amount used</span>
+        <span class="bar-market-stat-card__label">{{ __('Amount used') }}</span>
         <span class="bar-market-stat-card__value"><span class="js-bar-market-used">0</span> <small>{{ $currency }}</small></span>
       </div>
     </div>
     <div class="col-lg-3 col-md-6">
       <div class="bar-market-stat-card bar-market-stat-card--remaining js-bar-market-remaining-card">
-        <span class="bar-market-stat-card__label">Remaining</span>
+        <span class="bar-market-stat-card__label">{{ __('Remaining') }}</span>
         <span class="bar-market-stat-card__value"><span class="js-bar-market-remaining">0</span> <small>{{ $currency }}</small></span>
         <span class="bar-market-stat-card__hint js-bar-market-remaining-hint"></span>
       </div>
     </div>
     <div class="col-lg-3 col-md-6">
       <div class="bar-market-stat-card bar-market-stat-card--missing">
-        <span class="bar-market-stat-card__label">Missing items</span>
+        <span class="bar-market-stat-card__label">{{ __('Missing items') }}</span>
         <span class="bar-market-stat-card__value js-bar-market-missing">0</span>
       </div>
     </div>
@@ -74,15 +73,15 @@
     <table class="table table-bordered mb-0 bar-market-items-table">
       <thead>
         <tr>
-          <th class="text-center bar-market-col-found">Found</th>
-          <th class="bar-market-col-name">Item Name</th>
-          <th class="text-center bar-market-col-plan">Plan</th>
-          <th class="text-center bar-market-col-bought">Bought</th>
-          <th class="bar-market-col-recv-pkg">Recv. pkg</th>
-          <th class="bar-market-col-sell-pkg">Sell. pkg</th>
-          <th class="text-center bar-market-col-cost">Total Cost</th>
-          <th class="text-center bar-market-col-sell-price">Sell price</th>
-          <th class="text-center bar-market-col-expiry">Expiry</th>
+          <th class="text-center bar-market-col-found">{{ __('Found') }}</th>
+          <th class="bar-market-col-name">{{ __('Item Name') }}</th>
+          <th class="text-center bar-market-col-plan">{{ __('Plan') }}</th>
+          <th class="text-center bar-market-col-bought">{{ __('Bought') }}</th>
+          <th class="bar-market-col-recv-pkg">{{ __('Recv. pkg') }}</th>
+          <th class="bar-market-col-sell-pkg">{{ __('Sell. pkg') }}</th>
+          <th class="text-center bar-market-col-cost">{{ __('Total Cost') }}</th>
+          <th class="text-center bar-market-col-sell-price">{{ __('Sell price') }}</th>
+          <th class="text-center bar-market-col-expiry">{{ __('Expiry') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -254,7 +253,7 @@
               <input type="number" class="form-control form-control-sm text-center js-bar-market-line-total bar-market-no-spinners bar-market-field"
                 name="lines[{{ $index }}][purchase_line_total]" step="0.01" min="0"
                 value="{{ $lineTotalDefault !== null ? number_format((float) $lineTotalDefault, 2, '.', '') : '' }}">
-              <small class="text-muted d-block js-bar-market-unit-cost-hint mt-1 text-center">Unit Cost: -</small>
+              <small class="text-muted d-block js-bar-market-unit-cost-hint mt-1 text-center">{{ __('Unit Cost: -') }}</small>
             </td>
             <td class="align-middle bar-market-sell-price-cell">
               <button type="button"
@@ -283,7 +282,7 @@
               <div class="bar-market-date-picker">
                 <input type="date" class="bar-market-date-input js-bar-market-expiry bar-market-field" name="lines[{{ $index }}][expiry_date]"
                   value="{{ $expiryDefault }}" title="{{ $expiryDefault ?: 'Set expiry date' }}">
-                <button type="button" class="btn btn-sm btn-light border bar-market-date-trigger" tabindex="-1" aria-label="Pick expiry date">
+                <button type="button" class="btn btn-sm btn-light border bar-market-date-trigger" tabindex="-1" aria-label="{{ __('Pick expiry date') }}">
                   <i class="fa fa-calendar"></i>
                 </button>
               </div>
@@ -293,8 +292,7 @@
       </tbody>
       <tfoot>
         <tr>
-          <th colspan="7" class="text-right align-middle">
-            TOTALS: <span class="text-muted font-weight-normal">(Planned: {{ number_format($plannedTotal, 2, '.', ',') }} {{ $currency }})</span>
+          <th colspan="7" class="text-right align-middle">{{ __('TOTALS:') }}<span class="text-muted font-weight-normal">(Planned: {{ number_format($plannedTotal, 2, '.', ',') }} {{ $currency }})</span>
           </th>
           <th colspan="2" class="text-right align-middle">
             <span class="bar-market-grand-total">
@@ -319,18 +317,18 @@
         <select class="form-control form-control-sm" name="market_payment_type" @disabled($poPaidFromAccounts)>
           <option value="">— Select —</option>
           @foreach($paymentModes as $value => $label)
-            <option value="{{ $value }}" @selected(old('market_payment_type', $purchaseList->market_payment_type ?: ($poPaidFromAccounts ? $purchaseList->purchaseOrder?->paymentExpense?->payment_type : null)) === $value)>{{ $label }}</option>
+            <option value="{{ $value }}" @selected(old('market_payment_type', $purchaseList->market_payment_type ?: ($poPaidFromAccounts ? $purchaseList->purchaseOrder?->paymentExpense?->payment_type : null)) === $value)>{{ __($label) }}</option>
           @endforeach
         </select>
         @if($poPaidFromAccounts)
           <input type="hidden" name="market_payment_type" value="{{ $purchaseList->purchaseOrder?->paymentExpense?->payment_type ?? 'cash' }}">
-          <small class="text-muted d-block">Uses the payment method from Payables.</small>
+          <small class="text-muted d-block">{{ __('Uses the payment method from Payables.') }}</small>
         @endif
       </div>
     </div>
     <div class="col-md-8">
       <div class="form-group">
-        <label class="control-label">Notes (optional)</label>
+        <label class="control-label">{{ __('Notes (optional)') }}</label>
         <input type="text" class="form-control form-control-sm" name="market_completion_notes" maxlength="2000"
           value="{{ old('market_completion_notes', $purchaseList->market_completion_notes) }}">
       </div>
@@ -340,8 +338,7 @@
   <div class="tile-footer px-0 pb-0 text-right">
     <a href="{{ route('hotel.bar.index', ['tab' => 'market']) }}" class="btn btn-light border btn-sm mr-1">Cancel</a>
     <button type="submit" class="btn btn-primary btn-sm">
-      <i class="fa fa-check"></i> Complete purchase
-    </button>
+      <i class="fa fa-check"></i>{{ __('Complete purchase') }}</button>
   </div>
 </form>
 
@@ -350,22 +347,20 @@
     <div class="modal-content bar-market-sell-price-modal">
       <div class="modal-header border-0 pb-0">
         <h5 class="modal-title bar-market-sell-price-modal__title" id="barMarketSellPriceModalTitle">
-          <i class="fa fa-tag text-success"></i> Sell Price
-        </h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <i class="fa fa-tag text-success"></i>{{ __('Sell Price') }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body pt-2">
-        <p class="bar-market-sell-price-modal__lead mb-3">
-          Set the selling price for <strong class="js-bar-market-sell-modal-item-name">—</strong>
+        <p class="bar-market-sell-price-modal__lead mb-3">{{ __('Set the selling price for') }}<strong class="js-bar-market-sell-modal-item-name">—</strong>
         </p>
         <div class="table-responsive">
           <table class="table table-bordered mb-0 bar-market-sell-price-modal-table">
             <thead>
               <tr>
-                <th>Sale unit</th>
-                <th class="text-center">Pcs</th>
+                <th>{{ __('Sale unit') }}</th>
+                <th class="text-center">{{ __('Pcs') }}</th>
                 <th>Price ({{ $currency }})</th>
               </tr>
             </thead>
@@ -374,10 +369,9 @@
         </div>
       </div>
       <div class="modal-footer border-0 pt-0">
-        <button type="button" class="btn btn-light border" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-light border" data-dismiss="modal">{{ __('Cancel') }}</button>
         <button type="button" class="btn btn-success js-bar-market-sell-modal-save">
-          <i class="fa fa-check"></i> Save Prices
-        </button>
+          <i class="fa fa-check"></i>{{ __('Save Prices') }}</button>
       </div>
     </div>
   </div>
@@ -587,7 +581,7 @@
           if (buy !== null) {
             $hint.text('Unit Cost: ' + buy.toFixed(2));
           } else {
-            $hint.text('Unit Cost: -');
+            $hint.text(@json(__('Unit Cost: -')));
           }
         }
 
@@ -610,7 +604,7 @@
           $status.empty();
 
           if (buy === null) {
-            $hint.addClass('is-neutral').text('Enter bought qty & total cost');
+            $hint.addClass('is-neutral').text(@json(__('Enter bought qty & total cost')));
             return;
           }
 
@@ -625,13 +619,13 @@
 
           if (phase === 'typing') {
             $sellInput.addClass('is-checking');
-            $hint.addClass('is-checking').text('Checking against buy price…');
+            $hint.addClass('is-checking').text(@json(__('Checking against buy price…')));
             $status.html('<i class="fa fa-circle-o-notch fa-spin text-muted"></i>');
             return;
           }
 
           if (!isFinite(sell)) {
-            $hint.addClass('is-neutral').text('Enter a valid sell price');
+            $hint.addClass('is-neutral').text(@json(__('Enter a valid sell price')));
             return;
           }
 
@@ -687,7 +681,7 @@
           $remCard.toggleClass('bar-market-stat-card--over', budget > 0 && remaining < -0.009);
           var $remHint = $('.js-bar-market-remaining-hint');
           if (budget > 0 && remaining < -0.009) {
-            $remHint.text('Over budget — reduce line totals before completing.');
+            $remHint.text(@json(__('Over budget — reduce line totals before completing.')));
           } else if (budget > 0 && remaining > 0.009) {
             $remHint.text('Unspent '+fmtRemaining(remaining)+' {{ $currency }} stays unspent; Payables will match amount used.');
           } else {
@@ -801,11 +795,11 @@
           if (unitBuyCost !== null) {
             $min.text('Min: ' + fmtMoneyPlain(unitBuyCost) + ' {{ $currency }}');
           } else {
-            $min.text('Min: —');
+            $min.text(@json(__('Min: —')));
           }
 
           if (buyPerPiece === null || unitBuyCost === null) {
-            $hint.addClass('is-neutral').text('Enter bought qty & total cost on the row first');
+            $hint.addClass('is-neutral').text(@json(__('Enter bought qty & total cost on the row first')));
             return;
           }
 
@@ -820,13 +814,13 @@
 
           if (phase === 'typing') {
             $input.addClass('is-checking');
-            $hint.addClass('is-checking').text('Checking against buy cost…');
+            $hint.addClass('is-checking').text(@json(__('Checking against buy cost…')));
             $status.html('<i class="fa fa-circle-o-notch fa-spin text-muted"></i>');
             return;
           }
 
           if (!isFinite(sell) || sell <= 0) {
-            $hint.addClass('is-neutral').text('Enter a valid sell price');
+            $hint.addClass('is-neutral').text(@json(__('Enter a valid sell price')));
             return;
           }
 

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', ($reviseList ?? null) ? 'Edit purchase list' : 'New purchase list')
+@section('title', ($reviseList ?? null) ? __('Edit purchase list') : __('New purchase list'))
 
 @push('styles')
   <link rel="stylesheet" href="{{ asset('panel-assets/css/select2.min.css') }}">
@@ -40,7 +40,7 @@
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
       @php($procW = $procWorkflow ?? 'bar')
       <li class="breadcrumb-item"><a href="{{ \App\Support\DepartmentProcurement::indexUrl($procW, 'purchase-lists') }}">{{ \App\Support\DepartmentProcurement::label($procW) }}</a></li>
       <li class="breadcrumb-item">{{ ($reviseList ?? null) ? 'Edit & send' : 'New list' }}</li>

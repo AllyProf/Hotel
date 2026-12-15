@@ -6,8 +6,8 @@
         @method('PUT')
 
         <div class="modal-header">
-          <h5 class="modal-title">Edit Category</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title">{{ __('Edit Category') }}</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
@@ -19,13 +19,13 @@
           </div>
           <label class="animated-checkbox mb-0">
             <input type="checkbox" name="is_active" value="1" checked>
-            <span class="label-text">Active</span>
+            <span class="label-text">{{ __('Active') }}</span>
           </label>
         </div>
 
         <div class="modal-footer">
-          <button type="button" class="btn btn-light border" data-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-sv" style="width:auto;padding:7px 18px;">Save Changes</button>
+          <button type="button" class="btn btn-light border" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn btn-sv" style="width:auto;padding:7px 18px;">{{ __('Save Changes') }}</button>
         </div>
       </form>
     </div>

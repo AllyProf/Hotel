@@ -64,17 +64,17 @@
 
           <div class="row stores-invoice-detail-fields">
             <div class="col-md-4 form-group">
-              <label class="control-label">Vendor</label>
+              <label class="control-label">{{ __('Vendor') }}</label>
               <input type="text" class="form-control" readonly value="{{ $viewStoreInvoice->vendor?->name ?? '—' }}">
             </div>
             <div class="col-md-4 form-group">
-              <label class="control-label" for="storesInvoiceNo">Invoice No.</label>
+              <label class="control-label" for="storesInvoiceNo">{{ __('Invoice No.') }}</label>
               <input type="text" name="invoice_number" id="storesInvoiceNo" class="form-control"
                 value="{{ $invoiceNoValue }}" placeholder="{{ $invoiceNoPlaceholder }}" maxlength="80"
                 @if(! $storePoPermissions['invoice']) readonly @endif>
             </div>
             <div class="col-md-4 form-group">
-              <label class="control-label" for="storesInvoiceDate">Invoice Date</label>
+              <label class="control-label" for="storesInvoiceDate">{{ __('Invoice Date') }}</label>
               <input type="date" name="invoiced_at" id="storesInvoiceDate" class="form-control"
                 value="{{ $invoiceDateValue }}"
                 @if(! $storePoPermissions['invoice']) readonly @endif>
@@ -85,12 +85,12 @@
             <table class="table table-bordered stores-po-list-table stores-invoice-detail-table mb-0">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th class="text-right">Qty</th>
-                  <th class="text-right">Rate</th>
-                  <th class="text-right">Pre tax</th>
-                  <th class="text-right">Tax</th>
-                  <th class="text-right">Total</th>
+                  <th>{{ __('Name') }}</th>
+                  <th class="text-right">{{ __('Qty') }}</th>
+                  <th class="text-right">{{ __('Rate') }}</th>
+                  <th class="text-right">{{ __('Pre tax') }}</th>
+                  <th class="text-right">{{ __('Tax') }}</th>
+                  <th class="text-right">{{ __('Total') }}</th>
                 </tr>
               </thead>
               <tbody>
@@ -107,7 +107,7 @@
               </tbody>
               <tfoot>
                 <tr class="stores-invoice-detail-total-row">
-                  <th>Total</th>
+                  <th>{{ __('Total') }}</th>
                   <th class="text-right">{{ $totalQtyLabel }}</th>
                   <th></th>
                   <th class="text-right">{{ $storeItemService->formatMoney((float) $viewStoreInvoice->pre_tax, $hotel) }}</th>
@@ -121,20 +121,20 @@
           <div class="stores-invoice-detail-actions">
             @if($viewStoreInvoice->isInvoiced())
               <a href="{{ route('hotel.stores.purchase-orders.invoice-print', $viewStoreInvoice) }}"
-                class="btn btn-stores-outline" target="_blank" rel="noopener">Print</a>
+                class="btn btn-stores-outline" target="_blank" rel="noopener">{{ __('Print') }}</a>
               <button type="submit" formaction="{{ route('hotel.stores.purchase-orders.invoice-email', $viewStoreInvoice) }}"
                 formmethod="POST" class="btn btn-stores-outline"
                 @if(! $viewStoreInvoice->vendor?->email) disabled title="Add vendor email in Settings → Vendor" @endif>
                 Send Email to Vendor
               </button>
             @else
-              <button type="button" class="btn btn-stores-outline" disabled title="Available after invoice is submitted">Print</button>
-              <button type="button" class="btn btn-stores-outline" disabled title="Available after invoice is submitted">Send Email to Vendor</button>
+              <button type="button" class="btn btn-stores-outline" disabled title="{{ __('Available after invoice is submitted') }}">{{ __('Print') }}</button>
+              <button type="button" class="btn btn-stores-outline" disabled title="{{ __('Available after invoice is submitted') }}">{{ __('Send Email to Vendor') }}</button>
             @endif
             @if($storePoPermissions['invoice'])
               <button type="submit" class="btn btn-stores-outline">{{ $isDraft ? 'Submit' : 'Submit' }}</button>
             @endif
-            <a href="{{ $closeUrl }}" class="btn btn-stores-cancel">Cancel</a>
+            <a href="{{ $closeUrl }}" class="btn btn-stores-cancel">{{ __('Cancel') }}</a>
           </div>
         </form>
       </div>

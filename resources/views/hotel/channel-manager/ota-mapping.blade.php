@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'OTA Mapping Setup')
+@section('title', __('OTA Mapping Setup'))
 
 @push('styles')
   <style>
@@ -11,6 +11,10 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 16px;
+    }
+    .ota-mapping-shell {
+      border-top: 0 !important;
+      border-left: 3px solid var(--brand, #940000);
     }
     .ota-mapping-layout {
       display: flex;
@@ -239,20 +243,20 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-random"></i> OTA Mapping Setup</h1>
-      <p>Connect and map your rooms to online travel agencies</p>
+      <h1><i class="fa fa-random"></i> {{ __('OTA Mapping Setup') }}</h1>
+      <p>{{ __('Connect and map your rooms to online travel agencies') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">Dashboard</a></li>
-      <li class="breadcrumb-item"><a href="#">OTA Mapping</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('Dashboard') }}</a></li>
+      <li class="breadcrumb-item"><a href="#">{{ __('OTA Mapping') }}</a></li>
     </ul>
   </div>
 
   <div class="ota-mapping-toolbar">
     <button type="button" class="btn btn-secondary btn-sm" id="otaScrollPrev"><i class="fa fa-chevron-left"></i></button>
     <button type="button" class="btn btn-secondary btn-sm" id="otaScrollNext"><i class="fa fa-chevron-right"></i></button>
-    <button type="button" class="btn btn-secondary btn-sm js-swal-info" data-title="Email Notifications" data-text="Configure OTA mapping email alerts from your account settings.">
+    <button type="button" class="btn btn-secondary btn-sm js-swal-info" data-title="{{ __('Email Notifications') }}" data-text="{{ __('Configure OTA mapping email alerts from your account settings.') }}">
       Email Notifications
     </button>
     <button type="button" class="btn btn-primary btn-sm" id="otaSyncMultipliers">
@@ -260,7 +264,7 @@
     </button>
   </div>
 
-  <div class="tile p-0 overflow-hidden">
+  <div class="tile ota-mapping-shell p-0 overflow-hidden">
     <div class="ota-mapping-layout">
       <aside class="ota-rooms-panel">
         <div class="ota-rooms-panel__head">{{ config('app.name', 'Hotel SaaS') }} Rooms</div>
@@ -280,7 +284,7 @@
                 <div class="ota-room-item__title">{{ $room['name'] }}</div>
                 <div class="ota-room-item__slug">{{ $room['slug'] }}</div>
               </div>
-              <button type="button" class="btn btn-sm btn-light" title="Remove room"><i class="fa fa-minus"></i></button>
+              <button type="button" class="btn btn-sm btn-light" title="{{ __('Remove room') }}"><i class="fa fa-minus"></i></button>
             </div>
             <button type="button" class="ota-room-item__toggle" data-toggle="collapse" data-target="#rateplans-{{ $room['id'] }}">
               View rateplans <i class="fa fa-angle-down"></i>
@@ -297,8 +301,8 @@
       </aside>
 
       <div class="ota-carousel-wrap">
-        <button type="button" class="ota-carousel-nav ota-carousel-nav--prev" id="otaNavPrev" aria-label="Previous"><i class="fa fa-chevron-left"></i></button>
-        <button type="button" class="ota-carousel-nav ota-carousel-nav--next" id="otaNavNext" aria-label="Next"><i class="fa fa-chevron-right"></i></button>
+        <button type="button" class="ota-carousel-nav ota-carousel-nav--prev" id="otaNavPrev" aria-label="{{ __('Previous') }}"><i class="fa fa-chevron-left"></i></button>
+        <button type="button" class="ota-carousel-nav ota-carousel-nav--next" id="otaNavNext" aria-label="{{ __('Next') }}"><i class="fa fa-chevron-right"></i></button>
 
         <div class="ota-carousel" id="otaCarousel">
           @foreach($otas as $ota)
@@ -357,7 +361,7 @@
         syncBtn.addEventListener('click', function () {
           syncBtn.disabled = true;
           var originalHtml = syncBtn.innerHTML;
-          syncBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> Syncing…';
+          syncBtn.innerHTML = '<i class="fa fa-spinner fa-spin"></i> ' + @json(__('Syncing…'));
 
           fetch('{{ route('hotel.channel-manager.ota-mapping.sync-multipliers') }}', {
             method: 'POST',
@@ -398,7 +402,7 @@
             return;
           }
           var area = card.querySelector('.js-ota-fetch-area');
-          area.innerHTML = '<i class="fa fa-spinner fa-spin"></i><div class="mt-2">Fetching from Channel Manager…</div>';
+          area.innerHTML = '<i class="fa fa-spinner fa-spin"></i><div class="mt-2">{{ __('Fetching from Channel Manager…') }}</div>';
           btn.disabled = true;
 
           fetch('{{ route('hotel.channel-manager.ota-mapping.fetch-property') }}', {
@@ -414,7 +418,7 @@
             .then(function (result) {
               btn.disabled = false;
               if (!result.ok || !result.data.success) {
-                area.innerHTML = '<i class="fa fa-times-circle text-danger"></i><div class="mt-2">' + (result.data.message || 'Fetch failed.') + '</div>';
+                area.innerHTML = '<i class="fa fa-times-circle text-danger"></i><div class="mt-2">' + (result.data.message || @json(__('Fetch failed.'))) + '</div>';
                 return;
               }
               var p = result.data.property || {};
@@ -435,7 +439,7 @@
             })
             .catch(function () {
               btn.disabled = false;
-              area.innerHTML = '<i class="fa fa-times-circle text-danger"></i><div class="mt-2">Could not reach Channel Manager.</div>';
+              area.innerHTML = '<i class="fa fa-times-circle text-danger"></i><div class="mt-2">{{ __('Could not reach Channel Manager.') }}</div>';
             });
         });
       });

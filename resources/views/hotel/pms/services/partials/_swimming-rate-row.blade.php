@@ -12,7 +12,7 @@
       <input type="hidden" data-field="id" name="rates[{{ $idx }}][id]" value="{{ $rate->id }}">
     @endif
     <select class="form-control form-control-sm" data-field="category_id" name="rates[{{ $idx }}][category_id]" required>
-      <option value="">Pass type…</option>
+      <option value="">{{ __('Pass type…') }}</option>
       @foreach($categories as $cat)
         <option value="{{ $cat->id }}"
           {{ $rate && (int) $rate->hotel_pms_service_category_id === (int) $cat->id ? 'selected' : '' }}>
@@ -37,7 +37,7 @@
   </td>
   <td>
     <input type="text" class="form-control form-control-sm" data-field="label" name="rates[{{ $idx }}][label]"
-      maxlength="120" value="{{ $rate?->label ?? '' }}" placeholder="Optional display name">
+      maxlength="120" value="{{ $rate?->label ?? '' }}" placeholder="{{ __('Optional display name') }}">
   </td>
   <td>
     <select class="form-control form-control-sm js-sv-swim-row-currency" data-field="currency" name="rates[{{ $idx }}][currency]">
@@ -55,7 +55,7 @@
       {{ ! $rate || $rate->is_active ? 'checked' : '' }}>
   </td>
   <td>
-    <button type="button" class="btn btn-sm btn-outline-danger js-sv-swim-remove-rate" title="Remove">
+    <button type="button" class="btn btn-sm btn-outline-danger js-sv-swim-remove-rate" title="{{ __('Remove') }}">
       <i class="fa fa-trash"></i>
     </button>
   </td>

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Create PO')
+@section('title', __('Create PO'))
 
 @push('styles')
   <style>
@@ -39,27 +39,27 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-calculator"></i> Accounts <small class="text-muted">Create PO</small></h1>
+      <h1><i class="fa fa-calculator"></i>{{ __('Accounts') }}<small class="text-muted">{{ __('Create PO') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><a href="{{ route('hotel.accounts.index', ['tab' => 'payables']) }}">Accounts</a></li>
-      <li class="breadcrumb-item">Create PO</li>
+      <li class="breadcrumb-item">{{ __('Create PO') }}</li>
     </ul>
   </div>
 
   <div class="row">
     <div class="col-md-12">
       <div class="tile po-page">
-        <h3 class="po-title">Create PO</h3>
+        <h3 class="po-title">{{ __('Create PO') }}</h3>
 
         <form method="POST" action="{{ route('hotel.accounts.purchase-orders.store') }}" enctype="multipart/form-data" id="poForm">
           @csrf
 
           <div class="row mb-4">
             <div class="col-md-4">
-              <label class="control-label">Vendor</label>
+              <label class="control-label">{{ __('Vendor') }}</label>
               <select class="form-control select2-vendor" name="hotel_vendor_id" required>
-                <option value="">Select vendor</option>
+                <option value="">{{ __('Select vendor') }}</option>
                 @foreach($vendors as $vendor)
                   <option value="{{ $vendor->id }}">{{ $vendor->name }}</option>
                 @endforeach
@@ -69,39 +69,39 @@
               @endif
             </div>
             <div class="col-md-4">
-              <label class="control-label">Image</label>
+              <label class="control-label">{{ __('Image') }}</label>
               <input class="form-control" type="file" name="image" accept=".jpg,.jpeg,.png,.pdf">
             </div>
           </div>
 
           <div class="po-entry-row">
             <div>
-              <label>Select Item</label>
-              <input type="text" class="form-control js-po-name" placeholder="Item name">
+              <label>{{ __('Select Item') }}</label>
+              <input type="text" class="form-control js-po-name" placeholder="{{ __('Item name') }}">
             </div>
             <div>
-              <label>Quantity</label>
+              <label>{{ __('Quantity') }}</label>
               <input type="number" step="0.01" min="0" class="form-control js-po-qty" value="0">
             </div>
             <div>
-              <label>Rate</label>
+              <label>{{ __('Rate') }}</label>
               <input type="number" step="0.01" min="0" class="form-control js-po-rate" value="">
             </div>
             <div>
-              <label>Pre tax</label>
+              <label>{{ __('Pre tax') }}</label>
               <input type="text" class="form-control po-calc js-po-pretax" readonly value="0.00">
             </div>
             <div>
-              <label>Tax</label>
+              <label>{{ __('Tax') }}</label>
               <input type="number" step="0.01" min="0" class="form-control js-po-tax" value="0">
             </div>
             <div>
-              <label>Total</label>
+              <label>{{ __('Total') }}</label>
               <input type="text" class="form-control po-calc js-po-total" readonly value="0.00">
             </div>
             <div>
               <label>&nbsp;</label>
-              <button type="button" class="btn btn-outline-primary btn-block js-po-add">Add item</button>
+              <button type="button" class="btn btn-outline-primary btn-block js-po-add">{{ __('Add item') }}</button>
             </div>
           </div>
 
@@ -109,19 +109,19 @@
             <table class="table table-bordered po-table mb-0">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Qty</th>
-                  <th>Rate</th>
-                  <th>Pre tax</th>
-                  <th>Tax</th>
-                  <th>Total</th>
+                  <th>{{ __('Name') }}</th>
+                  <th>{{ __('Qty') }}</th>
+                  <th>{{ __('Rate') }}</th>
+                  <th>{{ __('Pre tax') }}</th>
+                  <th>{{ __('Tax') }}</th>
+                  <th>{{ __('Total') }}</th>
                   <th></th>
                 </tr>
               </thead>
               <tbody id="poItemsBody"></tbody>
               <tfoot>
                 <tr>
-                  <td>Total</td>
+                  <td>{{ __('Total') }}</td>
                   <td id="poSumQty">0</td>
                   <td></td>
                   <td id="poSumPreTax">0.00</td>
@@ -135,7 +135,7 @@
 
           <div class="text-right mt-4">
             <a href="{{ route('hotel.accounts.index', ['tab' => 'payables']) }}" class="btn btn-outline-danger">Cancel</a>
-            <button type="submit" class="btn btn-po" id="poSubmit" disabled>Submit</button>
+            <button type="submit" class="btn btn-po" id="poSubmit" disabled>{{ __('Submit') }}</button>
           </div>
         </form>
       </div>

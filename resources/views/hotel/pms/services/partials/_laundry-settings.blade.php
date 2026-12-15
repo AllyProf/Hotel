@@ -12,18 +12,18 @@
   <div class="row align-items-end">
     <div class="col-md-3">
       <div class="form-group mb-3">
-        <label class="control-label">Turnaround</label>
+        <label class="control-label">{{ __('Turnaround') }}</label>
         <div class="input-group">
           <input type="number" class="form-control" name="turnaround_hours" min="1" max="168" step="1"
             value="{{ old('turnaround_hours', $laundry['turnaround_hours'] ?? 24) }}">
-          <span class="input-group-text">hrs</span>
+          <span class="input-group-text">{{ __('hrs') }}</span>
         </div>
         @error('turnaround_hours')<div class="text-danger small">{{ $message }}</div>@enderror
       </div>
     </div>
     <div class="col-md-3">
       <div class="form-group mb-3">
-        <label class="control-label">Express surcharge</label>
+        <label class="control-label">{{ __('Express surcharge') }}</label>
         <div class="input-group">
           <input type="number" class="form-control" name="express_surcharge_percent" min="0" max="500" step="1"
             value="{{ old('express_surcharge_percent', $laundry['express_surcharge_percent'] ?? 0) }}">
@@ -34,7 +34,7 @@
     </div>
     <div class="col-md-3">
       <div class="form-group mb-3">
-        <label class="control-label">Free pieces (in-house)</label>
+        <label class="control-label">{{ __('Free pieces (in-house)') }}</label>
         <input type="number" class="form-control" name="complimentary_pieces" min="0" max="99" step="1"
           value="{{ old('complimentary_pieces', $laundry['complimentary_pieces'] ?? 0) }}">
         @error('complimentary_pieces')<div class="text-danger small">{{ $message }}</div>@enderror
@@ -45,13 +45,13 @@
         <label class="animated-checkbox">
           <input type="checkbox" name="require_room_number" value="1"
             {{ old('require_room_number', $laundry['require_room_number'] ?? true) ? 'checked' : '' }}
-            title="Applies when an in-house guest is selected on the laundry desk">
-          <span class="label-text">Require room for in-house guests</span>
+            title="{{ __('Applies when an in-house guest is selected on the laundry desk') }}">
+          <span class="label-text">{{ __('Require room for in-house guests') }}</span>
         </label>
         <label class="animated-checkbox">
           <input type="checkbox" name="post_to_folio" value="1"
             {{ old('post_to_folio', $laundry['post_to_folio'] ?? true) ? 'checked' : '' }}>
-          <span class="label-text">Post to room folio</span>
+          <span class="label-text">{{ __('Post to room folio') }}</span>
         </label>
       </div>
     </div>
@@ -59,7 +59,7 @@
 
   <div class="sv-laundry-items mt-2">
     <div class="d-flex align-items-center justify-content-between mb-2">
-      <label class="control-label mb-0">Garment / item types</label>
+      <label class="control-label mb-0">{{ __('Garment / item types') }}</label>
       <button type="button" class="btn btn-sm btn-light border js-sv-laundry-add-row">
         <i class="fa fa-plus"></i> Add item
       </button>
@@ -69,7 +69,7 @@
         <thead>
           <tr>
             <th style="width:48px;">#</th>
-            <th>Item name</th>
+            <th>{{ __('Item name') }}</th>
             <th style="width:56px;"></th>
           </tr>
         </thead>
@@ -79,10 +79,10 @@
               <td class="js-sv-laundry-index">{{ $index + 1 }}</td>
               <td>
                 <input type="text" class="form-control form-control-sm" name="laundry_items[{{ $index }}][name]"
-                  maxlength="120" value="{{ $item['name'] ?? '' }}" placeholder="e.g. Shirt">
+                  maxlength="120" value="{{ $item['name'] ?? '' }}" placeholder="{{ __('e.g. Shirt') }}">
               </td>
               <td>
-                <button type="button" class="btn btn-sm btn-outline-danger js-sv-laundry-remove-row" title="Remove">
+                <button type="button" class="btn btn-sm btn-outline-danger js-sv-laundry-remove-row" title="{{ __('Remove') }}">
                   <i class="fa fa-trash"></i>
                 </button>
               </td>
@@ -102,10 +102,10 @@
   <tr class="js-sv-laundry-row">
     <td class="js-sv-laundry-index"></td>
     <td>
-      <input type="text" class="form-control form-control-sm js-sv-laundry-name-input" maxlength="120" placeholder="e.g. Shirt">
+      <input type="text" class="form-control form-control-sm js-sv-laundry-name-input" maxlength="120" placeholder="{{ __('e.g. Shirt') }}">
     </td>
     <td>
-      <button type="button" class="btn btn-sm btn-outline-danger js-sv-laundry-remove-row" title="Remove">
+      <button type="button" class="btn btn-sm btn-outline-danger js-sv-laundry-remove-row" title="{{ __('Remove') }}">
         <i class="fa fa-trash"></i>
       </button>
     </td>

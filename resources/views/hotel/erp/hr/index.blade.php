@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'HR')
+@section('title', __($ui['title'] ?? 'HR'))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
@@ -28,31 +28,31 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-id-badge"></i> ERP <small class="text-muted">{{ $ui['title'] ?? 'HR' }}</small></h1>
+      <h1><i class="fa fa-id-badge"></i>{{ __('ERP') }}<small class="text-muted">{{ __($ui['title'] ?? 'HR') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'HR' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __($ui['title'] ?? 'HR') }}</li>
     </ul>
   </div>
 
   <div class="row">
     <div class="col-md-12">
       <div class="tile hr-page">
-        <h3 class="hr-title">{{ $ui['title'] ?? 'HR' }}</h3>
+        <h3 class="hr-title">{{ __($ui['title'] ?? 'HR') }}</h3>
 
         <div class="hr-stat-row">
           <div class="hr-stat">
-            <div class="hr-stat__label">Active staff</div>
+            <div class="hr-stat__label">{{ __('Active staff') }}</div>
             <div class="hr-stat__value">{{ $stats['active'] ?? 0 }}</div>
           </div>
           <div class="hr-stat">
-            <div class="hr-stat__label">Inactive</div>
+            <div class="hr-stat__label">{{ __('Inactive') }}</div>
             <div class="hr-stat__value">{{ $stats['inactive'] ?? 0 }}</div>
           </div>
           <div class="hr-stat">
-            <div class="hr-stat__label">Departments</div>
+            <div class="hr-stat__label">{{ __('Departments') }}</div>
             <div class="hr-stat__value">{{ $stats['departments'] ?? 0 }}</div>
           </div>
         </div>
@@ -68,7 +68,7 @@
           @foreach($ui['tabs'] ?? [] as $key => $label)
             <li class="nav-item">
               <a class="nav-link {{ $filters['tab'] === $key ? 'active' : '' }}"
-                href="{{ route('hotel.hr.index', array_merge(request()->except('page'), ['tab' => $key])) }}">{{ $label }}</a>
+                href="{{ route('hotel.hr.index', array_merge(request()->except('page'), ['tab' => $key])) }}">{{ __($label) }}</a>
             </li>
           @endforeach
         </ul>
@@ -79,6 +79,8 @@
           @include('hotel.erp.hr.partials.departments')
         @elseif($filters['tab'] === 'roles')
           @include('hotel.erp.hr.partials.roles')
+        @elseif($filters['tab'] === 'leave')
+          @include('hotel.erp.hr.partials.leave')
         @else
           @include('hotel.erp.hr.partials.attendance')
         @endif

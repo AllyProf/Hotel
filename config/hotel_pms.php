@@ -137,6 +137,8 @@ return [
         'title' => 'Front Desk Check-in',
         'tabs' => [
             'arrivals' => 'Arrivals',
+            'checked_in' => 'Checked In',
+            'in_house' => 'In House',
         ],
         'columns' => [
             ['key' => 'booking_id', 'label' => 'Booking ID'],
@@ -322,7 +324,7 @@ return [
                     ['key' => 'arrival_report', 'label' => 'Arrival Report', 'implemented' => true],
                     ['key' => 'departure_report', 'label' => 'Departure Report', 'implemented' => true],
                     ['key' => 'room_status_report', 'label' => 'Room Status Report', 'implemented' => true],
-                    ['key' => 'night_audit_report', 'label' => 'Night Audit Report', 'implemented' => false],
+                    ['key' => 'night_audit_report', 'label' => 'Night Audit Report', 'implemented' => true],
                     ['key' => 'police_enquiry_report', 'label' => 'Police Enquiry Report', 'implemented' => true],
                     ['key' => 'complimentary_rooms', 'label' => 'Complimentary Rooms', 'implemented' => false],
                     ['key' => 'out_of_order_room_report', 'label' => 'Out of Order Room Report', 'implemented' => true],

@@ -18,35 +18,35 @@
   @method('PUT')
   <input type="hidden" name="tab" value="bar">
 
-  <h4 class="settings-section-title">Bar purchase lists</h4>
-  <p class="text-muted">When a department sends a purchase list (Bar, HK, Laundry, Reception, etc.), <strong>recipients below — typically the store manager / stores team</strong> — get an email with a link to review the list and submit a budget. The sending department tracks status under <strong>Purchase lists</strong>. The store team can still create buying directly under <strong>ERP → Stores → Purchase Orders</strong>.</p>
+  <h4 class="settings-section-title">{{ __('Bar purchase lists') }}</h4>
+  <p class="text-muted">{{ __('When a department sends a purchase list (Bar, HK, Laundry, Reception, etc.),') }} <strong>{{ __('recipients below — typically the store manager / stores team') }}</strong> {{ __('— get an email with a link to review the list and submit a budget. The sending department tracks status under') }} <strong>{{ __('Purchase lists') }}</strong>{{ __('. The store team can still create buying directly under') }} <strong>{{ __('ERP → Stores → Purchase Orders') }}</strong>.</p>
 
   <div class="form-group">
-    <label class="control-label">Budget currency</label>
+    <label class="control-label">{{ __('Budget currency') }}</label>
     @include('partials._currency-select', [
       'name' => 'purchase_list_budget_currency',
       'selected' => old('purchase_list_budget_currency', $pl['budget_currency'] ?? ''),
       'allowEmpty' => true,
       'emptyLabel' => 'Automatic (Prices local currency, then hotel default)',
     ])
-    <p class="text-muted mb-0 mt-2" style="font-size:13px;">Used for procurement totals on purchase lists (e.g. TZS). Not hardcoded — set this if your hotel profile uses USD but stores buy in local currency.</p>
+    <p class="text-muted mb-0 mt-2" style="font-size:13px;">{{ __('Used for procurement totals on purchase lists (e.g. TZS). Not hardcoded — set this if your hotel profile uses USD but stores buy in local currency.') }}</p>
   </div>
 
   <div class="form-group">
-    <label class="control-label">Default Payables vendor (PO on accountant approve)</label>
+    <label class="control-label">{{ __('Default Payables vendor (PO on accountant approve)') }}</label>
     <select class="form-control" name="purchase_list_default_vendor_id">
-      <option value="">Automatic — Market / cash purchases</option>
+      <option value="">{{ __('Automatic — Market / cash purchases') }}</option>
       @foreach($barPayablesVendors as $vendor)
         <option value="{{ $vendor->id }}" @selected($defaultVendorId === (int) $vendor->id)>{{ $vendor->name }}</option>
       @endforeach
     </select>
-    <p class="text-muted mb-0 mt-2" style="font-size:13px;">When a purchase list budget is approved, an open PO is created for this vendor. Add vendors under <strong>ERP → Accounts → Payables</strong>.</p>
+    <p class="text-muted mb-0 mt-2" style="font-size:13px;">{{ __('When a purchase list budget is approved, an open PO is created for this vendor. Add vendors under') }} <strong>{{ __('ERP → Accounts → Payables') }}</strong>.</p>
   </div>
 
   <div class="form-group">
-    <label class="control-label">Accountant approvers (final budget / payment release)</label>
+    <label class="control-label">{{ __('Accountant approvers (final budget / payment release)') }}</label>
     @if($staffUsers->isEmpty())
-      <p class="text-muted mb-0">No staff with email on file.</p>
+      <p class="text-muted mb-0">{{ __('No staff with email on file.') }}</p>
     @else
       <div class="row">
         @foreach($staffUsers as $member)
@@ -59,21 +59,21 @@
           </div>
         @endforeach
       </div>
-      <p class="text-muted mb-0 mt-2" style="font-size:13px;">After procurement submits a budget (any department on the list), these users approve it under <strong>ERP → Accounts → Purchase budgets</strong>. <strong>Hotel admin</strong> can always approve without being listed here.</p>
+      <p class="text-muted mb-0 mt-2" style="font-size:13px;">{{ __('After procurement submits a budget (any department on the list), these users approve it under') }} <strong>{{ __('ERP → Accounts → Purchase budgets') }}</strong>. <strong>{{ __('Hotel admin') }}</strong> {{ __('can always approve without being listed here.') }}</p>
     @endif
   </div>
 
   <div class="form-group">
-    <label class="control-label">Recipient email addresses</label>
+    <label class="control-label">{{ __('Recipient email addresses') }}</label>
     <input class="form-control" name="purchase_list_recipient_emails" value="{{ $emailsText }}"
       placeholder="stores@hotel.com, procurement@hotel.com">
-    <p class="text-muted mb-0 mt-2" style="font-size:13px;">Comma-separated. Typical targets: stores, procurement, or accounts.</p>
+    <p class="text-muted mb-0 mt-2" style="font-size:13px;">{{ __('Comma-separated. Typical targets: stores, procurement, or accounts.') }}</p>
   </div>
 
   <div class="form-group">
-    <label class="control-label">Also notify staff members</label>
+    <label class="control-label">{{ __('Also notify staff members') }}</label>
     @if($staffUsers->isEmpty())
-      <p class="text-muted mb-0">No staff with email on file. Add staff under <strong>My Hotel → Staff</strong>.</p>
+      <p class="text-muted mb-0">{{ __('No staff with email on file. Add staff under') }} <strong>{{ __('My Hotel → Staff') }}</strong>.</p>
     @else
       <div class="row">
         @foreach($staffUsers as $member)
@@ -96,6 +96,6 @@
   </label>
 
   <div class="settings-save-bar">
-    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Bar settings</button>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Bar settings') }}</button>
   </div>
 </form>

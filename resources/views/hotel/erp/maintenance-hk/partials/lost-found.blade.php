@@ -12,17 +12,17 @@
   <table class="table table-hover table-bordered">
     <thead>
       <tr>
-        <th>Ref</th>
-        <th>Photo</th>
-        <th>Item</th>
-        <th>Category</th>
-        <th>Room / location</th>
-        <th>Storage</th>
-        <th>Status</th>
-        <th>Logged</th>
-        <th>By</th>
+        <th>{{ __('Ref') }}</th>
+        <th>{{ __('Photo') }}</th>
+        <th>{{ __('Item') }}</th>
+        <th>{{ __('Category') }}</th>
+        <th>{{ __('Room / location') }}</th>
+        <th>{{ __('Storage') }}</th>
+        <th>{{ __('Status') }}</th>
+        <th>{{ __('Logged') }}</th>
+        <th>{{ __('By') }}</th>
         @if($lfAllowActions)
-          <th>Actions</th>
+          <th>{{ __('Actions') }}</th>
         @endif
       </tr>
     </thead>
@@ -69,7 +69,7 @@
                 {{ $item->claimed_at?->format('d/m/Y H:i') ?? '—' }}
               </div>
             @elseif(! $lfAllowActions && $item->isOpen())
-              <div class="text-muted small mt-1">Reception handles claim</div>
+              <div class="text-muted small mt-1">{{ __('Reception handles claim') }}</div>
             @endif
           </td>
           <td>{{ $item->logged_at?->format('d/m/Y H:i') ?? '—' }}</td>
@@ -81,8 +81,8 @@
                   @csrf
                   <input type="hidden" name="filter" value="{{ $lfFilter }}">
                   <input type="hidden" name="status" value="claimed">
-                  <input type="text" name="claimed_by_name" class="form-control form-control-sm mb-1 js-lf-claimed-by" placeholder="Claimed by (guest name)" maxlength="255">
-                  <textarea name="closure_notes" class="form-control form-control-sm mb-1" rows="2" placeholder="Internal notes (ID checked, staff handover…)" maxlength="2000"></textarea>
+                  <input type="text" name="claimed_by_name" class="form-control form-control-sm mb-1 js-lf-claimed-by" placeholder="{{ __('Claimed by (guest name)') }}" maxlength="255">
+                  <textarea name="closure_notes" class="form-control form-control-sm mb-1" rows="2" placeholder="{{ __('Internal notes (ID checked, staff handover…)') }}" maxlength="2000"></textarea>
                   <button type="submit" class="btn btn-sm btn-success btn-block"
                     data-title="Mark as claimed?"
                     data-text="Confirm {{ $item->reference_no }} — {{ $item->item_name }} is returned to the guest."
@@ -124,7 +124,7 @@
         @endif
       @empty
         <tr>
-          <td colspan="{{ $lfColspan }}" class="text-center text-muted py-4">No found items logged for this view.</td>
+          <td colspan="{{ $lfColspan }}" class="text-center text-muted py-4">{{ __('No found items logged for this view.') }}</td>
         </tr>
       @endforelse
     </tbody>

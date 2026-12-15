@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Conference')
+@section('title', $ui['title'] ?? __('Conference'))
 
 @push('styles')
   @include('hotel.pms.services.partials._card-styles')
@@ -9,11 +9,11 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-users"></i> {{ $ui['title'] ?? 'Conference & Events' }}</h1>
+      <h1><i class="fa fa-users"></i> {{ $ui['title'] ?? __('Conference & Events') }}</h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">Conference</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Conference') }}</li>
     </ul>
   </div>
 
@@ -23,10 +23,10 @@
         @if(session('success'))<div class="alert alert-success mx-3 mt-3 mb-0">{{ session('success') }}</div>@endif
         @if(session('error'))<div class="alert alert-danger mx-3 mt-3 mb-0">{{ session('error') }}</div>@endif
 
-        <div class="d-flex flex-wrap justify-content-between align-items-center p-3 border-bottom" style="border-bottom-color:var(--sv-brand)!important;border-bottom-width:3px!important;">
-          <h3 class="mb-0" style="font-weight:400;">Events desk</h3>
+        <div class="d-flex flex-wrap justify-content-between align-items-center p-3 border-bottom">
+          <h3 class="mb-0" style="font-weight:400;">{{ __('Events desk') }}</h3>
           <div>
-            <a href="{{ route('hotel.services.show', $service) }}" class="btn btn-light border btn-sm mr-1">Manage rates</a>
+            <a href="{{ route('hotel.services.show', $service) }}" class="btn btn-light border btn-sm mr-1">{{ __('Manage rates') }}</a>
             <a href="{{ route('hotel.conference.create') }}" class="btn btn-sv" style="width:auto;padding:8px 18px;"><i class="fa fa-plus"></i> New booking</a>
           </div>
         </div>
@@ -44,13 +44,13 @@
             <table class="table table-bordered table-sm">
               <thead>
                 <tr>
-                  <th>Ref</th>
-                  <th>Event</th>
-                  <th>When</th>
-                  <th>Package</th>
-                  <th>Guest / company</th>
-                  <th>Total</th>
-                  <th>Status</th>
+                  <th>{{ __('Ref') }}</th>
+                  <th>{{ __('Event') }}</th>
+                  <th>{{ __('When') }}</th>
+                  <th>{{ __('Package') }}</th>
+                  <th>{{ __('Guest / company') }}</th>
+                  <th>{{ __('Total') }}</th>
+                  <th>{{ __('Status') }}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -68,7 +68,7 @@
                     <td>{{ $b->formattedTotal($hotel) }}</td>
                     <td>{{ $b->statusLabel() }}</td>
                     <td class="text-nowrap">
-                      <a href="{{ route('hotel.conference.show', $b) }}" class="btn btn-sm btn-light border">View</a>
+                      <a href="{{ route('hotel.conference.show', $b) }}" class="btn btn-sm btn-light border">{{ __('View') }}</a>
                     </td>
                   </tr>
                 @empty

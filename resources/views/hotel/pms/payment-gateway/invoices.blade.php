@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Invoice Report')
+@section('title', $ui['title'] ?? __('Invoice Report'))
 
 @push('styles')
   @include('hotel.pms.payment-gateway.partials._report-styles')
@@ -9,14 +9,14 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-link"></i> {{ $ui['title'] ?? 'Invoice Report' }}</h1>
-      <p>Payment gateway invoices by period</p>
+      <h1><i class="fa fa-link"></i> {{ $ui['title'] ?? __('Invoice Report') }}</h1>
+      <p>{{ __('Payment gateway invoices by period') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.payment-gateway.index') }}">Payment Status</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Invoice Report' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.payment-gateway.index') }}">{{ __('Payment Status') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Invoice Report') }}</li>
     </ul>
   </div>
 
@@ -24,8 +24,8 @@
     <div class="col-md-12">
       <div class="tile pg-page">
         <div class="pg-header">
-          <h3>{{ $ui['title'] ?? 'Invoice Report' }}</h3>
-          <a href="{{ route('hotel.payment-gateway.index') }}" class="btn btn-sm btn-pg">Back</a>
+          <h3>{{ $ui['title'] ?? __('Invoice Report') }}</h3>
+          <a href="{{ route('hotel.payment-gateway.index') }}" class="btn btn-sm btn-pg">{{ __('Back') }}</a>
         </div>
 
         <form method="GET" action="{{ route('hotel.payment-gateway.invoices') }}" id="pgReportForm">
@@ -34,18 +34,18 @@
 
           <div class="pg-toolbar pg-toolbar--report">
             <div class="pg-field pg-field--date">
-              <label for="from_date">Start Date:</label>
+              <label for="from_date">{{ __('Start Date:') }}</label>
               <input type="date" class="form-control" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
             </div>
 
             <div class="pg-field pg-field--date">
-              <label for="to_date">End Date:</label>
+              <label for="to_date">{{ __('End Date:') }}</label>
               <input type="date" class="form-control" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
             </div>
 
             <div class="pg-field">
               <label>&nbsp;</label>
-              <button type="submit" class="btn btn-pg-submit">Submit</button>
+              <button type="submit" class="btn btn-pg-submit">{{ __('Submit') }}</button>
             </div>
           </div>
         </form>
@@ -68,7 +68,7 @@
                   <td>{{ $row['invoice_num'] }}</td>
                   <td>{{ $row['type'] }}</td>
                   <td>
-                    <a href="#" class="pg-link" onclick="return false;">View</a>
+                    <a href="#" class="pg-link" onclick="return false;">{{ __('View') }}</a>
                   </td>
                 </tr>
               @empty

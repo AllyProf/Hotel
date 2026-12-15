@@ -1,6 +1,6 @@
 @extends('layouts.print-document')
 
-@section('title', 'Receive · '.$purchaseList->reference_no)
+@section('title', __('Receive · '.$purchaseList->reference_no))
 
 @push('styles')
   <style>
@@ -11,7 +11,7 @@
 
 @section('toolbar')
   <div class="print-doc-toolbar">
-    <button type="button" class="btn btn-print-primary" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+    <button type="button" class="btn btn-print-primary" onclick="window.print()"><i class="fa fa-print"></i>{{ __('Print') }}</button>
   </div>
 @endsection
 

@@ -28,7 +28,7 @@
   @endif
 
   <div class="form-group">
-    <label class="control-label">Budget currency</label>
+    <label class="control-label">{{ __('Budget currency') }}</label>
     @include('partials._currency-select', [
       'name' => 'purchase_list_budget_currency',
       'selected' => old('purchase_list_budget_currency', $pl['budget_currency'] ?? ''),
@@ -38,9 +38,9 @@
   </div>
 
   <div class="form-group">
-    <label class="control-label">Default Payables vendor (PO on accountant approve)</label>
+    <label class="control-label">{{ __('Default Payables vendor (PO on accountant approve)') }}</label>
     <select class="form-control" name="purchase_list_default_vendor_id">
-      <option value="">Automatic — Market / cash purchases</option>
+      <option value="">{{ __('Automatic — Market / cash purchases') }}</option>
       @foreach($payablesVendors as $vendor)
         <option value="{{ $vendor->id }}" @selected($defaultVendorId === (int) $vendor->id)>{{ $vendor->name }}</option>
       @endforeach
@@ -48,9 +48,9 @@
   </div>
 
   <div class="form-group">
-    <label class="control-label">Accountant approvers</label>
+    <label class="control-label">{{ __('Accountant approvers') }}</label>
     @if($staffUsers->isEmpty())
-      <p class="text-muted mb-0">No staff with email on file.</p>
+      <p class="text-muted mb-0">{{ __('No staff with email on file.') }}</p>
     @else
       <div class="row">
         @foreach($staffUsers as $member)
@@ -67,16 +67,16 @@
   </div>
 
   <div class="form-group">
-    <label class="control-label">Store / procurement recipients (email)</label>
+    <label class="control-label">{{ __('Store / procurement recipients (email)') }}</label>
     <input class="form-control" name="purchase_list_recipient_emails" value="{{ $emailsText }}"
       placeholder="stores@hotel.com, procurement@hotel.com">
     <p class="text-muted mb-0 mt-2" style="font-size:13px;">Department lists from {{ $moduleLabel }} are sent here for review and budgeting (usually the store manager).</p>
   </div>
 
   <div class="form-group">
-    <label class="control-label">Also notify staff members</label>
+    <label class="control-label">{{ __('Also notify staff members') }}</label>
     @if($staffUsers->isEmpty())
-      <p class="text-muted mb-0">No staff with email on file.</p>
+      <p class="text-muted mb-0">{{ __('No staff with email on file.') }}</p>
     @else
       <div class="row">
         @foreach($staffUsers as $member)
@@ -99,6 +99,6 @@
   </label>
 
   <div class="settings-save-bar">
-    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save</button>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save') }}</button>
   </div>
 </form>

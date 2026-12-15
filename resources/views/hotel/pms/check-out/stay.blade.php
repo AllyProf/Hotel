@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Stay — '.$summary['guest'])
+@section('title', __('Stay').' — '.$summary['guest'])
 
 @push('styles')
   <style>:root { --co-brand: #940000; --co-brand-dark: #7a0000; --co-brand-soft: rgba(148, 0, 0, 0.08); }</style>
@@ -11,11 +11,11 @@
   <div class="app-title">
     <div>
       <h1><i class="fa fa-address-card-o"></i> Guest stay</h1>
-      <p>Folio and activity for in-house / departing guests</p>
+      <p>{{ __('Folio and activity for in-house / departing guests') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item"><a href="{{ $backUrl }}">Check-out</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item"><a href="{{ $backUrl }}">{{ __('Check-out') }}</a></li>
       <li class="breadcrumb-item">{{ $summary['booking_id'] ?? 'Stay' }}</li>
     </ul>
   </div>

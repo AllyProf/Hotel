@@ -83,7 +83,7 @@
       }
 
       function loadCities(countryCode, selectedCity) {
-        $city.empty().append('<option value="">Select city</option>');
+        $city.empty().append('<option value="">{{ __('Select city') }}</option>');
         if (!countryCode) {
           $city.trigger('change');
           return;

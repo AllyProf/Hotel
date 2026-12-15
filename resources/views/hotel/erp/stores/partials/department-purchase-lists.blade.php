@@ -30,17 +30,15 @@
 @endphp
 
 @if(! ($canAccessStoresDepartmentLists ?? false))
-  <div class="alert alert-info mx-3 mt-3">
-    Lists from Bar, HK, Laundry, and Reception appear here for the <strong>stores team</strong>.
-    Assign the <strong>View stores &amp; purchase orders</strong> permission under Hotel → Roles.
+  <div class="alert alert-info mx-3 mt-3">{{ __('Lists from Bar, HK, Laundry, and Reception appear here for the') }}<strong>{{ __('stores team') }}</strong>.
+    Assign the <strong>{{ __('View stores &amp; purchase orders') }}</strong> permission under Hotel → Roles.
   </div>
 @else
   <div class="d-flex flex-wrap align-items-center justify-content-between px-3 pt-3 pb-2 gap-2">
     <div class="dropdown stores-dept-pl-batch-dropdown">
       <button class="btn btn-primary btn-sm dropdown-toggle" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"
         @disabled($quickSubmitTotal === 0) title="{{ $quickSubmitTotal === 0 ? 'Enter unit costs on lists first' : '' }}">
-        <i class="fa fa-paper-plane"></i> Submit to Accounts
-      </button>
+        <i class="fa fa-paper-plane"></i>{{ __('Submit to Accounts') }}</button>
       <div class="dropdown-menu">
         <form method="POST" action="{{ route('hotel.stores.department-purchase-lists.batch-submit') }}" class="js-swal-confirm stores-dept-pl-dropdown-form"
           data-title="Submit all ready lists?"
@@ -68,8 +66,7 @@
     </div>
     <div class="d-flex flex-wrap align-items-center gap-2">
       <a href="{{ route('hotel.roles.index') }}" class="btn btn-light btn-sm stores-po-access-link">
-        <i class="fa fa-lock"></i> PO access (roles)
-      </a>
+        <i class="fa fa-lock"></i>{{ __('PO access (roles)') }}</a>
       @if($storePoPermissions['create'] ?? false)
         <button type="button" class="btn btn-stores-po-create" data-toggle="modal" data-target="#storesCreatePoModal"
           @if($poVendors->isEmpty()) disabled title="Add vendors under Settings → Vendor first" @endif>
@@ -88,9 +85,9 @@
       <div class="form-row align-items-end">
         @if($workflows->count() > 1)
           <div class="form-group col-md-3 mb-2 mb-md-0">
-            <label class="control-label small mb-1">Module</label>
+            <label class="control-label small mb-1">{{ __('Module') }}</label>
             <select class="form-control form-control-sm" name="pl_workflow" onchange="this.form.submit()">
-              <option value="">All modules</option>
+              <option value="">{{ __('All modules') }}</option>
               @foreach($workflows as $wfKey => $wfLabel)
                 <option value="{{ $wfKey }}" @selected($plWorkflow === $wfKey)>{{ $wfLabel }}</option>
               @endforeach
@@ -99,9 +96,9 @@
         @endif
         @if($plDepartments->count() > 1)
           <div class="form-group col-md-3 mb-0">
-            <label class="control-label small mb-1">Requesting department</label>
+            <label class="control-label small mb-1">{{ __('Requesting department') }}</label>
             <select class="form-control form-control-sm" name="pl_department" onchange="this.form.submit()">
-              <option value="">All departments</option>
+              <option value="">{{ __('All departments') }}</option>
               @foreach($plDepartments as $department)
                 <option value="{{ $department->id }}" @selected($plDeptId === (int) $department->id)>{{ $department->name }}</option>
               @endforeach
@@ -121,14 +118,14 @@
     <table class="table table-hover table-bordered mb-0 stores-po-list-table">
       <thead>
         <tr>
-          <th>Reference</th>
-          <th>Created by</th>
-          <th>Department</th>
-          <th>Sent</th>
-          <th>Qty</th>
-          <th>Price status</th>
-          <th>Store review</th>
-          <th>Accounts</th>
+          <th>{{ __('Reference') }}</th>
+          <th>{{ __('Created by') }}</th>
+          <th>{{ __('Department') }}</th>
+          <th>{{ __('Sent') }}</th>
+          <th>{{ __('Qty') }}</th>
+          <th>{{ __('Price status') }}</th>
+          <th>{{ __('Store review') }}</th>
+          <th>{{ __('Accounts') }}</th>
           <th style="width:52px"></th>
         </tr>
       </thead>
@@ -157,26 +154,26 @@
               </td>
               <td>
                 @if($priceStatus === 'Submitted')
-                  <span class="badge badge-secondary">Submitted</span>
+                  <span class="badge badge-secondary">{{ __('Submitted') }}</span>
                 @elseif($priceStatus === 'Edited')
-                  <span class="badge badge-success">Edited</span>
+                  <span class="badge badge-success">{{ __('Edited') }}</span>
                 @elseif(str_starts_with($priceStatus, 'Partial'))
                   <span class="badge badge-warning">{{ $priceStatus }}</span>
                 @else
-                  <span class="badge badge-light border text-muted">Not edited</span>
+                  <span class="badge badge-light border text-muted">{{ __('Not edited') }}</span>
                 @endif
               </td>
               <td>
                 @if($list->isAwaitingPayablesPaymentForMarket())
-                  <span class="badge badge-warning">Awaiting payment</span>
+                  <span class="badge badge-warning">{{ __('Awaiting payment') }}</span>
                 @elseif($list->canStoreMarketReceive())
-                  <span class="badge badge-success">Ready for market</span>
+                  <span class="badge badge-success">{{ __('Ready for market') }}</span>
                 @elseif($list->isMarketPendingPurchase())
-                  <span class="badge badge-warning">Awaiting payment</span>
+                  <span class="badge badge-warning">{{ __('Awaiting payment') }}</span>
                 @elseif($list->isAccountingRejected())
-                  <span class="badge badge-danger">Revise budget</span>
+                  <span class="badge badge-danger">{{ __('Revise budget') }}</span>
                 @elseif($list->recipient_status === \App\Models\HotelBarPurchaseList::RECIPIENT_BUDGET_PREPARED)
-                  <span class="badge badge-success">Budget submitted</span>
+                  <span class="badge badge-success">{{ __('Budget submitted') }}</span>
                 @elseif($list->recipient_status === \App\Models\HotelBarPurchaseList::RECIPIENT_IN_PROGRESS)
                   <span class="badge badge-info">{{ $list->recipientStatusLabel() }}</span>
                 @else
@@ -185,9 +182,9 @@
               </td>
               <td>
                 @if($list->recipient_status !== \App\Models\HotelBarPurchaseList::RECIPIENT_BUDGET_PREPARED)
-                  <span class="text-muted small">After store</span>
+                  <span class="text-muted small">{{ __('After store') }}</span>
                 @elseif($list->isAwaitingPayablesPaymentForMarket())
-                  <span class="badge badge-warning">Pay in Accounts</span>
+                  <span class="badge badge-warning">{{ __('Pay in Accounts') }}</span>
                   @if($list->purchaseOrder)
                     <a href="{{ route('hotel.accounts.index', ['tab' => 'payables', 'search' => $list->purchaseOrder->po_number]) }}" class="small d-block">Open Payables</a>
                   @endif
@@ -201,24 +198,24 @@
               </td>
               <td class="text-center stores-dept-pl-actions-cell">
                 <div class="dropdown stores-dept-pl-row-dropdown">
-                  <button class="btn btn-sm stores-icon-btn text-secondary" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Actions">
+                  <button class="btn btn-sm stores-icon-btn text-secondary" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="{{ __('Actions') }}">
                     <i class="fa fa-ellipsis-v"></i>
                   </button>
                   <div class="dropdown-menu dropdown-menu-right stores-dept-pl-dropdown-menu">
                     <button type="button" class="dropdown-item" data-toggle="modal" data-target="#storeDeptPlView{{ $list->id }}">View</button>
                     @if($list->canStoreMarketReceive())
-                      <a class="dropdown-item" href="{{ $procRoute('purchase-lists.print', $list) }}" target="_blank" rel="noopener">Print list</a>
-                      <a class="dropdown-item font-weight-bold text-success" href="{{ $procRoute('purchase-lists.market.form', $list) }}">Market receive</a>
+                      <a class="dropdown-item" href="{{ $procRoute('purchase-lists.print', $list) }}" target="_blank" rel="noopener">{{ __('Print list') }}</a>
+                      <a class="dropdown-item font-weight-bold text-success" href="{{ $procRoute('purchase-lists.market.form', $list) }}">{{ __('Market receive') }}</a>
                     @elseif($list->isAwaitingPayablesPaymentForMarket())
-                      <a class="dropdown-item" href="{{ $procRoute('purchase-lists.print', $list) }}" target="_blank" rel="noopener">Print list</a>
-                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">Pay {{ $list->purchaseOrder?->po_number ?? 'the PO' }} in <strong>Accounts → Payables</strong> to unlock market receive.</p>
+                      <a class="dropdown-item" href="{{ $procRoute('purchase-lists.print', $list) }}" target="_blank" rel="noopener">{{ __('Print list') }}</a>
+                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">Pay {{ $list->purchaseOrder?->po_number ?? 'the PO' }} in <strong>Accounts → Payables</strong>{{ __('to unlock market receive.') }}</p>
                     @elseif($list->isMarketStockPending())
-                      <a class="dropdown-item font-weight-bold text-success" href="{{ $procRoute('purchase-lists.market-stock-receive.form', $list) }}">Receive stock</a>
+                      <a class="dropdown-item font-weight-bold text-success" href="{{ $procRoute('purchase-lists.market-stock-receive.form', $list) }}">{{ __('Receive stock') }}</a>
                     @endif
                     @if($canEdit)
-                      <a class="dropdown-item" href="{{ $respondUrl }}">Edit &amp; add items</a>
+                      <a class="dropdown-item" href="{{ $respondUrl }}">{{ __('Edit &amp; add items') }}</a>
                       <button type="button" class="dropdown-item js-store-pl-return"
-                        data-action="{{ route('hotel.stores.department-purchase-lists.return', $list) }}">Return to department</button>
+                        data-action="{{ route('hotel.stores.department-purchase-lists.return', $list) }}">{{ __('Return to department') }}</button>
                     @endif
                     @if($canQuickSubmit)
                       <form method="POST" action="{{ route('hotel.stores.department-purchase-lists.submit-to-accounts', $list) }}" class="js-swal-confirm stores-dept-pl-dropdown-form"
@@ -226,11 +223,11 @@
                         data-text="Send {{ $list->reference_no }} to the accountant queue."
                         data-confirm="Submit">
                         @csrf
-                        <button type="submit" class="dropdown-item text-primary font-weight-bold">Submit to Accounts</button>
+                        <button type="submit" class="dropdown-item text-primary font-weight-bold">{{ __('Submit to Accounts') }}</button>
                       </form>
                     @elseif($canEdit)
                       <div class="dropdown-divider"></div>
-                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">Enter all unit costs under <strong>Edit &amp; add items</strong>, then submit to Accounts.</p>
+                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">{{ __('Enter all unit costs under') }}<strong>{{ __('Edit &amp; add items') }}</strong>, then submit to Accounts.</p>
                     @endif
                   </div>
                 </div>
@@ -256,13 +253,13 @@
               </td>
               <td>
                 @if($poPriceStatus === 'Submitted')
-                  <span class="badge badge-secondary">Submitted</span>
+                  <span class="badge badge-secondary">{{ __('Submitted') }}</span>
                 @elseif($poPriceStatus === 'Edited')
-                  <span class="badge badge-success">Edited</span>
+                  <span class="badge badge-success">{{ __('Edited') }}</span>
                 @elseif(str_starts_with($poPriceStatus, 'Partial'))
                   <span class="badge badge-warning">{{ $poPriceStatus }}</span>
                 @elseif($poPriceStatus === 'Not edited')
-                  <span class="badge badge-light border text-muted">Not edited</span>
+                  <span class="badge badge-light border text-muted">{{ __('Not edited') }}</span>
                 @else
                   <span class="text-muted small">{{ $poPriceStatus }}</span>
                 @endif
@@ -273,9 +270,9 @@
                 @elseif($po->accounts_status === \App\Models\HotelPurchaseOrder::ACCOUNTS_PENDING)
                   <span class="badge badge-success">{{ $po->storeDeskReviewLabel() }}</span>
                 @elseif($po->accounts_status === \App\Models\HotelPurchaseOrder::ACCOUNTS_APPROVED && ! $po->goods_received && ! $po->isPaid())
-                  <span class="badge badge-warning">Awaiting payment</span>
+                  <span class="badge badge-warning">{{ __('Awaiting payment') }}</span>
                 @elseif($po->accounts_status === \App\Models\HotelPurchaseOrder::ACCOUNTS_APPROVED && ! $po->goods_received && $po->isPaid())
-                  <span class="badge badge-success">Ready to receive</span>
+                  <span class="badge badge-success">{{ __('Ready to receive') }}</span>
                 @elseif($po->accounts_status === \App\Models\HotelPurchaseOrder::ACCOUNTS_APPROVED)
                   <span class="badge badge-success">{{ $po->storeDeskReviewLabel() }}</span>
                 @elseif($po->canSubmitStoreDeskToAccounts())
@@ -305,13 +302,13 @@
               </td>
               <td class="text-center stores-dept-pl-actions-cell">
                 <div class="dropdown stores-dept-pl-row-dropdown">
-                  <button class="btn btn-sm stores-icon-btn text-secondary" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="Actions">
+                  <button class="btn btn-sm stores-icon-btn text-secondary" type="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" title="{{ __('Actions') }}">
                     <i class="fa fa-ellipsis-v"></i>
                   </button>
                   <div class="dropdown-menu dropdown-menu-right stores-dept-pl-dropdown-menu">
                     <button type="button" class="dropdown-item" data-toggle="modal" data-target="#storePoQueueView{{ $po->id }}">View</button>
                     @if($po->canPrintStoreDeskPurchaseList())
-                      <a class="dropdown-item" href="{{ route('hotel.stores.purchase-orders.print', $po) }}" target="_blank" rel="noopener">Print list</a>
+                      <a class="dropdown-item" href="{{ route('hotel.stores.purchase-orders.print', $po) }}" target="_blank" rel="noopener">{{ __('Print list') }}</a>
                     @endif
                     @if(($storePoPermissions['edit'] ?? false) && $po->canStoreDeskEditBuyingPrices())
                       <button type="button" class="dropdown-item js-stores-po-edit" data-id="{{ $po->id }}">Edit buying prices</button>
@@ -322,25 +319,25 @@
                         data-text="Send {{ $po->po_number }} with buying prices to the accountant queue."
                         data-confirm="Submit">
                         @csrf
-                        <button type="submit" class="dropdown-item text-primary font-weight-bold">Submit to Accounts</button>
+                        <button type="submit" class="dropdown-item text-primary font-weight-bold">{{ __('Submit to Accounts') }}</button>
                       </form>
                     @elseif($po->canStoreDeskEditBuyingPrices())
-                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">Enter a <strong>buying price</strong> on every line under Edit, then submit to Accounts.</p>
+                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">{{ __('Enter a') }}<strong>{{ __('buying price') }}</strong>{{ __('on every line under Edit, then submit to Accounts.') }}</p>
                     @endif
                     @if(($storePoPermissions['invoice'] ?? false) && $po->canReceiveStoreDeskGoods())
                       <a class="dropdown-item font-weight-bold text-success"
-                        href="{{ route('hotel.stores.purchase-orders.receive', $po) }}">Receive goods</a>
+                        href="{{ route('hotel.stores.purchase-orders.receive', $po) }}">{{ __('Receive goods') }}</a>
                     @elseif(($storePoPermissions['invoice'] ?? false)
                       && $po->accounts_status === \App\Models\HotelPurchaseOrder::ACCOUNTS_APPROVED
                       && ! $po->goods_received
                       && ! $po->isPaid())
-                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">Pay {{ $po->po_number }} in <strong>Accounts → Payables</strong> to unlock receive.</p>
+                      <p class="dropdown-item-text stores-dept-pl-dropdown-hint mb-0">Pay {{ $po->po_number }} in <strong>Accounts → Payables</strong>{{ __('to unlock receive.') }}</p>
                     @endif
                     @if(($storePoPermissions['delete'] ?? false) && ! $po->isPaid() && $po->canStoreDeskEditBuyingPrices())
                       <form method="POST" action="{{ route('hotel.stores.purchase-orders.destroy', $po) }}" class="js-swal-delete stores-dept-pl-dropdown-form">
                         @csrf
                         @method('DELETE')
-                        <button type="submit" class="dropdown-item text-danger">Delete</button>
+                        <button type="submit" class="dropdown-item text-danger">{{ __('Delete') }}</button>
                       </form>
                     @endif
                   </div>
@@ -350,9 +347,7 @@
           @endif
         @empty
           <tr>
-            <td colspan="9" class="text-center text-muted py-4">
-              No department lists or store POs yet. Use <strong>Create PO</strong> or wait for a department to send a list.
-            </td>
+            <td colspan="9" class="text-center text-muted py-4">{{ __('No department lists or store POs yet. Use') }}<strong>{{ __('Create PO') }}</strong>{{ __('or wait for a department to send a list.') }}</td>
           </tr>
         @endforelse
       </tbody>
@@ -366,18 +361,18 @@
       <form method="POST" id="storePlReturnForm" class="modal-content">
         @csrf
         <div class="modal-header">
-          <h5 class="modal-title">Return to department</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+          <h5 class="modal-title">{{ __('Return to department') }}</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
         </div>
         <div class="modal-body">
           <div class="form-group mb-0">
-            <label class="control-label">Message to department <span class="text-danger">*</span></label>
-            <textarea class="form-control" name="return_notes" rows="4" maxlength="2000" required placeholder="What should they change or add?"></textarea>
+            <label class="control-label">{{ __('Message to department') }}<span class="text-danger">*</span></label>
+            <textarea class="form-control" name="return_notes" rows="4" maxlength="2000" required placeholder="{{ __('What should they change or add?') }}"></textarea>
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-primary">Return list</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn btn-primary">{{ __('Return list') }}</button>
         </div>
       </form>
     </div>

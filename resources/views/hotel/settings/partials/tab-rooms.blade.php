@@ -15,12 +15,12 @@
   @enderror
 
   <p class="text-muted small mb-3">
-    Bulk edit. For quick add use <a href="{{ route('hotel.rooms.index') }}">Rooms</a>.
+    Bulk edit. For quick add use <a href="{{ route('hotel.rooms.index') }}">{{ __('Rooms') }}</a>.
   </p>
 
   <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
     <div>
-      <h4 class="settings-section-title mb-1">Room Types</h4>
+      <h4 class="settings-section-title mb-1">{{ __('Room Types') }}</h4>
       <p class="text-muted small mb-0">
         {{ $roomCount }} room {{ $roomCount === 1 ? 'type' : 'types' }} configured
         @if($maxRooms > 0)
@@ -31,7 +31,7 @@
       </p>
     </div>
     <button type="button" class="btn btn-primary btn-sm" id="addRoomBtn" @disabled(! $canAddRoom)>
-      <i class="fa fa-plus"></i> Add Room
+      <i class="fa fa-plus"></i> {{ __('Add Room') }}
     </button>
   </div>
 
@@ -45,12 +45,12 @@
     <table class="table table-bordered settings-table mb-0" id="roomsTable">
       <thead>
         <tr>
-          <th>Enable</th>
-          <th>Rank</th>
-          <th>Name</th>
-          <th>Description</th>
-          <th>Rooms</th>
-          <th>Occupancy</th>
+          <th>{{ __('Enable') }}</th>
+          <th>{{ __('Rank') }}</th>
+          <th>{{ __('Name') }}</th>
+          <th>{{ __('Description') }}</th>
+          <th>{{ __('Rooms') }}</th>
+          <th>{{ __('Occupancy') }}</th>
           <th style="width:52px"></th>
         </tr>
       </thead>
@@ -59,7 +59,7 @@
       @empty
         <tbody id="roomsEmptyState">
           <tr>
-            <td colspan="7" class="text-muted text-center py-4">No room types yet. Click <strong>Add Room</strong> to create one.</td>
+            <td colspan="7" class="text-muted text-center py-4">{{ __('No room types yet. Click') }} <strong>{{ __('Add Room') }}</strong> {{ __('to create one.') }}</td>
           </tr>
         </tbody>
       @endforelse
@@ -71,7 +71,7 @@
   </template>
 
   <div class="settings-save-bar">
-    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Rooms</button>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Rooms') }}</button>
   </div>
 </form>
 
@@ -140,7 +140,7 @@
 
         if (visibleRoomGroups() === 0 && $('#roomsEmptyState').length === 0) {
           $('#roomsTable').append(
-            '<tbody id="roomsEmptyState"><tr><td colspan="7" class="text-muted text-center py-4">No room types yet. Click <strong>Add Room</strong> to create one.</td></tr></tbody>'
+            '<tbody id="roomsEmptyState"><tr><td colspan="7" class="text-muted text-center py-4">{{ __('No room types yet. Click') }} <strong>{{ __('Add Room') }}</strong> {{ __('to create one.') }}</td></tr></tbody>'
           );
         }
       });

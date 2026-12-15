@@ -4,7 +4,6 @@ namespace App\Services;
 
 use App\Models\CmReservation;
 use App\Models\Hotel;
-use App\Models\HotelRatePlan;
 use App\Models\HotelRoom;
 use App\Models\HotelRoomUnit;
 use App\Services\ChannelManager\ChannelManagerCodeResolver;
@@ -18,6 +17,11 @@ class StayViewService
     public const WINDOW_DAYS = 7;
 
     public const SAMPLE_BOOKING_PREFIX = 'STAYVIEW-DEMO-';
+
+    public function __construct(
+        private RateInventoryService $rates,
+        private ChannelManagerCodeResolver $codes,
+    ) {}
 
     /** @return array<string, mixed> */
     public function build(Hotel $hotel, Carbon $start): array
@@ -35,9 +39,17 @@ class StayViewService
             ->orderBy('id')
             ->get();
 
+        $hotelCode = $this->codes->hotelCode($hotel);
         $reservations = CmReservation::query()
-            ->where(function ($q) use ($hotel) {
-                $q->where('hotel_id', $hotel->id);
+            ->where(function ($q) use ($hotel, $hotelCode) {
+                $q->where('hotel_id', $hotel->id)
+                    ->orWhere(function ($legacy) use ($hotelCode) {
+                        $legacy->whereNull('hotel_id')->where('hotel_code', $hotelCode);
+                    });
+            })
+            ->where(function ($demo) {
+                $demo->whereNull('booking_id')
+                    ->orWhere('booking_id', 'not like', self::SAMPLE_BOOKING_PREFIX.'%');
             })
             ->where('status', '!=', CmReservation::STATUS_CANCELLED)
             ->whereDate('checkout', '>', $dateKeys[0])
@@ -50,10 +62,14 @@ class StayViewService
 
         $preassignedIds = $reservations->whereNotNull('room_unit_id')->pluck('id')->all();
 
-        $barRate = $this->defaultBarRate($hotel);
+        $barRatesByDate = $this->barRatesByDate($hotel, $dateKeys);
+        $todayKey = now()->format('Y-m-d');
+        $barRate = $barRatesByDate[$todayKey]
+            ?? $barRatesByDate[$dateKeys[0] ?? '']
+            ?? 50.0;
         $roomTypes = [];
         $allUnits = collect();
-        $summary = $this->emptySummary($dateKeys, $barRate);
+        $summary = $this->emptySummary($dateKeys, $barRatesByDate);
 
         foreach ($rooms as $room) {
             $units = $this->unitsForRoom($room);
@@ -98,11 +114,10 @@ class StayViewService
                 'guests' => $guests,
                 'arriving' => $arriving,
                 'checking_out' => $checkingOut,
-                'bar_rate' => $barRate,
+                'bar_rate' => $barRatesByDate[$dateKey] ?? $barRate,
             ];
         }
 
-        $todayKey = now()->format('Y-m-d');
         $todaySummary = $summary[$todayKey] ?? reset($summary);
 
         $dateHeaderCounts = [];
@@ -177,7 +192,7 @@ class StayViewService
         if ($unit['status'] === HotelRoomUnit::STATUS_MAINTENANCE) {
             return [[
                 'type' => 'maintenance',
-                'label' => 'Out of Order',
+                'label' => __('Out of Order'),
                 'colspan' => max(1, $dayCount),
             ]];
         }
@@ -231,7 +246,7 @@ class StayViewService
                         'guest' => $reservation->guestName(),
                         'channel' => $reservation->channel,
                         'status' => 'checking-out',
-                        'status_label' => 'Checking out',
+                        'status_label' => __('Checking out'),
                         'booking_id' => $reservation->booking_id,
                     ];
                     $index++;
@@ -464,16 +479,19 @@ class StayViewService
     private function bookingStatusLabel(CmReservation $reservation, string $dateKey): string
     {
         return match ($this->bookingStatusClass($reservation, $dateKey)) {
-            'checking-out' => 'Checking out',
-            'checked-in' => 'Checked in',
-            'checked-out' => 'Checked out',
-            'complimentary' => 'Complimentary',
-            default => 'Assigned',
+            'checking-out' => __('Checking out'),
+            'checked-in' => __('Checked in'),
+            'checked-out' => __('Checked out'),
+            'complimentary' => __('Complimentary'),
+            default => __('Assigned'),
         };
     }
 
-    /** @param  list<string>  $dateKeys */
-    private function emptySummary(array $dateKeys, float $barRate): array
+    /**
+     * @param  list<string>  $dateKeys
+     * @param  array<string, float>  $barRatesByDate
+     */
+    private function emptySummary(array $dateKeys, array $barRatesByDate): array
     {
         $summary = [];
 
@@ -485,30 +503,43 @@ class StayViewService
                 'guests' => 0,
                 'arriving' => 0,
                 'checking_out' => 0,
-                'bar_rate' => $barRate,
+                'bar_rate' => $barRatesByDate[$dateKey] ?? 50.0,
             ];
         }
 
         return $summary;
     }
 
-    private function defaultBarRate(Hotel $hotel): float
+    /**
+     * Per-date BAR from Update Rates inventory (base + overrides), same source as CM/analytics.
+     *
+     * @param  list<string>  $dateKeys
+     * @return array<string, float>
+     */
+    private function barRatesByDate(Hotel $hotel, array $dateKeys): array
     {
-        $plan = HotelRatePlan::query()
-            ->where('hotel_id', $hotel->id)
-            ->orderByDesc('is_master')
-            ->orderBy('id')
-            ->first();
+        if ($dateKeys === []) {
+            return [];
+        }
 
+        $plan = $this->rates->barRatePlan($hotel);
         if ($plan === null) {
-            return 50;
+            return array_fill_keys($dateKeys, 50.0);
         }
 
-        if ($plan->local_base_rate !== null && (float) $plan->local_base_rate > 0) {
-            return (float) $plan->local_base_rate;
+        $from = Carbon::parse($dateKeys[0])->startOfDay();
+        $to = Carbon::parse($dateKeys[array_key_last($dateKeys)])->startOfDay();
+        $pairs = $this->rates->ratesForDateRange($plan, $from, $to);
+        $out = [];
+
+        foreach ($dateKeys as $dateKey) {
+            $out[$dateKey] = $this->rates->pickRate($pairs[$dateKey] ?? $this->rates->defaultRates($plan), $plan, 'auto');
+            if ($out[$dateKey] <= 0) {
+                $out[$dateKey] = 50.0;
+            }
         }
 
-        return (float) ($plan->base_rate ?: 50);
+        return $out;
     }
 
     /** @param  Collection<int, CmReservation>  $reservations */

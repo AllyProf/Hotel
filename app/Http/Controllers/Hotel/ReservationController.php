@@ -445,6 +445,7 @@ class ReservationController extends Controller
         }
 
         $booking = $this->createReservation->storeGroup($hotel, $validated);
+        $this->createReservation->maybeRequestDiscountApproval($hotel, auth()->user(), $booking);
 
         $logDetails = 'Group "'.$validated['group_name'].'" · Booking '.$booking->booking_id;
         if ($validated['send_invoice_to_company']) {

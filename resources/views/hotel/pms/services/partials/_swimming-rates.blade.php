@@ -17,12 +17,12 @@
     </a>
   </div>
   <p class="text-muted small mb-3">
-    Build any combination: <strong>Day pass / membership</strong>, <strong>adult vs child</strong>, priced
-    <strong>per person, hour, day</strong>, or flat. Currency: <strong>TZS</strong> or <strong>USD</strong> only.
+    Build any combination: <strong>{{ __('Day pass / membership') }}</strong>, <strong>{{ __('adult vs child') }}</strong>, priced
+    <strong>{{ __('per person, hour, day') }}</strong>, or flat. Currency: <strong>TZS</strong> or <strong>USD</strong> only.
   </p>
 
   @if($categories->isEmpty())
-    <p class="text-muted">Import pass categories below (Day Pass, Membership, …), then add rate rows here.</p>
+    <p class="text-muted">{{ __('Import pass categories below (Day Pass, Membership, …), then add rate rows here.') }}</p>
   @else
     <form method="POST" action="{{ route('hotel.services.swimming-rates.update', $service) }}" id="svSwimmingRatesForm">
       @csrf
@@ -32,20 +32,20 @@
         <button type="button" class="btn btn-sm btn-light border js-sv-swim-add-rate">
           <i class="fa fa-plus"></i> Add rate row
         </button>
-        <span class="text-muted small">Example: Day Pass · Child · Per person · 15,000 TZS</span>
+        <span class="text-muted small">{{ __('Example: Day Pass · Child · Per person · 15,000 TZS') }}</span>
       </div>
 
       <div class="table-responsive sv-swim-rates-table">
         <table class="table table-sm table-bordered mb-0">
           <thead>
             <tr>
-              <th style="min-width:140px;">Pass type</th>
-              <th style="min-width:120px;">Guest type</th>
-              <th style="min-width:130px;">Charge by</th>
-              <th style="min-width:140px;">Label (optional)</th>
-              <th style="width:72px;">Curr.</th>
-              <th style="width:110px;">Amount</th>
-              <th style="width:52px;">On</th>
+              <th style="min-width:140px;">{{ __('Pass type') }}</th>
+              <th style="min-width:120px;">{{ __('Guest type') }}</th>
+              <th style="min-width:130px;">{{ __('Charge by') }}</th>
+              <th style="min-width:140px;">{{ __('Label (optional)') }}</th>
+              <th style="width:72px;">{{ __('Curr.') }}</th>
+              <th style="width:110px;">{{ __('Amount') }}</th>
+              <th style="width:52px;">{{ __('On') }}</th>
               <th style="width:44px;"></th>
             </tr>
           </thead>

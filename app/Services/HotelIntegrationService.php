@@ -140,6 +140,6 @@ class HotelIntegrationService
             return str_starts_with($domain, 'http') ? $domain : 'https://'.$domain;
         }
 
-        return rtrim(config('app.url'), '/').'/book/'.($be['public_slug'] ?? 'hotel');
+        return url('/book/'.($be['public_slug'] ?? 'hotel'));
     }
 }

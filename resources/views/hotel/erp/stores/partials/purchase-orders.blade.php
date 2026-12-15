@@ -59,12 +59,17 @@
   var catalog = @json($poMasterItemsPayload ?? []);
   var poEditPayload = @json($poEditPayload);
   var poMoneyDecimals = @json($poMoneyDecimals);
+  var i18nPoUpdateItem = @json(__('Update item'));
+  var i18nPoAddItem = @json(__('Add item'));
+  var i18nPoSelectItem = @json(__('Select item'));
+  var i18nPoCreate = @json(__('Create PO'));
+  var i18nPoEdit = @json(__('Edit PO'));
   var poItems = [];
   var poIdx = 0;
   var poEditingKey = null;
 
   function setPoAddButtonLabel() {
-    $('.js-stores-po-add').text(poEditingKey !== null ? 'Update item' : 'Add item');
+    $('.js-stores-po-add').text(poEditingKey !== null ? i18nPoUpdateItem : i18nPoAddItem);
   }
 
   function clearPoLineEdit() {
@@ -144,7 +149,7 @@
     destroyPoItemSelect2();
     $sel.select2({
       width: '100%',
-      placeholder: 'Select item',
+      placeholder: i18nPoSelectItem,
       allowClear: true,
       dropdownParent: $('#storesCreatePoModal')
     });
@@ -284,7 +289,7 @@
     clearPoLineEdit();
     $('#storesPoForm').attr('action', poStoreUrl);
     $('#storesPoMethod').val('');
-    $('#storesPoModalTitle').text('Create PO');
+    $('#storesPoModalTitle').text(i18nPoCreate);
     $('#storesPoForm')[0].reset();
     $('.js-stores-po-qty').val('1');
     $('.js-stores-po-rate').val('');
@@ -315,7 +320,7 @@
     clearPoLineEdit();
     $('#storesPoForm').attr('action', poUpdateUrlTemplate.replace('__ID__', orderId));
     $('#storesPoMethod').val('PUT');
-    $('#storesPoModalTitle').text('Edit PO');
+    $('#storesPoModalTitle').text(@json(__('Edit PO')));
     $('#storesPoVendor').val(payload.vendor_id ? String(payload.vendor_id) : '');
     $('#storesPoDepartment').val(payload.department_id ? String(payload.department_id) : '');
     rebuildItemSelect();

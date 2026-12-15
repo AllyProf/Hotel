@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelCompany;
@@ -11,6 +12,8 @@ use Illuminate\Http\Request;
 
 class CompanyDataService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private CreateReservationService $reservations,
     ) {}
@@ -18,7 +21,7 @@ class CompanyDataService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.companies', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.companies', []));
     }
 
     /** @return array<string, mixed> */

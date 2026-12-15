@@ -24,10 +24,10 @@
           <span class="input-group-text bg-white"><i class="fa fa-search text-muted"></i></span>
         </div>
         <input type="search" name="search" class="form-control js-bar-stock-search" id="barStockSearchInput"
-          value="{{ $stockSearch }}" placeholder="Search item, category, unit…" autocomplete="off" spellcheck="false">
+          value="{{ $stockSearch }}" placeholder="{{ __('Search item, category, unit…') }}" autocomplete="off" spellcheck="false">
         @if($stockSearch !== '')
           <div class="input-group-append">
-            <a href="{{ route('hotel.bar.index', ['tab' => 'stock']) }}" class="btn btn-light border" title="Clear search">Clear</a>
+            <a href="{{ route('hotel.bar.index', ['tab' => 'stock']) }}" class="btn btn-light border" title="{{ __('Clear search') }}">Clear</a>
           </div>
         @endif
       </div>
@@ -47,14 +47,14 @@
   <table class="table table-hover table-bordered mb-0" id="barStockTable">
     <thead>
       <tr>
-        <th>Item</th>
-        <th>Category</th>
-        <th>Receive unit</th>
-        <th class="text-right">Sell price</th>
-        <th class="text-center">Bar stock</th>
-        <th class="text-center">Store stock</th>
-        <th class="text-center">Reorder at</th>
-        <th>Status</th>
+        <th>{{ __('Item') }}</th>
+        <th>{{ __('Category') }}</th>
+        <th>{{ __('Receive unit') }}</th>
+        <th class="text-right">{{ __('Sell price') }}</th>
+        <th class="text-center">{{ __('Bar stock') }}</th>
+        <th class="text-center">{{ __('Store stock') }}</th>
+        <th class="text-center">{{ __('Reorder at') }}</th>
+        <th>{{ __('Status') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -145,11 +145,11 @@
           </td>
           <td>
             @if($barItem->isLowStock())
-              <span class="badge badge-danger">Low stock</span>
+              <span class="badge badge-danger">{{ __('Low stock') }}</span>
             @elseif($hasAnyStock)
-              <span class="badge badge-success">In stock</span>
+              <span class="badge badge-success">{{ __('In stock') }}</span>
             @else
-              <span class="badge badge-secondary">Empty</span>
+              <span class="badge badge-secondary">{{ __('Empty') }}</span>
             @endif
           </td>
         </tr>
@@ -160,13 +160,13 @@
               No items match “{{ $stockSearch }}”.
               <a href="{{ route('hotel.bar.index', ['tab' => 'stock']) }}">Clear search</a>
             @else
-              No catalog items yet. <a href="{{ route('hotel.bar.items.create') }}">Register items</a> first.
+              No catalog items yet. <a href="{{ route('hotel.bar.items.create') }}">{{ __('Register items') }}</a> first.
             @endif
           </td>
         </tr>
       @endforelse
       <tr class="js-bar-stock-no-live-match d-none">
-        <td colspan="8" class="text-center text-muted py-4">No items match your search.</td>
+        <td colspan="8" class="text-center text-muted py-4">{{ __('No items match your search.') }}</td>
       </tr>
     </tbody>
   </table>

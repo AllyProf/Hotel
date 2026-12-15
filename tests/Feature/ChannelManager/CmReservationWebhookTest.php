@@ -154,6 +154,30 @@ class CmReservationWebhookTest extends TestCase
         ])->assertUnauthorized();
     }
 
+    public function test_webhook_rejects_requests_when_credentials_are_not_configured(): void
+    {
+        $setting = PlatformSetting::current();
+        $integrations = $setting->integrations ?? [];
+        $integrations['channel_manager'] = array_merge(
+            app(\App\Services\PlatformIntegrationService::class)->defaultChannelManager(),
+            [
+                'enabled' => true,
+                'webhook_username' => '',
+                'webhook_password' => null,
+            ]
+        );
+        $setting->update(['integrations' => $integrations]);
+
+        $this->withBasicAuth('anyone', 'anything')
+            ->postJson(route('webhooks.cm.reservations'), [
+                'action' => 'cancel',
+                'hotelCode' => 'sandbox-pms',
+                'channel' => 'Goibibo',
+                'bookingId' => 'NO-CREDS',
+            ])
+            ->assertUnauthorized();
+    }
+
     private function configureWebhookAuth(string $username, string $password): void
     {
         $setting = PlatformSetting::current();

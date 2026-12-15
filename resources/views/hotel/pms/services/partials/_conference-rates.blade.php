@@ -16,11 +16,11 @@
     </a>
   </div>
   <p class="text-muted small mb-3">
-    Define meeting rooms, catering, and AV packages. Price by <strong>day</strong>, <strong>half-day</strong>, <strong>delegate</strong>, or <strong>fixed</strong> (TZS / USD).
+    Define meeting rooms, catering, and AV packages. Price by <strong>{{ __('day') }}</strong>, <strong>{{ __('half-day') }}</strong>, <strong>{{ __('delegate') }}</strong>, or <strong>{{ __('fixed') }}</strong> (TZS / USD).
   </p>
 
   @if($categories->isEmpty())
-    <p class="text-muted">Import categories below (Room Hire, Catering, AV Equipment), then add rate rows here.</p>
+    <p class="text-muted">{{ __('Import categories below (Room Hire, Catering, AV Equipment), then add rate rows here.') }}</p>
   @else
     <form method="POST" action="{{ route('hotel.services.conference-rates.update', $service) }}" id="svConferenceRatesForm">
       @csrf
@@ -36,13 +36,13 @@
         <table class="table table-sm table-bordered mb-0">
           <thead>
             <tr>
-              <th>Category</th>
-              <th style="min-width:160px;">Name / room</th>
-              <th style="width:90px;">Capacity</th>
-              <th style="min-width:130px;">Charge by</th>
-              <th style="width:72px;">Curr.</th>
-              <th style="width:110px;">Amount</th>
-              <th style="width:52px;">On</th>
+              <th>{{ __('Category') }}</th>
+              <th style="min-width:160px;">{{ __('Name / room') }}</th>
+              <th style="width:90px;">{{ __('Capacity') }}</th>
+              <th style="min-width:130px;">{{ __('Charge by') }}</th>
+              <th style="width:72px;">{{ __('Curr.') }}</th>
+              <th style="width:110px;">{{ __('Amount') }}</th>
+              <th style="width:52px;">{{ __('On') }}</th>
               <th style="width:44px;"></th>
             </tr>
           </thead>

@@ -65,7 +65,7 @@
       color: #333;
       margin: 18px 0 12px;
       padding-bottom: 6px;
-      border-bottom: 2px solid #940000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       display: inline-block;
     }
   </style>
@@ -75,22 +75,22 @@
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Select Company</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title">{{ __('Select Company') }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
       <div class="modal-body">
         <div class="res-company-toolbar">
           <div class="res-company-toolbar__search">
-            <label for="resCompanySearch">Search Name</label>
+            <label for="resCompanySearch">{{ __('Search Name') }}</label>
             <input type="search" class="form-control form-control-sm" id="resCompanySearch"
-              placeholder="Search..." style="min-width:220px;">
+              placeholder="{{ __('Search...') }}" style="min-width:220px;">
           </div>
           <div class="res-company-toolbar__actions">
-            <button type="button" class="btn btn-sm btn-primary js-res-company-create">Create</button>
-            <button type="button" class="btn btn-sm btn-primary js-res-company-clear">Clear</button>
-            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">Back</button>
+            <button type="button" class="btn btn-sm btn-primary js-res-company-create">{{ __('Create') }}</button>
+            <button type="button" class="btn btn-sm btn-primary js-res-company-clear">{{ __('Clear') }}</button>
+            <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal">{{ __('Back') }}</button>
           </div>
         </div>
 
@@ -99,10 +99,10 @@
             <thead>
               <tr>
                 <th style="width:42px;"></th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>GST</th>
-                <th>Contracted rates</th>
+                <th>{{ __('Name') }}</th>
+                <th>{{ __('Email') }}</th>
+                <th>{{ __('GST') }}</th>
+                <th>{{ __('Contracted rates') }}</th>
               </tr>
             </thead>
             <tbody id="resCompanyTableBody">
@@ -121,8 +121,8 @@
   <div class="modal-dialog modal-lg" role="document">
     <div class="modal-content">
       <div class="modal-header">
-        <h5 class="modal-title">Add Company</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+        <h5 class="modal-title">{{ __('Add Company') }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
           <span aria-hidden="true">&times;</span>
         </button>
       </div>
@@ -137,19 +137,19 @@
             </div>
             <div class="col-md-3">
               <div class="form-group">
-                <label class="control-label">Contact Person</label>
+                <label class="control-label">{{ __('Contact Person') }}</label>
                 <input type="text" class="form-control" name="contact_person">
               </div>
             </div>
             <div class="col-md-3">
               <div class="form-group">
-                <label class="control-label">Email</label>
+                <label class="control-label">{{ __('Email') }}</label>
                 <input type="email" class="form-control" name="email">
               </div>
             </div>
             <div class="col-md-3">
               <div class="form-group">
-                <label class="control-label">Phone</label>
+                <label class="control-label">{{ __('Phone') }}</label>
                 <input type="text" class="form-control" name="phone">
               </div>
             </div>
@@ -157,13 +157,13 @@
           <div class="row">
             <div class="col-md-9">
               <div class="form-group">
-                <label class="control-label">Address</label>
+                <label class="control-label">{{ __('Address') }}</label>
                 <input type="text" class="form-control" name="address">
               </div>
             </div>
             <div class="col-md-3">
               <div class="form-group">
-                <label class="control-label">GST/ VAT</label>
+                <label class="control-label">{{ __('GST/ VAT') }}</label>
                 <input type="text" class="form-control" name="gst_vat">
               </div>
             </div>
@@ -184,8 +184,8 @@
           <div class="alert alert-danger d-none js-res-company-error mb-0"></div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary js-res-add-company-cancel">Cancel</button>
-          <button type="submit" class="btn btn-primary">Submit</button>
+          <button type="button" class="btn btn-secondary js-res-add-company-cancel">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn btn-primary">{{ __('Submit') }}</button>
         </div>
       </form>
     </div>

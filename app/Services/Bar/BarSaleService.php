@@ -76,7 +76,7 @@ class BarSaleService
                     }
                     $methods[] = [
                         'package_id' => (int) $opt->hotel_pms_service_package_id,
-                        'label' => $opt->package?->abbreviation ?: $opt->package?->name ?: 'Unit',
+                        'label' => $opt->package?->abbreviation ?: $opt->package?->name ?: __('Unit'),
                         'unit_price' => $price,
                         'pieces_per_sell_unit' => $opt->pieces_per_sell_unit !== null ? (float) $opt->pieces_per_sell_unit : 1.0,
                     ];
@@ -87,7 +87,7 @@ class BarSaleService
                     $pkgId = (int) ($item->selling_hotel_pms_service_package_id ?: $item->hotel_pms_service_package_id ?: 0);
                     $methods[] = [
                         'package_id' => $pkgId,
-                        'label' => $item->sellingPackage?->abbreviation ?: $item->package?->abbreviation ?: 'Unit',
+                        'label' => $item->sellingPackage?->abbreviation ?: $item->package?->abbreviation ?: __('Unit'),
                         'unit_price' => $price,
                         'pieces_per_sell_unit' => 1.0,
                     ];
@@ -260,6 +260,19 @@ class BarSaleService
         ]);
 
         $sale->update(['posted_to_folio' => true]);
+
+        $hotel = Hotel::query()->find($reservation->hotel_id);
+        if ($hotel) {
+            app(\App\Services\FolioLedgerService::class)->postCharge(
+                $hotel,
+                $reservation->fresh(),
+                (float) $sale->total,
+                'bar',
+                __('Bar :sale', ['sale' => $sale->sale_no]),
+                $sale,
+                auth()->user(),
+            );
+        }
     }
 
     /**
@@ -327,7 +340,7 @@ class BarSaleService
 
             return [
                 'package_id' => (int) $opt->hotel_pms_service_package_id,
-                'unit_label' => $opt->package?->abbreviation ?: $opt->package?->name ?: 'Unit',
+                'unit_label' => $opt->package?->abbreviation ?: $opt->package?->name ?: __('Unit'),
                 'pieces_per_sell_unit' => $opt->pieces_per_sell_unit !== null ? (float) $opt->pieces_per_sell_unit : 1.0,
                 'unit_price' => $price,
             ];
@@ -342,7 +355,7 @@ class BarSaleService
 
         return [
             'package_id' => $pkgId,
-            'unit_label' => $item->sellingPackage?->abbreviation ?: $item->package?->abbreviation ?: 'Unit',
+            'unit_label' => $item->sellingPackage?->abbreviation ?: $item->package?->abbreviation ?: __('Unit'),
             'pieces_per_sell_unit' => 1.0,
             'unit_price' => $price,
         ];
@@ -393,6 +406,15 @@ class BarSaleService
         $newStockUnits = round($piecesRemaining / $receivePieces, 4);
 
         $item->update(['stock_on_hand' => $newStockUnits]);
+        $item->refresh();
+
+        if ($item->isLowStock()) {
+            $hotel = Hotel::query()->find($item->hotel_id);
+            if ($hotel) {
+                app(\App\Services\Ops\OpsIntegrationService::class)
+                    ->afterLowStock($hotel, (string) $item->item_name);
+            }
+        }
     }
 
     /**

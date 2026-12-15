@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Reservation Data')
+@section('title', $ui['title'] ?? __('Reservation Data'))
 
 @push('styles')
   <style>
@@ -232,12 +232,12 @@
     }
 
     .rd-table thead th {
-      background: var(--rd-brand);
-      color: #fff;
+      background: var(--rd-brand) !important;
+      color: #fff !important;
       font-size: 12px;
       font-weight: 700;
       padding: 9px 10px;
-      border: 1px solid var(--rd-brand-dark);
+      border: 1px solid var(--rd-brand-dark) !important;
       white-space: nowrap;
       vertical-align: middle;
     }
@@ -503,13 +503,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-list-alt"></i> {{ $ui['title'] ?? 'Reservation Data' }}</h1>
-      <p>PMS reservation list with filters, export, and sync</p>
+      <h1><i class="fa fa-list-alt"></i> {{ $ui['title'] ?? __('Reservation Data') }}</h1>
+      <p>{{ __('PMS reservation list with filters, export, and sync') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Reservation Data' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Reservation Data') }}</li>
     </ul>
   </div>
 
@@ -524,13 +524,13 @@
         @endif
 
         <div class="rd-page-header">
-          <h3>{{ $ui['title'] ?? 'Reservation Data' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Reservation Data') }}</h3>
           <div class="rd-header-actions">
             @foreach($ui['header_actions'] ?? [] as $action)
               @if(!empty($action['route']))
                 <a href="{{ route($action['route']) }}" class="btn btn-sm btn-rd-primary">{{ $action['label'] }}</a>
               @else
-                <button type="button" class="btn btn-sm btn-rd-primary" disabled title="Coming soon">
+                <button type="button" class="btn btn-sm btn-rd-primary" disabled title="{{ __('Coming soon') }}">
                   {{ $action['label'] }}
                 </button>
               @endif
@@ -544,21 +544,21 @@
           <div class="rd-toolbar">
             <div class="rd-filters">
               <div>
-                <label for="from_date">From Date</label>
+                <label for="from_date">{{ __('From Date') }}</label>
                 <div class="rd-date-field">
                   <span class="rd-date-field__icon" aria-hidden="true"><i class="fa fa-calendar"></i></span>
                   <input type="date" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
                 </div>
               </div>
               <div>
-                <label for="to_date">To Date</label>
+                <label for="to_date">{{ __('To Date') }}</label>
                 <div class="rd-date-field">
                   <span class="rd-date-field__icon" aria-hidden="true"><i class="fa fa-calendar"></i></span>
                   <input type="date" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
                 </div>
               </div>
               <div>
-                <label for="filter_by">Filter</label>
+                <label for="filter_by">{{ __('Filter') }}</label>
                 <select class="form-control form-control-sm" id="filter_by" name="filter_by" style="min-width:120px;">
                   @foreach($ui['filter_options'] ?? [] as $value => $label)
                     <option value="{{ $value }}" {{ $filters['filter_by'] === $value ? 'selected' : '' }}>{{ $label }}</option>
@@ -567,7 +567,7 @@
               </div>
               <div>
                 <label>&nbsp;</label>
-                <button type="submit" class="btn btn-sm btn-rd-primary d-block">Submit</button>
+                <button type="submit" class="btn btn-sm btn-rd-primary d-block">{{ __('Submit') }}</button>
               </div>
               <div>
                 <label>&nbsp;</label>
@@ -587,23 +587,23 @@
 
             <div class="rd-toolbar-actions">
               <button type="button" class="rd-icon-btn js-rd-search-toggle {{ $filters['search'] !== '' ? 'is-active' : '' }}"
-                title="Search" aria-expanded="{{ $filters['search'] !== '' ? 'true' : 'false' }}">
+                title="{{ __('Search') }}" aria-expanded="{{ $filters['search'] !== '' ? 'true' : 'false' }}">
                 <i class="fa fa-search"></i>
               </button>
               <div class="rd-search-wrap {{ $filters['search'] !== '' ? 'is-open' : '' }}" id="rdSearchWrap">
                 <input type="search" class="rd-search-input js-rd-search-input" name="search"
-                  value="{{ $filters['search'] }}" placeholder="Booking ID, guest, source" autocomplete="off">
+                  value="{{ $filters['search'] }}" placeholder="{{ __('Booking ID, guest, source') }}" autocomplete="off">
               </div>
 
-              <button type="submit" form="rdSyncForm" class="rd-icon-btn js-rd-sync-btn" title="Sync from Channel Manager">
+              <button type="submit" form="rdSyncForm" class="rd-icon-btn js-rd-sync-btn" title="{{ __('Sync from Channel Manager') }}">
                 <i class="fa fa-exchange"></i>
               </button>
 
-              <a class="rd-icon-btn" href="{{ route('hotel.reservations.export', request()->query()) }}" title="Download">
+              <a class="rd-icon-btn" href="{{ route('hotel.reservations.export', request()->query()) }}" title="{{ __('Download') }}">
                 <i class="fa fa-download"></i>
               </a>
 
-              <button type="button" class="rd-icon-btn" disabled title="Upload (coming soon)">
+              <button type="button" class="rd-icon-btn" disabled title="{{ __('Upload (coming soon)') }}">
                 <i class="fa fa-upload"></i>
               </button>
             </div>
@@ -637,13 +637,13 @@
                   <td>
                     {{ $booking->checkinLabel() }}
                     @if($booking->isArrivalToday())
-                      <span class="rd-day-tag is-arrival">Arrival</span>
+                      <span class="rd-day-tag is-arrival">{{ __('Arrival') }}</span>
                     @endif
                   </td>
                   <td>
                     {{ $booking->checkoutLabel() }}
                     @if($booking->isCheckoutToday())
-                      <span class="rd-day-tag is-checkout">Checkout</span>
+                      <span class="rd-day-tag is-checkout">{{ __('Checkout') }}</span>
                     @endif
                   </td>
                   <td>
@@ -660,7 +660,7 @@
                   <td><span class="rd-pay {{ $booking->paymentBadgeClass() }}">{{ $booking->paymentLabel() }}</span></td>
                   <td>
                     @if($link = $booking->paymentLinkUrl())
-                      <a href="{{ $link }}" class="rd-payment-link" target="_blank" rel="noopener noreferrer">Link</a>
+                      <a href="{{ $link }}" class="rd-payment-link" target="_blank" rel="noopener noreferrer">{{ __('Link') }}</a>
                     @else
                       —
                     @endif
@@ -723,13 +723,13 @@
               $lastQuery = array_merge($query, ['page' => max(1, $bookings->lastPage())]);
             @endphp
             <a href="{{ $bookings->onFirstPage() ? '#' : route('hotel.reservations.index', $firstQuery) }}"
-              class="btn-nav {{ $bookings->onFirstPage() ? 'is-disabled' : '' }}" title="First page">&laquo;</a>
+              class="btn-nav {{ $bookings->onFirstPage() ? 'is-disabled' : '' }}" title="{{ __('First page') }}">&laquo;</a>
             <a href="{{ $bookings->onFirstPage() ? '#' : route('hotel.reservations.index', $prevQuery) }}"
-              class="btn-nav {{ $bookings->onFirstPage() ? 'is-disabled' : '' }}" title="Previous page">&lsaquo;</a>
+              class="btn-nav {{ $bookings->onFirstPage() ? 'is-disabled' : '' }}" title="{{ __('Previous page') }}">&lsaquo;</a>
             <a href="{{ $bookings->onLastPage() ? '#' : route('hotel.reservations.index', $nextQuery) }}"
-              class="btn-nav {{ $bookings->onLastPage() ? 'is-disabled' : '' }}" title="Next page">&rsaquo;</a>
+              class="btn-nav {{ $bookings->onLastPage() ? 'is-disabled' : '' }}" title="{{ __('Next page') }}">&rsaquo;</a>
             <a href="{{ $bookings->onLastPage() ? '#' : route('hotel.reservations.index', $lastQuery) }}"
-              class="btn-nav {{ $bookings->onLastPage() ? 'is-disabled' : '' }}" title="Last page">&raquo;</a>
+              class="btn-nav {{ $bookings->onLastPage() ? 'is-disabled' : '' }}" title="{{ __('Last page') }}">&raquo;</a>
           </div>
         </div>
       </div>

@@ -2,6 +2,7 @@
 
 namespace App\Services\Pos;
 
+use App\Auditing\Support\RecordsErpAudit;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelCompany;
@@ -24,6 +25,8 @@ use InvalidArgumentException;
 
 class PosOrderService
 {
+    use RecordsErpAudit;
+
     public function __construct(
         private PmsServiceItemDataService $items,
         private BarSaleService $barSales,
@@ -500,10 +503,13 @@ class PosOrderService
         $waiterUserId = $this->resolveWaiterUserId($hotel, $data);
 
         return DB::transaction(function () use ($hotel, $service, $data, $user, $priced, $subtotal, $taxTotal, $total, $currency, $complimentary, $guest, $waiterUserId) {
+            $kitchenStatus = $this->shouldUseKitchenDisplay($service) ? 'pending' : null;
+
             $order = HotelPosOrder::query()->create([
                 'hotel_id' => $hotel->id,
                 'hotel_pms_service_id' => $service->id,
                 'status' => HotelPosOrder::STATUS_OPEN,
+                'kitchen_status' => $kitchenStatus,
                 'is_complimentary' => $complimentary,
                 'order_no' => $this->nextOrderNo($hotel, $service),
                 'details' => $guest['details'],
@@ -525,7 +531,17 @@ class PosOrderService
                 $order->lines()->create($line);
             }
 
-            return $order->fresh(['lines', 'service', 'creator']);
+            $fresh = $order->fresh(['lines', 'service', 'creator']);
+            $this->auditErp(
+                $hotel,
+                'pos.order.created',
+                'POS order '.$fresh->order_no.' created',
+                $fresh,
+                ['total' => $fresh->total, 'currency' => $fresh->currency],
+                $fresh->order_no,
+            );
+
+            return $fresh;
         });
     }
 
@@ -726,7 +742,17 @@ class PosOrderService
                 'balance' => max(0, round((float) $order->total - (float) $order->amount_paid, 2)),
             ]);
 
-            return $order->fresh(['lines', 'service', 'creator', 'reservation.roomUnit']);
+            $fresh = $order->fresh(['lines', 'service', 'creator', 'reservation.roomUnit']);
+            $this->auditErp(
+                $hotel,
+                'pos.order.billed',
+                'POS order '.$fresh->order_no.' billed',
+                $fresh,
+                ['invoice_no' => $fresh->invoice_no, 'total' => $fresh->total],
+                $fresh->order_no,
+            );
+
+            return $fresh;
         });
     }
 
@@ -820,7 +846,21 @@ class PosOrderService
 
             $order->update($updates);
 
-            return $order->fresh(['lines', 'service', 'reservation.roomUnit', 'company', 'creator']);
+            $fresh = $order->fresh(['lines', 'service', 'reservation.roomUnit', 'company', 'creator']);
+            $this->auditErp(
+                $hotel,
+                'pos.order.payment',
+                'POS payment on '.$fresh->order_no,
+                $fresh,
+                [
+                    'amount' => $amount,
+                    'payment_mode' => $fresh->payment_mode,
+                    'balance' => $fresh->balance,
+                ],
+                $fresh->order_no,
+            );
+
+            return $fresh;
         });
     }
 
@@ -841,6 +881,14 @@ class PosOrderService
         }
 
         $order->update(['status' => HotelPosOrder::STATUS_CANCELLED]);
+        $this->auditErp(
+            $hotel,
+            'pos.order.cancelled',
+            'POS order '.$order->order_no.' cancelled',
+            $order,
+            [],
+            $order->order_no,
+        );
     }
 
     /** @return Collection<int, CmReservation> */
@@ -1515,5 +1563,32 @@ class PosOrderService
         ]);
 
         $order->update(['posted_to_folio' => true]);
+
+        $hotel = Hotel::query()->find($reservation->hotel_id);
+        if ($hotel) {
+            app(\App\Services\FolioLedgerService::class)->postCharge(
+                $hotel,
+                $reservation->fresh(),
+                (float) $order->total,
+                'pos',
+                __('POS :order', ['order' => $order->order_no ?: $order->invoice_no]),
+                $order,
+                auth()->user(),
+            );
+        }
+    }
+
+    private function shouldUseKitchenDisplay(HotelPmsService $service): bool
+    {
+        if (! $service->show_in_pos) {
+            return false;
+        }
+
+        $category = strtolower((string) $service->category);
+        if (in_array($category, ['laundry', 'swimming', 'conference'], true)) {
+            return false;
+        }
+
+        return true;
     }
 }

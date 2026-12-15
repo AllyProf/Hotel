@@ -5,28 +5,31 @@
       @if(!empty($lostFoundReturnTo))
         <input type="hidden" name="return_to" value="{{ $lostFoundReturnTo }}">
       @endif
+      @if(request('from') === 'security')
+        <input type="hidden" name="from" value="security">
+      @endif
       <div class="modal-header">
-        <h5 class="modal-title" id="mhLostFoundModalLabel">Log found item</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+        <h5 class="modal-title" id="mhLostFoundModalLabel">{{ __('Log found item') }}</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
       </div>
       <div class="modal-body">
-        <p class="text-muted small mb-3">Record an item found on the property. Guest lost-property reports are handled at the front desk.</p>
+        <p class="text-muted small mb-3">{{ __('Record an item found on the property. Guest lost-property reports are handled at the front desk.') }}</p>
         <div class="form-group">
-          <label for="lf_category">Category</label>
+          <label for="lf_category">{{ __('Category') }}</label>
           <select class="form-control" id="lf_category" name="category">
             @foreach($ui['lost_found']['categories'] ?? [] as $value => $label)
-              <option value="{{ $value }}">{{ $label }}</option>
+              <option value="{{ $value }}">{{ __($label) }}</option>
             @endforeach
           </select>
         </div>
         <div class="form-group">
-          <label for="lf_item_name">Item description <span class="text-danger">*</span></label>
-          <input type="text" class="form-control" id="lf_item_name" name="item_name" required maxlength="255" placeholder="e.g. Black wallet, iPhone 13">
+          <label for="lf_item_name">{{ __('Item description') }}<span class="text-danger">*</span></label>
+          <input type="text" class="form-control" id="lf_item_name" name="item_name" required maxlength="255" placeholder="{{ __('e.g. Black wallet, iPhone 13') }}">
         </div>
         <div class="row">
           <div class="col-md-6">
             <div class="form-group">
-              <label for="lf_unit">Room (optional)</label>
+              <label for="lf_unit">{{ __('Room (optional)') }}</label>
               <select class="form-control" id="lf_unit" name="hotel_room_unit_id">
                 <option value="">— Not linked to a room —</option>
                 @foreach($roomUnits as $unit)
@@ -37,50 +40,48 @@
           </div>
           <div class="col-md-6">
             <div class="form-group">
-              <label for="lf_location">Found at</label>
-              <input type="text" class="form-control" id="lf_location" name="location" maxlength="128" placeholder="Lobby, restaurant, pool…">
+              <label for="lf_location">{{ __('Found at') }}</label>
+              <input type="text" class="form-control" id="lf_location" name="location" maxlength="128" placeholder="{{ __('Lobby, restaurant, pool…') }}">
             </div>
           </div>
         </div>
         <div class="form-group">
-          <label for="lf_storage">Storage location</label>
-          <input type="text" class="form-control" id="lf_storage" name="storage_location" maxlength="128" placeholder="Front desk safe, HK office…">
+          <label for="lf_storage">{{ __('Storage location') }}</label>
+          <input type="text" class="form-control" id="lf_storage" name="storage_location" maxlength="128" placeholder="{{ __('Front desk safe, HK office…') }}">
         </div>
 
         <div class="form-group">
-          <label>Item photo</label>
+          <label>{{ __('Item photo') }}</label>
           <div class="d-flex flex-wrap align-items-start" style="gap:10px;">
             <div>
               <input type="file" class="d-none js-lf-photo-upload" id="lf_photo_upload" name="photo" accept="image/*">
               <button type="button" class="btn btn-outline-secondary btn-sm js-lf-pick-upload">
-                <i class="fa fa-upload"></i> Upload photo
-              </button>
+                <i class="fa fa-upload"></i>{{ __('Upload photo') }}</button>
             </div>
             <div>
               <input type="file" class="d-none js-lf-photo-camera" id="lf_photo_camera" accept="image/*" capture="environment">
               <button type="button" class="btn btn-outline-secondary btn-sm js-lf-pick-camera">
-                <i class="fa fa-camera"></i> Take picture
-              </button>
+                <i class="fa fa-camera"></i>{{ __('Take picture') }}</button>
             </div>
-            <button type="button" class="btn btn-link btn-sm text-danger d-none js-lf-photo-clear">Remove</button>
+            <button type="button" class="btn btn-link btn-sm text-danger d-none js-lf-photo-clear">{{ __('Remove') }}</button>
           </div>
           <div class="mt-2 d-none js-lf-photo-preview-wrap">
-            <img src="" alt="Item preview" class="js-lf-photo-preview img-thumbnail" style="max-height:160px;max-width:100%;">
+            <img src="" alt="{{ __('Item preview') }}" class="js-lf-photo-preview img-thumbnail" style="max-height:160px;max-width:100%;">
           </div>
-          <small class="form-text text-muted">Optional. JPG or PNG, max 5 MB.</small>
+          <small class="form-text text-muted">{{ __('Optional. JPG or PNG, max 5 MB.') }}</small>
         </div>
 
         <div class="form-group mb-0">
-          <label for="lf_description">Notes</label>
+          <label for="lf_description">{{ __('Notes') }}</label>
           <textarea class="form-control" id="lf_description" name="description" rows="3" maxlength="2000"></textarea>
         </div>
       </div>
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+        <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
         <button type="submit" class="btn btn-primary"
           data-title="Log found item?"
           data-text="Save this item to the Lost &amp; Found register?"
-          data-confirm="Yes, save">Save entry</button>
+          data-confirm="Yes, save">{{ __('Save entry') }}</button>
       </div>
     </form>
   </div>

@@ -20,20 +20,20 @@
       </div>
       <div class="tile-body">
         @if(empty($serviceRows))
-          <p class="text-muted mb-0">No extra services recorded for this stay yet.</p>
+          <p class="text-muted mb-0">{{ __('No extra services recorded for this stay yet.') }}</p>
         @else
           <div class="table-responsive mb-3">
             <table class="table table-hover table-bordered rs-table mb-0">
               <thead>
                 <tr>
-                  <th>Service</th>
-                  <th>Reference</th>
-                  <th>Details</th>
-                  <th>Amount</th>
-                  <th>Status</th>
-                  <th>Folio</th>
-                  <th>Staff</th>
-                  <th>When</th>
+                  <th>{{ __('Service') }}</th>
+                  <th>{{ __('Reference') }}</th>
+                  <th>{{ __('Details') }}</th>
+                  <th>{{ __('Amount') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  <th>{{ __('Folio') }}</th>
+                  <th>{{ __('Staff') }}</th>
+                  <th>{{ __('When') }}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -62,7 +62,7 @@
                     <td>{{ $row['when'] ?? '—' }}</td>
                     <td class="text-nowrap">
                       @if(! empty($row['print_url']))
-                        <a href="{{ $row['print_url'] }}" class="btn btn-sm btn-light border" target="_blank" rel="noopener" title="Print bill">
+                        <a href="{{ $row['print_url'] }}" class="btn btn-sm btn-light border" target="_blank" rel="noopener" title="{{ __('Print bill') }}">
                           <i class="fa fa-print"></i>
                         </a>
                       @endif
@@ -81,9 +81,9 @@
               @csrf
               <div class="col-md-3">
                 <div class="form-group mb-2">
-                  <label class="control-label">From catalog (optional)</label>
+                  <label class="control-label">{{ __('From catalog (optional)') }}</label>
                   <select class="form-control form-control-sm js-rs-service-pick" name="hotel_pms_service_id">
-                    <option value="">Custom / other</option>
+                    <option value="">{{ __('Custom / other') }}</option>
                     @foreach($pmsServices as $svc)
                       <option value="{{ $svc->id }}"
                         data-name="{{ $svc->name }}"
@@ -109,26 +109,24 @@
               </div>
               <div class="col-md-2">
                 <div class="form-group mb-2">
-                  <label class="control-label">Currency</label>
+                  <label class="control-label">{{ __('Currency') }}</label>
                   <input type="text" class="form-control form-control-sm js-rs-service-currency" name="currency" maxlength="3"
                     value="{{ old('currency', $booking->currency ?? $hotel->currency ?? 'TZS') }}">
                 </div>
               </div>
               <div class="col-md-2 d-flex align-items-end">
                 <div class="form-group mb-2 w-100">
-                  <button type="submit" class="btn btn-primary btn-sm btn-block" style="background:#940000;border-color:#940000;">
-                    Add to folio
-                  </button>
+                  <button type="submit" class="btn btn-primary btn-sm btn-block" style="background:#940000;border-color:#940000;">{{ __('Add to folio') }}</button>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-group mb-0">
-                  <label class="control-label">Notes (optional)</label>
-                  <input type="text" class="form-control form-control-sm" name="description" maxlength="500" value="{{ old('description') }}" placeholder="e.g. Spa treatment, minibar">
+                  <label class="control-label">{{ __('Notes (optional)') }}</label>
+                  <input type="text" class="form-control form-control-sm" name="description" maxlength="500" value="{{ old('description') }}" placeholder="{{ __('e.g. Spa treatment, minibar') }}">
                 </div>
               </div>
             </form>
-            <p class="text-muted small mt-2 mb-0">Charges are added to the guest folio total and included in the check-out balance.</p>
+            <p class="text-muted small mt-2 mb-0">{{ __('Charges are added to the guest folio total and included in the check-out balance.') }}</p>
           </div>
         @endif
       </div>

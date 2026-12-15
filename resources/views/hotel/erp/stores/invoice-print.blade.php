@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <title>Invoice {{ $order->invoice_number }} — {{ $order->po_number }}</title>
   <style>
-    body { font-family: Arial, sans-serif; font-size: 13px; color: #222; margin: 24px; }
+    body { font-family: "Century Gothic", CenturyGothic, AppleGothic, "Segoe UI", Tahoma, sans-serif; font-size: 13px; color: #222; margin: 24px; }
     h1 { font-size: 18px; margin: 0 0 8px; }
     .meta { margin-bottom: 16px; }
     table { width: 100%; border-collapse: collapse; }
@@ -18,19 +18,19 @@
 <body onload="window.print()">
   <h1>Order # {{ $order->po_number }}</h1>
   <div class="meta">
-    <div><strong>Vendor:</strong> {{ $order->vendor?->name ?? '—' }}</div>
+    <div><strong>{{ __('Vendor:') }}</strong> {{ $order->vendor?->name ?? '—' }}</div>
     <div><strong>Invoice #:</strong> {{ $order->invoice_number ?? '—' }}</div>
-    <div><strong>Invoice date:</strong> {{ $order->invoiced_at?->format('d-m-Y') ?? '—' }}</div>
+    <div><strong>{{ __('Invoice date:') }}</strong> {{ $order->invoiced_at?->format('d-m-Y') ?? '—' }}</div>
   </div>
   <table>
     <thead>
       <tr>
-        <th>Name</th>
-        <th class="text-right">Qty</th>
-        <th class="text-right">Rate</th>
-        <th class="text-right">Pre tax</th>
-        <th class="text-right">Tax</th>
-        <th class="text-right">Total</th>
+        <th>{{ __('Name') }}</th>
+        <th class="text-right">{{ __('Qty') }}</th>
+        <th class="text-right">{{ __('Rate') }}</th>
+        <th class="text-right">{{ __('Pre tax') }}</th>
+        <th class="text-right">{{ __('Tax') }}</th>
+        <th class="text-right">{{ __('Total') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -47,7 +47,7 @@
     </tbody>
     <tfoot>
       <tr>
-        <th>Total</th>
+        <th>{{ __('Total') }}</th>
         <th class="text-right">{{ $order->items->sum('quantity') }}</th>
         <th></th>
         <th class="text-right">{{ number_format((float) $order->pre_tax, $moneyDecimals) }}</th>

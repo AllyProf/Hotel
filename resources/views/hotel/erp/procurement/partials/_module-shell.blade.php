@@ -12,21 +12,17 @@
     @if(($tab ?? '') === 'purchase-lists')
       @if($purchaseListRecipientsConfigured ?? false)
         <a class="btn btn-primary btn-sm" href="{{ \App\Support\DepartmentProcurement::route($procW, 'purchase-lists.create') }}">
-          <i class="fa fa-paper-plane"></i> New list
-        </a>
+          <i class="fa fa-paper-plane"></i>{{ __('New list') }}</a>
       @else
         <a class="btn btn-primary btn-sm" href="{{ route('hotel.settings.index', ['tab' => $settingsTab]) }}">
-          <i class="fa fa-cog"></i> Recipients
-        </a>
+          <i class="fa fa-cog"></i>{{ __('Recipients') }}</a>
       @endif
     @elseif(($tab ?? '') === 'received')
       <a class="btn btn-light border btn-sm" href="{{ route('hotel.settings.index', ['tab' => $settingsTab]) }}">
-        <i class="fa fa-cog"></i> Recipient settings
-      </a>
+        <i class="fa fa-cog"></i>{{ __('Recipient settings') }}</a>
     @elseif(($tab ?? '') === 'market')
       <a class="btn btn-light border btn-sm" href="{{ route('hotel.accounts.index', ['tab' => 'bar_budgets']) }}">
-        <i class="fa fa-calculator"></i> Accountant queue
-      </a>
+        <i class="fa fa-calculator"></i>{{ __('Accountant queue') }}</a>
     @endif
   </p>
 </div>

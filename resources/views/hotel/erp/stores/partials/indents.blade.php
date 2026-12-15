@@ -19,7 +19,7 @@
   ];
   $indentShowApprove = $indentShowApprove ?? true;
   $indentCreateButtonLabel = $indentCreateButtonLabel ?? 'Create';
-  $indentEmptyMessage = $indentEmptyMessage ?? 'No indents in this period. Click <strong>Create</strong> to add one.';
+  $indentEmptyMessage = $indentEmptyMessage ?? 'No indents in this period. Click <strong>{{ __('Create') }}</strong> to add one.';
   $indentModalTitleCreate = $indentModalTitleCreate ?? 'Create Indent';
   $indentModalTitleEdit = $indentModalTitleEdit ?? 'Edit Indent';
   $indentDefaultDepartmentId = $hkDefaultDepartmentId ?? null;
@@ -60,26 +60,26 @@
   <div class="stores-po-filter-row">
     <div class="stores-filter-fields">
       <div class="stores-filter-field">
-        <label class="control-label" for="storesIndentFrom">Start Date :</label>
+        <label class="control-label" for="storesIndentFrom">{{ __('Start Date :') }}</label>
         <input type="date" name="po_from" id="storesIndentFrom" class="form-control" value="{{ $poFrom }}" onchange="this.form.submit()">
       </div>
       <div class="stores-filter-field">
-        <label class="control-label" for="storesIndentTo">End Date :</label>
+        <label class="control-label" for="storesIndentTo">{{ __('End Date :') }}</label>
         <input type="date" name="po_to" id="storesIndentTo" class="form-control" value="{{ $poTo }}" onchange="this.form.submit()">
       </div>
       <div class="stores-filter-field stores-filter-field--status">
-        <label class="control-label" for="storesIndentStatus">Status :</label>
+        <label class="control-label" for="storesIndentStatus">{{ __('Status :') }}</label>
         <select name="indent_status" id="storesIndentStatus" class="form-control" onchange="this.form.submit()">
           @foreach($indentStatusFilters as $value => $label)
-            <option value="{{ $value }}" @selected($indentStatus === $value)>{{ $label }}</option>
+            <option value="{{ $value }}" @selected($indentStatus === $value)>{{ __($label) }}</option>
           @endforeach
         </select>
       </div>
       @if($indentRequesterUsesStoreCategory && ($indentCategories ?? collect())->isNotEmpty())
         <div class="stores-filter-field">
-          <label class="control-label" for="storesIndentDepartmentFilter">Department :</label>
+          <label class="control-label" for="storesIndentDepartmentFilter">{{ __('Department :') }}</label>
           <select name="indent_department" id="storesIndentDepartmentFilter" class="form-control" onchange="this.form.submit()">
-            <option value="0">All departments</option>
+            <option value="0">{{ __('All departments') }}</option>
             @foreach($indentCategories as $cat)
               @php
                 $filterDeptId = (int) ($cat->hotel_department_id ?? 0);
@@ -102,11 +102,11 @@
     <div class="stores-po-inline-actions">
       @if($storeIndentPermissions['create'])
         <button type="button" class="btn btn-stores-po-create" data-toggle="modal" data-target="#storesCreateIndentModal"
-          @if($indentRequesterUsesStoreCategory ? $indentCategories->isEmpty() : ($indentDepartments ?? collect())->isEmpty()) disabled title="Add store departments under Item Category first" @endif>
+          @if($indentRequesterUsesStoreCategory ? $indentCategories->isEmpty() : ($indentDepartments ?? collect())->isEmpty()) disabled title="{{ __('Add store departments under Item Category first') }}" @endif>
           {{ $indentCreateButtonLabel }}
         </button>
       @endif
-      <input type="search" name="po_search" class="form-control stores-po-inline-search @if(! $storeIndentPermissions['create']) stores-po-inline-search--solo @endif" placeholder="Search…" value="{{ $poSearch }}">
+      <input type="search" name="po_search" class="form-control stores-po-inline-search @if(! $storeIndentPermissions['create']) stores-po-inline-search--solo @endif" placeholder="{{ __('Search…') }}" value="{{ $poSearch }}">
     </div>
   </div>
 </form>
@@ -116,10 +116,10 @@
     <thead>
       <tr>
         <th>Indent #</th>
-        <th>Date</th>
-        <th>Status</th>
-        <th>Department</th>
-        <th class="stores-po-actions-col">Action</th>
+        <th>{{ __('Date') }}</th>
+        <th>{{ __('Status') }}</th>
+        <th>{{ __('Department') }}</th>
+        <th class="stores-po-actions-col">{{ __('Action') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -146,7 +146,7 @@
                 </form>
               @endif
               @if($storeIndentPermissions['edit'])
-                <button type="button" class="btn btn-sm stores-icon-btn text-primary js-stores-indent-edit" data-id="{{ $ind->id }}" title="Edit">
+                <button type="button" class="btn btn-sm stores-icon-btn text-primary js-stores-indent-edit" data-id="{{ $ind->id }}" title="{{ __('Edit') }}">
                   <i class="fa fa-pencil"></i>
                 </button>
               @endif
@@ -154,7 +154,7 @@
                 <form method="POST" action="{{ str_replace('__ID__', $ind->id, $indentRoutes['destroy']) }}" class="d-inline js-swal-delete">
                   @csrf
                   @method('DELETE')
-                  <button type="submit" class="stores-icon-btn text-danger" title="Delete"><i class="fa fa-trash"></i></button>
+                  <button type="submit" class="stores-icon-btn text-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></button>
                 </form>
               @endif
             @elseif($ind->isIssued())
@@ -167,12 +167,12 @@
                     data-confirm="Receive">Receive</button>
                 </form>
               @else
-                <span class="btn btn-sm btn-stores-indent-awaiting" role="status" title="Issued from main store — awaiting department to receive">Waiting for receiver</span>
+                <span class="btn btn-sm btn-stores-indent-awaiting" role="status" title="Issued from main store — awaiting department to receive">{{ __('Waiting for receiver') }}</span>
               @endif
-              <a href="#" class="stores-icon-btn text-info js-indent-view" data-indent-id="{{ $ind->id }}" title="View"><i class="fa fa-eye"></i></a>
+              <a href="#" class="stores-icon-btn text-info js-indent-view" data-indent-id="{{ $ind->id }}" title="{{ __('View') }}"><i class="fa fa-eye"></i></a>
             @elseif($ind->isReceived())
-              <span class="btn btn-sm btn-stores-indent-received" role="status" aria-label="Received">Received</span>
-              <a href="#" class="stores-icon-btn text-info js-indent-view" data-indent-id="{{ $ind->id }}" title="View"><i class="fa fa-eye"></i></a>
+              <span class="btn btn-sm btn-stores-indent-received" role="status" aria-label="{{ __('Received') }}">{{ __('Received') }}</span>
+              <a href="#" class="stores-icon-btn text-info js-indent-view" data-indent-id="{{ $ind->id }}" title="{{ __('View') }}"><i class="fa fa-eye"></i></a>
             @endif
           </td>
         </tr>
@@ -369,7 +369,7 @@
     var opt = selectedUnitOption(item);
     var sell = sellPriceForUnitOption(item, opt);
     if (!sell) {
-      $hint.text('Selling price not set on bar/PMS catalog for this item.').removeClass('text-success');
+      $hint.text(@json(__('Selling price not set on bar/PMS catalog for this item.'))).removeClass('text-success');
       return;
     }
     var issueUnit = opt && opt.unit ? opt.unit : '';

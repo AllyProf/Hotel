@@ -19,7 +19,7 @@
         <input type="hidden" name="_method" id="storesIndentMethod" value="">
         <div class="modal-header stores-modal-header">
           <h5 class="modal-title" id="storesIndentModalTitle">{{ $indentModalTitleCreate }}</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span>&times;</span></button>
         </div>
         <div class="modal-body pt-0 stores-po-modal-body">
           <div class="stores-modal-divider"></div>
@@ -29,23 +29,23 @@
             @if(! $indentHideDepartmentDisplay)
               @php $defaultDept = $indentDepartments->firstWhere('id', $hkDefaultDepartmentId); @endphp
               @if($defaultDept)
-                <p class="text-muted small mb-3">Requesting for: <strong>{{ $defaultDept->name }}</strong></p>
+                <p class="text-muted small mb-3">{{ __('Requesting for:') }}<strong>{{ $defaultDept->name }}</strong></p>
               @endif
             @endif
           @else
             <div class="row mb-3">
               <div class="col-md-6">
-                <label class="control-label">Requester Department</label>
+                <label class="control-label">{{ __('Requester Department') }}</label>
                 @if($indentRequesterUsesStoreCategory)
                   <select name="hotel_store_category_id" id="storesIndentDepartment" class="form-control" required>
-                    <option value="">Select department</option>
+                    <option value="">{{ __('Select department') }}</option>
                     @foreach($indentCategories as $dept)
                       <option value="{{ $dept->id }}">{{ $dept->name }}</option>
                     @endforeach
                   </select>
                 @else
                   <select name="hotel_department_id" id="storesIndentDepartment" class="form-control" required>
-                    <option value="">Select department</option>
+                    <option value="">{{ __('Select department') }}</option>
                     @foreach($indentDepartments as $dept)
                       <option value="{{ $dept->id }}" @selected($hkDefaultDepartmentId && (int) $dept->id === (int) $hkDefaultDepartmentId)>{{ $dept->name }}</option>
                     @endforeach
@@ -60,9 +60,9 @@
               <input type="hidden" id="storesIndentCategory" value="0">
             @else
               <div class="stores-po-entry-field">
-                <label class="control-label">Category</label>
+                <label class="control-label">{{ __('Category') }}</label>
                 <select id="storesIndentCategory" class="form-control js-stores-indent-category">
-                  <option value="0">All</option>
+                  <option value="0">{{ __('All') }}</option>
                   @foreach($indentCategories as $cat)
                     <option value="{{ $cat->id }}">{{ $cat->name }}</option>
                   @endforeach
@@ -70,32 +70,32 @@
               </div>
             @endif
             <div class="stores-po-entry-field stores-po-entry-field--item">
-              <label class="control-label">Select Item</label>
+              <label class="control-label">{{ __('Select Item') }}</label>
               <select id="storesIndentItemSelect" class="form-control js-stores-indent-item-select">
-                <option value="">Select item</option>
+                <option value="">{{ __('Select item') }}</option>
               </select>
             </div>
             @unless($indentHideUnit)
               <div class="stores-po-entry-field">
-                <label class="control-label">Issue unit</label>
+                <label class="control-label">{{ __('Issue unit') }}</label>
                 <select class="form-control js-stores-indent-unit" disabled>
-                  <option value="">Select item first</option>
+                  <option value="">{{ __('Select item first') }}</option>
                 </select>
                 <small id="storesIndentSellPriceHint" class="stores-indent-qty-hint text-muted d-block mt-1" aria-live="polite">&nbsp;</small>
               </div>
             @endunless
             <div class="stores-po-entry-field stores-po-entry-field--qty">
-              <label class="control-label">Quantity</label>
+              <label class="control-label">{{ __('Quantity') }}</label>
               <input type="number" step="0.01" min="0" class="form-control js-stores-indent-qty" value="0">
               <small id="storesIndentQtyHint" class="stores-indent-qty-hint text-muted d-block mt-1" aria-live="polite">&nbsp;</small>
             </div>
             <div class="stores-po-entry-field">
-              <label class="control-label">Comments</label>
+              <label class="control-label">{{ __('Comments') }}</label>
               <input type="text" class="form-control js-stores-indent-line-comment" maxlength="500" value="">
             </div>
             <div class="stores-po-entry-field stores-po-entry-field--action">
               <label class="control-label">&nbsp;</label>
-              <button type="button" class="btn btn-outline-primary btn-block js-stores-indent-add">Add item</button>
+              <button type="button" class="btn btn-outline-primary btn-block js-stores-indent-add">{{ __('Add item') }}</button>
             </div>
           </div>
 
@@ -103,17 +103,17 @@
             <table class="table table-bordered stores-po-table mb-0">
               <thead>
                 <tr>
-                  <th>Name</th>
-                  <th>Qty</th>
-                  <th>Sell price</th>
-                  <th>Comments</th>
+                  <th>{{ __('Name') }}</th>
+                  <th>{{ __('Qty') }}</th>
+                  <th>{{ __('Sell price') }}</th>
+                  <th>{{ __('Comments') }}</th>
                   <th style="width:40px"></th>
                 </tr>
               </thead>
               <tbody id="storesIndentItemsBody"></tbody>
               <tfoot>
                 <tr>
-                  <td>Total</td>
+                  <td>{{ __('Total') }}</td>
                   <td id="storesIndentSumQty">0</td>
                   <td></td>
                   <td colspan="2"></td>
@@ -123,8 +123,8 @@
           </div>
         </div>
         <div class="modal-footer stores-po-modal-footer">
-          <button type="button" class="btn btn-outline-danger" data-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-stores-outline" id="storesIndentSubmit" disabled>Submit</button>
+          <button type="button" class="btn btn-outline-danger" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="submit" class="btn btn-stores-outline" id="storesIndentSubmit" disabled>{{ __('Submit') }}</button>
         </div>
       </form>
     </div>

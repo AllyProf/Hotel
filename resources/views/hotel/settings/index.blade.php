@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Live Hotel Settings')
+@section('title', __('Live Hotel Settings'))
 
 @push('styles')
   <style>
@@ -14,16 +14,18 @@
     }
     .hotel-settings-tabs a {
       padding: 10px 16px;
-      color: #333 !important;
+      color: #333;
       font-weight: 600;
       border-bottom: 3px solid transparent;
       margin-bottom: -2px;
       text-decoration: none;
     }
     .hotel-settings-tabs a.active {
-      color: #940000 !important;
+      color: #940000;
       border-bottom-color: #940000;
     }
+    html[data-hotel-theme="dark"] .hotel-settings-tabs a { color: var(--hotel-dark-text, #eef1f4); }
+    html[data-hotel-theme="dark"] .hotel-settings-tabs a.active { color: #f3c1c1; border-bottom-color: #f3c1c1; }
     .settings-section-title {
       font-weight: 700;
       margin: 20px 0 12px;
@@ -122,13 +124,13 @@
 
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-cog"></i> Live Hotel Settings</h1>
-      <p>Configure hotel, PMS, booking engine, and integrations</p>
+      <h1><i class="fa fa-cog"></i> {{ __('Live Hotel Settings') }}</h1>
+      <p>{{ __('Configure hotel, PMS, booking engine, and integrations') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">Dashboard</a></li>
-      <li class="breadcrumb-item"><a href="#">Settings</a></li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('Dashboard') }}</a></li>
+      <li class="breadcrumb-item"><a href="#">{{ __('Settings') }}</a></li>
     </ul>
   </div>
 
@@ -140,6 +142,10 @@
 
           @if($tab === 'hotel')
             @include('hotel.settings.partials.tab-hotel')
+          @elseif($tab === 'operations')
+            @include('hotel.settings.partials.tab-operations')
+          @elseif($tab === 'guest')
+            @include('hotel.settings.partials.tab-guest')
           @elseif($tab === 'rooms')
             @include('hotel.settings.partials.tab-rooms')
           @elseif($tab === 'rateplan')
@@ -165,21 +171,21 @@
               'procSettingsKey' => 'hk_procurement',
               'procSettingsTab' => 'hk_procurement',
               'procModuleLabel' => 'Housekeeping',
-              'procModuleHint' => 'Send purchase lists from <strong>ERP → Maintenance &amp; HK</strong> (Purchase lists tab).',
+              'procModuleHint' => __('Send purchase lists from :module (Purchase lists tab).', ['module' => '<strong>'.e(__('ERP → Maintenance & HK')).'</strong>']),
             ])
           @elseif($tab === 'laundry_procurement')
             @include('hotel.settings.partials.tab-procurement-settings', [
               'procSettingsKey' => 'laundry_procurement',
               'procSettingsTab' => 'laundry_procurement',
               'procModuleLabel' => 'Laundry',
-              'procModuleHint' => 'Send purchase lists from <strong>PMS → Laundry</strong> (Purchase lists tab).',
+              'procModuleHint' => __('Send purchase lists from :module (Purchase lists tab).', ['module' => '<strong>'.e(__('PMS → Laundry')).'</strong>']),
             ])
           @elseif($tab === 'reception_procurement')
             @include('hotel.settings.partials.tab-procurement-settings', [
               'procSettingsKey' => 'reception_procurement',
               'procSettingsTab' => 'reception_procurement',
               'procModuleLabel' => 'Reception',
-              'procModuleHint' => 'Send purchase lists from <strong>ERP → Reception</strong>.',
+              'procModuleHint' => __('Send purchase lists from :module.', ['module' => '<strong>'.e(__('ERP → Reception')).'</strong>']),
             ])
           @elseif($tab === 'be')
             @include('hotel.settings.partials.tab-be')

@@ -42,16 +42,16 @@
 
 @if($purchaseList->isAccountingRejected() && ! $locked)
   <div class="alert alert-danger mb-3">
-    <strong>Accountant rejected this budget.</strong>
+    <strong>{{ __('Accountant rejected this budget.') }}</strong>
     @if($purchaseList->accounting_notes)
       {{ $purchaseList->accounting_notes }}
     @endif
   </div>
 @endif
 @if($submitted)
-  <div class="alert alert-success">Budget submitted to <strong>Accounts</strong>. Finalize under ERP → Accounts → Purchase budgets (approve or reject).</div>
+  <div class="alert alert-success">{{ __('Budget submitted to') }}<strong>{{ __('Accounts') }}</strong>. Finalize under ERP → Accounts → Purchase budgets (approve or reject).</div>
 @elseif($saved)
-  <div class="alert alert-info">Draft saved. You can continue editing and submit the budget when ready.</div>
+  <div class="alert alert-info">{{ __('Draft saved. You can continue editing and submit the budget when ready.') }}</div>
 @endif
 @if(session('error'))
   <div class="alert alert-danger">{{ session('error') }}</div>
@@ -66,24 +66,24 @@
   <div class="stores-respond-form-fields mb-3">
   <div class="stores-filter-fields mb-0">
     <div class="stores-filter-field">
-      <span class="control-label d-block text-muted small">Department</span>
+      <span class="control-label d-block text-muted small">{{ __('Department') }}</span>
       <strong>{{ $purchaseList->department?->name ?? '—' }}</strong>
     </div>
     <div class="stores-filter-field">
-      <span class="control-label d-block text-muted small">Requested by</span>
+      <span class="control-label d-block text-muted small">{{ __('Requested by') }}</span>
       <strong>{{ $purchaseList->creator?->name ?? '—' }}</strong>
     </div>
     <div class="stores-filter-field">
-      <span class="control-label d-block text-muted small">Sent</span>
+      <span class="control-label d-block text-muted small">{{ __('Sent') }}</span>
       <strong>{{ $purchaseList->sent_at?->format('d M Y H:i') ?? '—' }}</strong>
     </div>
     <div class="stores-filter-field">
-      <span class="control-label d-block text-muted small">Status</span>
+      <span class="control-label d-block text-muted small">{{ __('Status') }}</span>
       <strong>{{ $purchaseList->recipientStatusLabel() }}</strong>
     </div>
     @if($locked && $purchaseList->vendor)
       <div class="stores-filter-field">
-        <span class="control-label d-block text-muted small">Supplier</span>
+        <span class="control-label d-block text-muted small">{{ __('Supplier') }}</span>
         <strong>{{ $purchaseList->vendor->name }}</strong>
       </div>
     @endif
@@ -91,23 +91,23 @@
   </div>
 @else
   <div class="row mb-4">
-    <div class="col-md-3"><strong>Department</strong><br>{{ $purchaseList->department?->name ?? '—' }}</div>
-    <div class="col-md-3"><strong>Requested by</strong><br>{{ $purchaseList->creator?->name ?? '—' }}</div>
-    <div class="col-md-3"><strong>Sent</strong><br>{{ $purchaseList->sent_at?->format('d M Y H:i') ?? '—' }}</div>
-    <div class="col-md-3"><strong>Status</strong><br>{{ $purchaseList->recipientStatusLabel() }}</div>
+    <div class="col-md-3"><strong>{{ __('Department') }}</strong><br>{{ $purchaseList->department?->name ?? '—' }}</div>
+    <div class="col-md-3"><strong>{{ __('Requested by') }}</strong><br>{{ $purchaseList->creator?->name ?? '—' }}</div>
+    <div class="col-md-3"><strong>{{ __('Sent') }}</strong><br>{{ $purchaseList->sent_at?->format('d M Y H:i') ?? '—' }}</div>
+    <div class="col-md-3"><strong>{{ __('Status') }}</strong><br>{{ $purchaseList->recipientStatusLabel() }}</div>
   </div>
   @if($locked && $purchaseList->vendor)
-    <p class="mb-3"><strong>Supplier:</strong> {{ $purchaseList->vendor->name }}</p>
+    <p class="mb-3"><strong>{{ __('Supplier:') }}</strong> {{ $purchaseList->vendor->name }}</p>
   @endif
 @endif
 
 @if($purchaseList->notes)
-  <p class="mb-3"><strong>Request notes:</strong> {{ $purchaseList->notes }}</p>
+  <p class="mb-3"><strong>{{ __('Request notes:') }}</strong> {{ $purchaseList->notes }}</p>
 @endif
 
 @if($locked)
   @if($purchaseList->recipient_notes)
-    <p class="mb-3"><strong>Recipient notes:</strong> {{ $purchaseList->recipient_notes }}</p>
+    <p class="mb-3"><strong>{{ __('Recipient notes:') }}</strong> {{ $purchaseList->recipient_notes }}</p>
   @endif
   @include('hotel.erp.bar.partials._purchase-list-budget-table', [
     'purchaseList' => $purchaseList,
@@ -128,16 +128,16 @@
     @if($storesTemplate)
       <div class="stores-respond-form-fields">
         <div class="form-group">
-          <label class="control-label">Supplier <span class="text-danger">*</span></label>
+          <label class="control-label">{{ __('Supplier') }}<span class="text-danger">*</span></label>
           <select name="hotel_vendor_id" class="{{ $inputClass }}" required
             @if($purchaseListVendors->isEmpty()) disabled @endif>
-            <option value="">Select supplier</option>
+            <option value="">{{ __('Select supplier') }}</option>
             @foreach($purchaseListVendors as $vendor)
               <option value="{{ $vendor->id }}" @selected($selectedVendorId === (int) $vendor->id)>{{ $vendor->name }}</option>
             @endforeach
           </select>
           @if($purchaseListVendors->isEmpty())
-            <p class="text-muted small mb-0 mt-1">Add vendors under <a href="{{ route('hotel.stores.index', ['tab' => 'settings', 'settings' => 'vendor']) }}">Stores → Settings → Vendor</a> first.</p>
+            <p class="text-muted small mb-0 mt-1">{{ __('Add vendors under') }}<a href="{{ route('hotel.stores.index', ['tab' => 'settings', 'settings' => 'vendor']) }}">Stores → Settings → Vendor</a>{{ __('first.') }}</p>
           @endif
           @error('hotel_vendor_id')
             <span class="text-danger small">{{ $message }}</span>
@@ -147,14 +147,14 @@
           <div class="row">
             <div class="col-md-6">
               <div class="form-group mb-md-0">
-                <label class="control-label">Your name</label>
+                <label class="control-label">{{ __('Your name') }}</label>
                 <input type="text" class="{{ $inputClass }}" name="responder_name" maxlength="120" required
                   value="{{ old('responder_name') }}">
               </div>
             </div>
             <div class="col-md-6">
               <div class="form-group mb-md-0">
-                <label class="control-label">Your email</label>
+                <label class="control-label">{{ __('Your email') }}</label>
                 <input type="email" class="{{ $inputClass }}" name="responder_email" maxlength="160" required
                   value="{{ old('responder_email') }}">
               </div>
@@ -162,33 +162,33 @@
           </div>
         @endif
         <div class="form-group mb-0">
-          <label class="control-label">Notes for requesting department (optional)</label>
+          <label class="control-label">{{ __('Notes for requesting department (optional)') }}</label>
           <textarea class="{{ $inputClass }}" name="recipient_notes" rows="2" maxlength="2000">{{ old('recipient_notes', $purchaseList->recipient_notes) }}</textarea>
         </div>
       </div>
       <div class="stores-respond-line-toolbar">
-        <label class="control-label mb-0">Line items</label>
-        <button type="button" class="btn btn-stores-outline js-bar-respond-add-line"><i class="fa fa-plus"></i> Add line</button>
+        <label class="control-label mb-0">{{ __('Line items') }}</label>
+        <button type="button" class="btn btn-stores-outline js-bar-respond-add-line"><i class="fa fa-plus"></i>{{ __('Add line') }}</button>
       </div>
       @if($pickableItems->isEmpty())
-        <p class="text-muted small stores-respond-hint">Item search: register products under <a href="{{ route('hotel.bar.index', ['tab' => 'items']) }}">Bar → Items</a> first.</p>
+        <p class="text-muted small stores-respond-hint">{{ __('Item search: register products under') }}<a href="{{ route('hotel.bar.index', ['tab' => 'items']) }}">Bar → Items</a>{{ __('first.') }}</p>
       @else
-        <p class="text-muted small stores-respond-hint">Type in <strong>Item</strong> to search registered bar products (or add a custom name).</p>
+        <p class="text-muted small stores-respond-hint">{{ __('Type in') }}<strong>{{ __('Item') }}</strong>{{ __('to search registered bar products (or add a custom name).') }}</p>
       @endif
     @else
       <div class="row mb-3">
         <div class="col-md-12">
           <div class="form-group mb-md-0">
-            <label class="control-label">Supplier <span class="text-danger">*</span></label>
+            <label class="control-label">{{ __('Supplier') }}<span class="text-danger">*</span></label>
             <select name="hotel_vendor_id" class="{{ $inputClass }}" required
               @if($purchaseListVendors->isEmpty()) disabled @endif>
-              <option value="">Select supplier</option>
+              <option value="">{{ __('Select supplier') }}</option>
               @foreach($purchaseListVendors as $vendor)
                 <option value="{{ $vendor->id }}" @selected($selectedVendorId === (int) $vendor->id)>{{ $vendor->name }}</option>
               @endforeach
             </select>
             @if($purchaseListVendors->isEmpty())
-              <p class="text-muted small mb-0 mt-1">Add vendors under <a href="{{ route('hotel.stores.index', ['tab' => 'settings', 'settings' => 'vendor']) }}">Stores → Settings → Vendor</a> first.</p>
+              <p class="text-muted small mb-0 mt-1">{{ __('Add vendors under') }}<a href="{{ route('hotel.stores.index', ['tab' => 'settings', 'settings' => 'vendor']) }}">Stores → Settings → Vendor</a>{{ __('first.') }}</p>
             @endif
             @error('hotel_vendor_id')
               <span class="text-danger small">{{ $message }}</span>
@@ -201,14 +201,14 @@
         <div class="row mb-3">
           <div class="col-md-6">
             <div class="form-group mb-md-0">
-              <label class="control-label">Your name</label>
+              <label class="control-label">{{ __('Your name') }}</label>
               <input type="text" class="{{ $inputClass }}" name="responder_name" maxlength="120" required
                 value="{{ old('responder_name') }}">
             </div>
           </div>
           <div class="col-md-6">
             <div class="form-group mb-md-0">
-              <label class="control-label">Your email</label>
+              <label class="control-label">{{ __('Your email') }}</label>
               <input type="email" class="{{ $inputClass }}" name="responder_email" maxlength="160" required
                 value="{{ old('responder_email') }}">
             </div>
@@ -217,18 +217,18 @@
       @endif
 
       <div class="form-group">
-        <label class="control-label">Notes for requesting department (optional)</label>
+        <label class="control-label">{{ __('Notes for requesting department (optional)') }}</label>
         <textarea class="{{ $inputClass }}" name="recipient_notes" rows="2" maxlength="2000">{{ old('recipient_notes', $purchaseList->recipient_notes) }}</textarea>
       </div>
 
       <div class="d-flex justify-content-between align-items-center mb-2">
-        <label class="control-label mb-0">Line items</label>
-        <button type="button" class="btn btn-sm btn-light border js-bar-respond-add-line"><i class="fa fa-plus"></i> Add line</button>
+        <label class="control-label mb-0">{{ __('Line items') }}</label>
+        <button type="button" class="btn btn-sm btn-light border js-bar-respond-add-line"><i class="fa fa-plus"></i>{{ __('Add line') }}</button>
       </div>
       @if($pickableItems->isEmpty())
-        <p class="text-muted small mb-2">Item search: register products under <a href="{{ route('hotel.bar.index', ['tab' => 'items']) }}">Bar → Items</a> first.</p>
+        <p class="text-muted small mb-2">{{ __('Item search: register products under') }}<a href="{{ route('hotel.bar.index', ['tab' => 'items']) }}">Bar → Items</a>{{ __('first.') }}</p>
       @else
-        <p class="text-muted small mb-2">Type in <strong>Item</strong> to search registered bar products (or add a custom name).</p>
+        <p class="text-muted small mb-2">{{ __('Type in') }}<strong>{{ __('Item') }}</strong>{{ __('to search registered bar products (or add a custom name).') }}</p>
       @endif
     @endif
 
@@ -245,12 +245,12 @@
         </colgroup>
         <thead>
           <tr>
-            <th style="width: 200px; max-width: 200px;">Item</th>
-            <th style="width:120px;min-width:120px;">Qty</th>
-            <th style="width:150px;min-width:150px;">Unit</th>
-            <th style="width:160px;min-width:160px;">Expected price</th>
-            <th style="width:110px;min-width:110px;" class="text-right">Line total</th>
-            <th style="width:150px;">Notes</th>
+            <th style="width: 200px; max-width: 200px;">{{ __('Item') }}</th>
+            <th style="width:120px;min-width:120px;">{{ __('Qty') }}</th>
+            <th style="width:150px;min-width:150px;">{{ __('Unit') }}</th>
+            <th style="width:160px;min-width:160px;">{{ __('Expected price') }}</th>
+            <th style="width:110px;min-width:110px;" class="text-right">{{ __('Line total') }}</th>
+            <th style="width:150px;">{{ __('Notes') }}</th>
             <th style="width:36px;"></th>
           </tr>
         </thead>
@@ -300,24 +300,21 @@
 
     @if($storesTemplate)
       <div class="stores-total-value text-right mb-0">
-        <strong>Budget total:</strong>
+        <strong>{{ __('Budget total:') }}</strong>
         <span class="js-bar-respond-grand-total">0.00</span> {{ $currency }}
       </div>
       <div class="stores-respond-footer">
-        <button type="submit" name="action" value="draft" class="btn btn-stores-outline">Save draft</button>
+        <button type="submit" name="action" value="draft" class="btn btn-stores-outline">{{ __('Save draft') }}</button>
         <button type="submit" name="action" value="submit" class="btn btn-stores-outline">
-          <i class="fa fa-check"></i> Submit to Accounts
-        </button>
+          <i class="fa fa-check"></i>{{ __('Submit to Accounts') }}</button>
       </div>
     @else
-      <p class="text-right mt-3 mb-0" style="font-size:16px;font-weight:700;color:#940000;">
-        Budget total: <span class="js-bar-respond-grand-total">0.00</span> {{ $currency }}
+      <p class="text-right mt-3 mb-0" style="font-size:16px;font-weight:700;color:#940000;">{{ __('Budget total:') }}<span class="js-bar-respond-grand-total">0.00</span> {{ $currency }}
       </p>
       <div class="tile-footer px-0 pb-0 mt-4">
-        <button type="submit" name="action" value="draft" class="btn btn-light border mr-2">Save draft</button>
+        <button type="submit" name="action" value="draft" class="btn btn-light border mr-2">{{ __('Save draft') }}</button>
         <button type="submit" name="action" value="submit" class="btn btn-primary">
-          <i class="fa fa-check"></i> Submit to Accounts
-        </button>
+          <i class="fa fa-check"></i>{{ __('Submit to Accounts') }}</button>
       </div>
     @endif
   </form>

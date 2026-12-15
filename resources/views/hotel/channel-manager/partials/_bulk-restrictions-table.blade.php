@@ -13,16 +13,16 @@
       <tr>
         <th class="col-check"><input type="checkbox" class="js-bulk-check-all" data-target="{{ $checkGroup }}"></th>
         <th>{{ $secondCol }}</th>
-        <th>Stop Sell <span class="text-muted">NO | YES</span></th>
-        <th>Close On Arrival</th>
-        <th>Close On Departure</th>
-        <th>Minimum Stay</th>
-        <th>Minimum Stay Arrival</th>
-        <th>Maximum Stay</th>
-        <th>Maximum Stay Arrival</th>
-        <th>Exact Stay Arrival</th>
-        <th>Minimum Advance Reservation</th>
-        <th>Maximum Advance Reservation</th>
+        <th>{{ __('Stop Sell') }} <span class="text-muted">{{ __('NO | YES') }}</span></th>
+        <th>{{ __('Close On Arrival') }}</th>
+        <th>{{ __('Close On Departure') }}</th>
+        <th>{{ __('Minimum Stay') }}</th>
+        <th>{{ __('Minimum Stay Arrival') }}</th>
+        <th>{{ __('Maximum Stay') }}</th>
+        <th>{{ __('Maximum Stay Arrival') }}</th>
+        <th>{{ __('Exact Stay Arrival') }}</th>
+        <th>{{ __('Minimum Advance Reservation') }}</th>
+        <th>{{ __('Maximum Advance Reservation') }}</th>
       </tr>
     </thead>
     <tbody>
@@ -35,12 +35,12 @@
           <td>{{ $label }}</td>
           <td>
             <div class="bulk-stop-toggle">
-              <span>NO</span>
+              <span>{{ __('NO') }}</span>
               <label class="bulk-stop-switch mb-0">
                 <input type="checkbox" name="restrictions[{{ $namePrefix }}_{{ $id }}][stop_sell]" value="1">
                 <span class="bulk-stop-track"></span>
               </label>
-              <span>YES</span>
+              <span>{{ __('YES') }}</span>
             </div>
           </td>
           <td><input type="checkbox" name="restrictions[{{ $namePrefix }}_{{ $id }}][close_on_arrival]" value="1"></td>
@@ -54,7 +54,7 @@
           <td><input type="number" min="0" name="restrictions[{{ $namePrefix }}_{{ $id }}][max_advance]"></td>
         </tr>
       @empty
-        <tr><td colspan="12">No items configured.</td></tr>
+        <tr><td colspan="12">{{ __('No items configured.') }}</td></tr>
       @endforelse
     </tbody>
   </table>

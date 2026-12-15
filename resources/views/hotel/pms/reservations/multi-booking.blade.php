@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Create Multi Booking')
+@section('title', __('Create Multi Booking'))
 
 @push('styles')
   <style>
@@ -226,8 +226,8 @@
   @endphp
 
   <div class="mb-page-head">
-    <h3>Create Multi Booking</h3>
-    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">Back</a>
+    <h3>{{ __('Create Multi Booking') }}</h3>
+    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">{{ __('Back') }}</a>
   </div>
 
   <div class="tile">

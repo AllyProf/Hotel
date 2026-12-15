@@ -8,15 +8,15 @@
   <input type="hidden" name="tab" value="rateplan">
 
   <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
-    <h4 class="settings-section-title mb-0">Prices</h4>
+    <h4 class="settings-section-title mb-0">{{ __('Prices') }}</h4>
     <button type="button" class="btn btn-primary btn-sm" id="addRateplanBtn" @disabled($hotel->rooms->isEmpty())>
-      <i class="fa fa-plus"></i> Add Price
+      <i class="fa fa-plus"></i> {{ __('Add Price') }}
     </button>
   </div>
 
   @if($hotel->rooms->isEmpty())
     <div class="alert alert-warning py-2 small mb-3">
-      Create a room type first under <a href="{{ route('hotel.rooms.index') }}">Rooms</a>.
+      Create a room type first under <a href="{{ route('hotel.rooms.index') }}">{{ __('Rooms') }}</a>.
     </div>
   @endif
 
@@ -25,12 +25,12 @@
       <thead>
         <tr>
           <th style="width:48px"></th>
-          <th>Room</th>
-          <th>Meals included</th>
-          <th>Local price</th>
-          <th>Local currency</th>
-          <th>Intl price</th>
-          <th>Intl currency</th>
+          <th>{{ __('Room') }}</th>
+          <th>{{ __('Meals included') }}</th>
+          <th>{{ __('Local price') }}</th>
+          <th>{{ __('Local currency') }}</th>
+          <th>{{ __('Intl price') }}</th>
+          <th>{{ __('Intl currency') }}</th>
         </tr>
       </thead>
       <tbody id="rateplansBody">
@@ -43,7 +43,7 @@
           ])
         @empty
           <tr id="rateplansEmptyState">
-            <td colspan="7" class="text-muted text-center py-4">No prices yet.</td>
+            <td colspan="7" class="text-muted text-center py-4">{{ __('No prices yet.') }}</td>
           </tr>
         @endforelse
       </tbody>
@@ -67,7 +67,7 @@
   </template>
 
   <div class="settings-save-bar">
-    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Prices</button>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Prices') }}</button>
   </div>
 </form>
 
@@ -107,7 +107,7 @@
         }
 
         if ($('.rateplan-row:not(.is-deleted)').length === 0 && $('#rateplansEmptyState').length === 0) {
-          $('#rateplansBody').append('<tr id="rateplansEmptyState"><td colspan="7" class="text-muted text-center py-4">No prices yet.</td></tr>');
+          $('#rateplansBody').append('<tr id="rateplansEmptyState"><td colspan="7" class="text-muted text-center py-4">{{ __('No prices yet.') }}</td></tr>');
         }
       });
     });

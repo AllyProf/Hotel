@@ -6,7 +6,7 @@
 
 <span class="lb-channel-cell">
   @if($isLive)
-    <span class="lb-live-dot" title="Received recently"></span>
+    <span class="lb-live-dot" title="{{ __('Received recently') }}"></span>
   @endif
   <span class="lb-source {{ $badgeClass }}">{{ $label }}</span>
 </span>

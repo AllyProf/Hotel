@@ -11,6 +11,7 @@ class HotelRoomUnit extends Model
 
     public const STATUS_DIRTY = 'dirty';
 
+    /** Physically serviced; front desk / supervisor inspection still required before sell. */
     public const STATUS_CLEANED = 'cleaned';
 
     public const STATUS_MAINTENANCE = 'maintenance';

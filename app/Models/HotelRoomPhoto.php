@@ -12,6 +12,9 @@ class HotelRoomPhoto extends Model
         'hotel_id',
         'hotel_room_id',
         'path',
+        'width',
+        'height',
+        'bytes',
         'caption',
         'sort_order',
         'is_primary',
@@ -21,7 +24,15 @@ class HotelRoomPhoto extends Model
     {
         return [
             'is_primary' => 'boolean',
+            'width' => 'integer',
+            'height' => 'integer',
+            'bytes' => 'integer',
         ];
+    }
+
+    public function pixelCount(): int
+    {
+        return max(0, (int) $this->width) * max(0, (int) $this->height);
     }
 
     protected static function booted(): void
@@ -45,6 +56,15 @@ class HotelRoomPhoto extends Model
 
     public function url(): string
     {
-        return Storage::disk('public')->url($this->path);
+        $path = ltrim(str_replace('\\', '/', (string) $this->path), '/');
+        $base = rtrim(request()->getBasePath(), '/');
+
+        // Prefer the public/storage symlink (static file, no session cookies).
+        // Fall back to MediaController when the symlink file is missing.
+        if ($path !== '' && Storage::disk('public')->exists($path)) {
+            return $base.'/storage/'.$path;
+        }
+
+        return $base.'/media/'.$path;
     }
 }

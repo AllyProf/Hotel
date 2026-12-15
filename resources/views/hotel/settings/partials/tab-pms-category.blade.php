@@ -3,10 +3,10 @@
   @method('PUT')
   <input type="hidden" name="tab" value="pms-category">
 
-  <h4 class="settings-section-title">Category</h4>
+  <h4 class="settings-section-title">{{ __('Category') }}</h4>
   <div class="table-responsive">
     <table class="table table-bordered settings-table">
-      <thead><tr><th>Sr.</th><th>Category Name</th><th>Services</th><th>Comments</th></tr></thead>
+      <thead><tr><th>{{ __('Sr.') }}</th><th>{{ __('Category Name') }}</th><th>{{ __('Services') }}</th><th>{{ __('Comments') }}</th></tr></thead>
       <tbody>
         @foreach($hotel->pmsCategories as $index => $cat)
           <tr>
@@ -21,6 +21,6 @@
   </div>
 
   <div class="settings-save-bar">
-    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Categories</button>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Categories') }}</button>
   </div>
 </form>

@@ -8,7 +8,7 @@
       jQuery(function ($) {
         $('.select2-currency').each(function () {
           if ($(this).hasClass('select2-hidden-accessible')) return;
-          $(this).select2({ width: '100%', placeholder: 'Search currency…' });
+          $(this).select2({ width: '100%', placeholder: @json(__('Search currency…')) });
         });
       });
     </script>

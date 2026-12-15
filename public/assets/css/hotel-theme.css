@@ -1,0 +1,2107 @@
+/* Content wallpaper — cream/dark base + WhatsApp-like faded doodle strips */
+html:not([data-hotel-theme="dark"]) .app-content {
+  background-color: #efe8e1 !important;
+  background-image: url("../img/content-doodle.svg") !important;
+  background-repeat: repeat !important;
+  background-size: 320px 572px !important;
+  background-position: center top !important;
+  background-attachment: scroll !important;
+}
+
+html[data-hotel-theme="dark"] .app-content {
+  background-color: var(--hotel-dark-bg, #121417) !important;
+  background-image: url("../img/content-doodle-dark.svg") !important;
+  background-repeat: repeat !important;
+  background-size: 320px 572px !important;
+  background-position: center top !important;
+  background-attachment: scroll !important;
+}
+
+@media print {
+  html:not([data-hotel-theme="dark"]) .app-content,
+  html[data-hotel-theme="dark"] .app-content {
+    background-image: none !important;
+  }
+}
+
+/* Allow suggestion panel to drop below the header chrome */
+.app-header,
+.app-header__bar {
+  overflow: visible !important;
+}
+
+/* Header bar: branch left, tools clustered right (always LTR for chrome) */
+.app-header__bar {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  direction: ltr;
+  padding-right: 2px;
+}
+
+.app-header__spacer {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.app-header__left {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-right: auto;
+}
+
+.app-header__right {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  min-width: 0;
+}
+
+.app-header-clock {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 1px;
+  min-width: 0;
+  padding: 2px 8px;
+  border: 1px solid rgba(148, 0, 0, 0.14);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.92);
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.app-header-clock__date {
+  font-size: 10px;
+  font-weight: 650;
+  color: rgba(26, 18, 16, 0.72);
+  letter-spacing: 0.01em;
+}
+
+.app-header-clock__time {
+  font-size: 12px;
+  font-weight: 700;
+  color: #1a1210;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+.app-header-search {
+  position: relative;
+  flex: 0 0 auto;
+  width: 148px;
+  max-width: 148px;
+  display: flex;
+  align-items: center;
+  margin-left: 0;
+  margin-right: 0;
+  z-index: 1080;
+}
+
+.app-header-search__icon {
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(26, 18, 16, 0.45);
+  font-size: 11px;
+  pointer-events: none;
+  line-height: 1;
+  z-index: 1;
+}
+
+.app-header-search__input {
+  width: 100%;
+  height: 28px;
+  padding: 0 30px 0 26px;
+  border: 1px solid rgba(148, 0, 0, 0.16);
+  border-radius: 6px;
+  background: #fff;
+  color: #111 !important;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 28px;
+  outline: none;
+}
+
+.app-header-search__input::placeholder {
+  color: rgba(26, 18, 16, 0.45);
+}
+
+.app-header-search__input:focus {
+  border-color: var(--brand, #940000);
+  box-shadow: 0 0 0 2px rgba(148, 0, 0, 0.12);
+}
+
+.app-header-search__btn {
+  position: absolute;
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--brand, #940000);
+  color: #fff !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.app-header-search__btn:hover,
+.app-header-search__btn:focus {
+  background: var(--brand-dark, #6e0000);
+  color: #fff !important;
+}
+
+.app-header-search__panel {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: auto;
+  width: min(320px, 82vw);
+  max-height: min(420px, 65vh);
+  overflow: auto;
+  padding: 4px;
+  border: 1px solid rgba(148, 0, 0, 0.14);
+  border-radius: 6px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(26, 18, 16, 0.14);
+  z-index: 1090;
+  display: block;
+}
+
+.app-header-search__panel[hidden] {
+  display: none !important;
+}
+
+.app-header-search__item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #1a1210;
+  text-align: left;
+  cursor: pointer;
+}
+
+.app-header-search__item i {
+  width: 16px;
+  flex: 0 0 auto;
+  color: var(--brand, #940000);
+  text-align: center;
+}
+
+.app-header-search__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.app-header-search__text strong {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-header-search__text small {
+  font-size: 10px;
+  color: rgba(26, 18, 16, 0.55);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.app-header-search__go-label {
+  flex: 0 0 auto;
+  font-size: 10px;
+  font-weight: 650;
+  color: var(--brand, #940000);
+  opacity: 0.75;
+}
+
+.app-header-search__item:hover,
+.app-header-search__item.is-active {
+  background: rgba(148, 0, 0, 0.08);
+}
+
+.app-header-search__empty {
+  padding: 12px 10px;
+  font-size: 12px;
+  color: rgba(26, 18, 16, 0.55);
+}
+
+html[data-hotel-theme][data-sidebar-style] .app-header-clock {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+html[data-hotel-theme][data-sidebar-style] .app-header-clock__date {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+html[data-hotel-theme][data-sidebar-style] .app-header-clock__time {
+  color: #fff;
+}
+
+html[data-hotel-theme="dark"] .app-header-clock {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-hotel-theme="dark"] .app-header-clock__date {
+  color: rgba(238, 241, 244, 0.7);
+}
+
+html[data-hotel-theme="dark"] .app-header-clock__time {
+  color: #eef1f4;
+}
+
+@media (max-width: 767.98px) {
+  .app-header__right {
+    gap: 4px;
+  }
+
+  .app-header-clock {
+    padding: 2px 6px;
+  }
+
+  .app-header-clock__date {
+    font-size: 9px;
+  }
+
+  .app-header-clock__time {
+    font-size: 11px;
+  }
+
+  .app-header-search {
+    width: 118px;
+    max-width: 118px;
+    margin-right: 0;
+  }
+
+  .app-header-search__input {
+    height: 26px;
+    line-height: 26px;
+    font-size: 10px;
+    padding-right: 28px;
+  }
+
+  .app-header-search__btn {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .app-header-clock__date {
+    display: none;
+  }
+}
+
+.app-nav.app-nav--tools {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 1px;
+  margin: 0;
+  margin-left: 0;
+  padding: 2px;
+  list-style: none;
+  border-radius: 6px;
+  background: rgba(148, 0, 0, 0.06);
+  border: 1px solid rgba(148, 0, 0, 0.1);
+}
+
+.app-nav.app-nav--tools > li {
+  margin: 0;
+}
+
+.app-nav.app-nav--tools .app-nav__item,
+.app-nav.app-nav--tools .hotel-chrome-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 28px;
+  padding: 0 8px !important;
+  line-height: 1;
+  border-radius: 4px;
+  color: var(--brand-dark) !important;
+}
+
+.app-nav.app-nav--tools .app-nav__item:hover,
+.app-nav.app-nav--tools .app-nav__item:focus,
+.app-nav.app-nav--tools .hotel-chrome-toggle:hover,
+.app-nav.app-nav--tools .hotel-chrome-toggle:focus {
+  background: rgba(148, 0, 0, 0.1) !important;
+  color: var(--brand) !important;
+}
+
+.app-header .branch-switcher {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.app-header .branch-switcher__toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  max-width: min(260px, 42vw);
+  min-height: 36px;
+  padding: 0 12px !important;
+  border-radius: 10px;
+  line-height: 1;
+}
+
+.app-header .branch-switcher__label {
+  max-width: 160px;
+}
+
+.app-header .branch-switcher__menu {
+  left: 0;
+  right: auto;
+}
+
+/* Header language + theme chrome */
+.hotel-chrome-toggle {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 6px;
+}
+
+.hotel-chrome-toggle__text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.hotel-chrome-caret {
+  font-size: 11px;
+  opacity: 0.75;
+}
+
+.hotel-theme-icon-light {
+  display: none;
+}
+
+html[data-hotel-theme="dark"] .hotel-theme-icon-dark {
+  display: none;
+}
+
+html[data-hotel-theme="dark"] .hotel-theme-icon-light {
+  display: inline-block;
+}
+
+.hotel-chrome-menu {
+  min-width: 180px;
+  padding-top: 0;
+  margin-top: 8px;
+}
+
+.hotel-chrome-menu .dropdown-header {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hotel-chrome-item {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.hotel-chrome-item.is-active,
+.hotel-chrome-item[aria-pressed="true"] {
+  color: var(--brand) !important;
+  font-weight: 700;
+  background: rgba(148, 0, 0, 0.08);
+}
+
+.hotel-chrome-code {
+  min-width: 28px;
+  font-weight: 700;
+}
+
+html[data-hotel-theme="dark"] .app-nav.app-nav--tools {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-hotel-theme="dark"] .app-nav.app-nav--tools .app-nav__item,
+html[data-hotel-theme="dark"] .app-nav.app-nav--tools .hotel-chrome-toggle {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-nav.app-nav--tools .app-nav__item:hover,
+html[data-hotel-theme="dark"] .app-nav.app-nav--tools .app-nav__item:focus {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+}
+
+@media (max-width: 767.98px) {
+  .app-header__bar {
+    gap: 6px;
+    padding-right: 0;
+  }
+
+  .app-nav.app-nav--tools {
+    gap: 0;
+    padding: 1px;
+  }
+
+  .app-nav.app-nav--tools .app-nav__item,
+  .app-nav.app-nav--tools .hotel-chrome-toggle {
+    min-height: 26px;
+    padding: 0 7px !important;
+  }
+
+  .app-header .branch-switcher__toggle {
+    max-width: 132px;
+    padding: 0 8px !important;
+  }
+
+  .app-header .branch-switcher__label {
+    max-width: 78px;
+  }
+}
+
+/* ——— Dark mode ——— */
+html[data-hotel-theme="dark"] {
+  color-scheme: dark;
+  --hotel-dark-bg: #121417;
+  --hotel-dark-surface: #1b1f24;
+  --hotel-dark-surface-2: #22272e;
+  --hotel-dark-border: rgba(255, 255, 255, 0.12);
+  --hotel-dark-text: #eef1f4;
+  --hotel-dark-muted: #a7b0ba;
+}
+
+html[data-hotel-theme="dark"] body.app {
+  background-color: var(--hotel-dark-bg) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-header {
+  background-color: var(--hotel-dark-surface) !important;
+  border-bottom: 1px solid var(--hotel-dark-border) !important;
+  box-shadow: none;
+}
+
+html[data-hotel-theme="dark"] .app-header__logo,
+html[data-hotel-theme="dark"] .app-header__logo:focus,
+html[data-hotel-theme="dark"] .app-header__logo:hover {
+  background-color: transparent !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-header__logo-text {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-nav__item,
+html[data-hotel-theme="dark"] .app-sidebar__toggle,
+html[data-hotel-theme="dark"] .branch-switcher__label {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-sidebar__toggle:hover,
+html[data-hotel-theme="dark"] .app-sidebar__toggle:focus,
+html[data-hotel-theme="dark"] .app-nav__item:hover,
+html[data-hotel-theme="dark"] .app-nav__item:focus {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+
+/* Mobile top bar: brand.css forces white logo strip — keep dark */
+@media (max-width: 767.98px) {
+  html[data-hotel-theme="dark"] .app-header,
+  html[data-hotel-theme="dark"] .app-header__logo {
+    background-color: var(--hotel-dark-surface) !important;
+  }
+
+  html[data-hotel-theme="dark"] .app-header__logo,
+  html[data-hotel-theme="dark"] .app-header__logo-text {
+    color: var(--hotel-dark-text) !important;
+  }
+}
+
+/* Force readable text across content (overrides brand black) */
+html[data-hotel-theme="dark"] .app-content,
+html[data-hotel-theme="dark"] .app-content *:not(.btn):not(.badge):not(.label):not(.fa):not([class*="fa-"]):not(i) {
+  color: var(--hotel-dark-text);
+}
+
+html[data-hotel-theme="dark"] .app-content h1,
+html[data-hotel-theme="dark"] .app-content h2,
+html[data-hotel-theme="dark"] .app-content h3,
+html[data-hotel-theme="dark"] .app-content h4,
+html[data-hotel-theme="dark"] .app-content h5,
+html[data-hotel-theme="dark"] .app-content h6,
+html[data-hotel-theme="dark"] .app-title,
+html[data-hotel-theme="dark"] .tile-title,
+html[data-hotel-theme="dark"] .app-content p,
+html[data-hotel-theme="dark"] .app-content label,
+html[data-hotel-theme="dark"] .app-content td,
+html[data-hotel-theme="dark"] .app-content th,
+html[data-hotel-theme="dark"] .app-content span,
+html[data-hotel-theme="dark"] .app-content a,
+html[data-hotel-theme="dark"] .app-content li,
+html[data-hotel-theme="dark"] .app-content div {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .text-muted,
+html[data-hotel-theme="dark"] .text-muted,
+html[data-hotel-theme="dark"] .app-content small,
+html[data-hotel-theme="dark"] .dropdown-header {
+  color: var(--hotel-dark-muted) !important;
+}
+
+/* Surfaces / cards */
+html[data-hotel-theme="dark"] .tile,
+html[data-hotel-theme="dark"] .card,
+html[data-hotel-theme="dark"] .widget,
+html[data-hotel-theme="dark"] .panel,
+html[data-hotel-theme="dark"] .panel-body,
+html[data-hotel-theme="dark"] .panel-heading,
+html[data-hotel-theme="dark"] .modal-content,
+html[data-hotel-theme="dark"] .modal-header,
+html[data-hotel-theme="dark"] .modal-body,
+html[data-hotel-theme="dark"] .modal-footer,
+html[data-hotel-theme="dark"] .dropdown-menu,
+html[data-hotel-theme="dark"] .list-group-item,
+html[data-hotel-theme="dark"] .well,
+html[data-hotel-theme="dark"] .jumbotron,
+html[data-hotel-theme="dark"] .popover,
+html[data-hotel-theme="dark"] .popover-body,
+html[data-hotel-theme="dark"] .bg-white,
+html[data-hotel-theme="dark"] .bg-light,
+html[data-hotel-theme="dark"] .bg-white.p-3,
+html[data-hotel-theme="dark"] .app-content .table-responsive,
+html[data-hotel-theme="dark"] .select2-container--default .select2-selection--single,
+html[data-hotel-theme="dark"] .select2-dropdown,
+html[data-hotel-theme="dark"] .select2-container--default .select2-results__option {
+  background-color: var(--hotel-dark-surface) !important;
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .panel-default > .panel-heading,
+html[data-hotel-theme="dark"] .card-header,
+html[data-hotel-theme="dark"] .modal-footer,
+html[data-hotel-theme="dark"] .nav-tabs .nav-link,
+html[data-hotel-theme="dark"] .page-link {
+  background-color: var(--hotel-dark-surface-2) !important;
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .nav-tabs .nav-link.active {
+  background-color: var(--hotel-dark-surface) !important;
+  color: #fff !important;
+  border-bottom-color: var(--hotel-dark-surface) !important;
+}
+
+html[data-hotel-theme="dark"] .dropdown-item {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .dropdown-item:hover,
+html[data-hotel-theme="dark"] .dropdown-item:focus,
+html[data-hotel-theme="dark"] .select2-container--default .select2-results__option--highlighted[aria-selected] {
+  background-color: rgba(148, 0, 0, 0.28) !important;
+  color: #fff !important;
+}
+
+/* Forms */
+html[data-hotel-theme="dark"] .form-control,
+html[data-hotel-theme="dark"] .custom-select,
+html[data-hotel-theme="dark"] .app-content input:not([type="checkbox"]):not([type="radio"]),
+html[data-hotel-theme="dark"] .app-content select,
+html[data-hotel-theme="dark"] .app-content textarea,
+html[data-hotel-theme="dark"] .select2-container--default .select2-selection--single .select2-selection__rendered {
+  background-color: var(--hotel-dark-bg) !important;
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .form-control::placeholder,
+html[data-hotel-theme="dark"] .app-content input::placeholder,
+html[data-hotel-theme="dark"] .app-content textarea::placeholder {
+  color: var(--hotel-dark-muted) !important;
+  opacity: 1;
+}
+
+html[data-hotel-theme="dark"] .form-control:focus {
+  border-color: rgba(148, 0, 0, 0.65) !important;
+  box-shadow: 0 0 0 0.15rem rgba(148, 0, 0, 0.25) !important;
+}
+
+/* Tables — beat brand.css light-ink rules (same/higher specificity) */
+html[data-hotel-theme="dark"] .app-content .table,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark),
+html[data-hotel-theme="dark"] .app-content .table td,
+html[data-hotel-theme="dark"] .app-content .table th,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) td,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) th,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) thead th,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) > thead > tr > th {
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .table thead th,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) thead th,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) > thead > tr > th,
+html[data-hotel-theme="dark"] .table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--hotel-dark-surface-2) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .table-striped tbody tr:nth-of-type(even),
+html[data-hotel-theme="dark"] .app-content .table tbody tr,
+html[data-hotel-theme="dark"] .table tbody tr {
+  background-color: var(--hotel-dark-surface) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) .text-muted,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) small,
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) .text-secondary {
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .table:not(.table-dark) a:not(.btn):not(.badge) {
+  color: #f3c1c1 !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .table-hover tbody tr:hover,
+html[data-hotel-theme="dark"] .table-hover tbody tr:hover {
+  background-color: rgba(148, 0, 0, 0.22) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .table-empty td,
+html[data-hotel-theme="dark"] .app-content td.table-empty,
+html[data-hotel-theme="dark"] .app-empty-state {
+  background: var(--hotel-dark-surface-2) !important;
+  color: var(--hotel-dark-muted) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+/* Buttons — deep red fill in light + dark (beat Vali teal) */
+.app-content .btn-primary,
+.app-content .btn-success,
+.app-content .btn-info,
+.app-content .btn-warning,
+.app-content .btn-sv,
+.app-content .btn-hr,
+.app-content .btn-stores,
+.app-content .btn-stores-po-create,
+.app-content .btn-stores-po-approve,
+.app-content a.btn-primary,
+.app-content button.btn-primary,
+.app-content input.btn-primary {
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  color: #fff !important;
+}
+
+.app-content .btn-primary:hover,
+.app-content .btn-primary:focus,
+.app-content .btn-primary:active,
+.app-content .btn-primary:not(:disabled):not(.disabled):active,
+.app-content .btn-success:hover,
+.app-content .btn-info:hover,
+.app-content .btn-warning:hover,
+.app-content .btn-sv:hover,
+.app-content .btn-hr:hover {
+  background-color: var(--brand-dark, #7a0000) !important;
+  border-color: var(--brand-dark, #7a0000) !important;
+  color: #fff !important;
+}
+
+.app-content .btn-outline-primary,
+.app-content .btn-outline-success,
+.app-content .btn-outline-info,
+.app-content .btn-outline-warning,
+.app-content .btn-sv-outline {
+  color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  background: transparent !important;
+}
+
+.app-content .btn-outline-primary:hover,
+.app-content .btn-sv-outline:hover {
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  color: #fff !important;
+}
+
+/* Buttons keep brand contrast */
+html[data-hotel-theme="dark"] .btn-primary,
+html[data-hotel-theme="dark"] .btn-secondary,
+html[data-hotel-theme="dark"] .btn-success,
+html[data-hotel-theme="dark"] .btn-info,
+html[data-hotel-theme="dark"] .btn-danger,
+html[data-hotel-theme="dark"] .btn-dark,
+html[data-hotel-theme="dark"] .btn-sv,
+html[data-hotel-theme="dark"] .btn-hr,
+html[data-hotel-theme="dark"] .btn-primary *,
+html[data-hotel-theme="dark"] .btn-secondary *,
+html[data-hotel-theme="dark"] .btn-success *,
+html[data-hotel-theme="dark"] .btn-info *,
+html[data-hotel-theme="dark"] .btn-danger *,
+html[data-hotel-theme="dark"] .btn-dark *,
+html[data-hotel-theme="dark"] .btn-sv * {
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .btn-primary,
+html[data-hotel-theme="dark"] .btn-success,
+html[data-hotel-theme="dark"] .btn-info,
+html[data-hotel-theme="dark"] .btn-warning,
+html[data-hotel-theme="dark"] .btn-sv,
+html[data-hotel-theme="dark"] .btn-hr {
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+}
+
+html[data-hotel-theme="dark"] .btn-outline-secondary,
+html[data-hotel-theme="dark"] .btn-outline-dark,
+html[data-hotel-theme="dark"] .btn-light {
+  background: transparent !important;
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .btn-outline-secondary:hover,
+html[data-hotel-theme="dark"] .btn-light:hover {
+  background: rgba(255, 255, 255, 0.08) !important;
+  color: #fff !important;
+}
+
+/* Alerts — quiet brand family (match light theme consistency) */
+html[data-hotel-theme="dark"] .alert-warning,
+html[data-hotel-theme="dark"] .alert-success,
+html[data-hotel-theme="dark"] .alert-danger,
+html[data-hotel-theme="dark"] .alert-info,
+html[data-hotel-theme="dark"] .alert-primary {
+  background: rgba(148, 0, 0, 0.22) !important;
+  border-color: rgba(148, 0, 0, 0.4) !important;
+  color: #f3e8e8 !important;
+}
+
+html[data-hotel-theme="dark"] .badge-primary,
+html[data-hotel-theme="dark"] .badge-success,
+html[data-hotel-theme="dark"] .badge-info,
+html[data-hotel-theme="dark"] .badge-warning,
+html[data-hotel-theme="dark"] .badge-danger {
+  background: rgba(148, 0, 0, 0.28) !important;
+  color: #f3e8e8 !important;
+  border-color: rgba(148, 0, 0, 0.45) !important;
+}
+
+html[data-hotel-theme="dark"] .badge-secondary,
+html[data-hotel-theme="dark"] .badge-light,
+html[data-hotel-theme="dark"] .badge-dark {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #eef1f4 !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Sidebar logo strip — charcoal (match sidebar, not top bar) */
+html[data-hotel-theme="dark"] .hotel-sidebar__property,
+html[data-sidebar-style="charcoal"] .hotel-sidebar__property {
+  background: var(--sidebar-bg, #222d32) !important;
+  border-bottom-color: var(--sidebar-divider, rgba(255, 255, 255, 0.12)) !important;
+}
+
+/* Initials / no image: white glyph on charcoal */
+html[data-hotel-theme="dark"] .hotel-sidebar__property-logo:not(.has-image),
+html[data-sidebar-style="charcoal"] .hotel-sidebar__property-logo:not(.has-image) {
+  background: var(--sidebar-bg, #222d32) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}
+
+/*
+ * Uploaded logos: charcoal strip + light plate so brand-colored marks stay readable.
+ */
+html[data-hotel-theme="dark"] .hotel-sidebar__property-logo.has-image,
+html[data-sidebar-style="charcoal"] .hotel-sidebar__property-logo.has-image {
+  background: var(--sidebar-bg, #222d32) !important;
+  border-color: transparent !important;
+  padding: 6px 10px !important;
+  box-sizing: border-box;
+}
+
+html[data-hotel-theme="dark"] .hotel-sidebar__property-logo.has-image .hotel-sidebar__property-logo-img,
+html[data-sidebar-style="charcoal"] .hotel-sidebar__property-logo.has-image .hotel-sidebar__property-logo-img {
+  background: #fff;
+  border-radius: 6px;
+  padding: 3px 8px;
+  box-sizing: border-box;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+html[data-hotel-theme="dark"] .hotel-sidebar__property-name,
+html[data-sidebar-style="charcoal"] .hotel-sidebar__property-name {
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .hotel-sidebar__property-city,
+html[data-sidebar-style="charcoal"] .hotel-sidebar__property-city {
+  color: rgba(255, 255, 255, 0.7) !important;
+}
+
+/* Pagination / badges */
+html[data-hotel-theme="dark"] .pagination .page-item.disabled .page-link {
+  background: var(--hotel-dark-surface) !important;
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .badge-light,
+html[data-hotel-theme="dark"] .label-default {
+  background: var(--hotel-dark-surface-2) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+/* SweetAlert2 toast on dark */
+html[data-hotel-theme="dark"] .app-swal-toast.swal2-popup {
+  background: var(--hotel-dark-surface) !important;
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .app-swal-toast .app-swal-toast__title {
+  color: var(--hotel-dark-text) !important;
+}
+
+/* Page title / breadcrumb strip */
+html[data-hotel-theme="dark"] .app-title,
+html[data-hotel-theme="dark"] .app-breadcrumb {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .app-title h1,
+html[data-hotel-theme="dark"] .app-title p,
+html[data-hotel-theme="dark"] .app-breadcrumb,
+html[data-hotel-theme="dark"] .app-breadcrumb li,
+html[data-hotel-theme="dark"] .app-breadcrumb a,
+html[data-hotel-theme="dark"] .line-head {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .app-title p,
+html[data-hotel-theme="dark"] .app-title .hd-date {
+  color: var(--hotel-dark-muted) !important;
+}
+
+/*
+ * System-wide dark surfaces for ALL modules.
+ * 1) Known wrappers / cards
+ * 2) Runtime-tagged light surfaces (.hotel-dark-surface from hotel-theme.js)
+ */
+html[data-hotel-theme="dark"] .tile,
+html[data-hotel-theme="dark"] .tile-body,
+html[data-hotel-theme="dark"] .hotel-dash-card,
+html[data-hotel-theme="dark"] .hd-stat,
+html[data-hotel-theme="dark"] .hd-panel,
+html[data-hotel-theme="dark"] .hd-quick a,
+html[data-hotel-theme="dark"] .box,
+html[data-hotel-theme="dark"] .content-box,
+html[data-hotel-theme="dark"] .white-box,
+html[data-hotel-theme="dark"] .card-box,
+html[data-hotel-theme="dark"] .info-box,
+html[data-hotel-theme="dark"] .stat-box,
+html[data-hotel-theme="dark"] .metric-card,
+html[data-hotel-theme="dark"] .summary-card,
+html[data-hotel-theme="dark"] .sv-page,
+html[data-hotel-theme="dark"] .rp-page,
+html[data-hotel-theme="dark"] .ex-page,
+html[data-hotel-theme="dark"] .pg-page,
+html[data-hotel-theme="dark"] .app-content [class*="-page"],
+html[data-hotel-theme="dark"] .app-content [class*="-card"],
+html[data-hotel-theme="dark"] .app-content [class*="-panel"],
+html[data-hotel-theme="dark"] .app-content [class*="-box"],
+html[data-hotel-theme="dark"] .app-content [class*="-stat"],
+html[data-hotel-theme="dark"] .app-content [class*="-widget"],
+html[data-hotel-theme="dark"] .app-content [class*="panel"],
+html[data-hotel-theme="dark"] .app-content [class*="widget"],
+html[data-hotel-theme="dark"] .hotel-dark-surface,
+html[data-hotel-theme="dark"] .app-content [style*="background:#fff"],
+html[data-hotel-theme="dark"] .app-content [style*="background: #fff"],
+html[data-hotel-theme="dark"] .app-content [style*="background:#ffffff"],
+html[data-hotel-theme="dark"] .app-content [style*="background: #ffffff"],
+html[data-hotel-theme="dark"] .app-content [style*="background-color:#fff"],
+html[data-hotel-theme="dark"] .app-content [style*="background-color: #fff"],
+html[data-hotel-theme="dark"] .app-content [style*="background-color:#ffffff"],
+html[data-hotel-theme="dark"] .app-content [style*="background-color: #ffffff"] {
+  background: var(--hotel-dark-surface) !important;
+  background-color: var(--hotel-dark-surface) !important;
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .hotel-dark-surface *,
+html[data-hotel-theme="dark"] .app-content [class*="-card"] *:not(.btn):not(.badge):not(.label):not(.fa):not([class*="fa-"]),
+html[data-hotel-theme="dark"] .app-content [class*="-panel"] *:not(.btn):not(.badge):not(.label):not(.fa):not([class*="fa-"]),
+html[data-hotel-theme="dark"] .app-content [class*="-box"] *:not(.btn):not(.badge):not(.label):not(.fa):not([class*="fa-"]),
+html[data-hotel-theme="dark"] .app-content [class*="-page"] *:not(.btn):not(.badge):not(.label):not(.fa):not([class*="fa-"]) {
+  color: var(--hotel-dark-text);
+}
+
+html[data-hotel-theme="dark"] .hotel-dark-surface .text-muted,
+html[data-hotel-theme="dark"] .hotel-dark-surface small {
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .hd-stat__label,
+html[data-hotel-theme="dark"] .hd-stat__sub,
+html[data-hotel-theme="dark"] .hd-empty,
+html[data-hotel-theme="dark"] .hd-date {
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .hd-stat__value,
+html[data-hotel-theme="dark"] .hd-panel__head h3,
+html[data-hotel-theme="dark"] .hd-guest,
+html[data-hotel-theme="dark"] .hd-quick a,
+html[data-hotel-theme="dark"] .hd-table td {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .hd-panel__head {
+  border-bottom-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .hd-table td {
+  border-bottom-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .hd-table tbody tr:hover td {
+  background: rgba(148, 0, 0, 0.22) !important;
+}
+
+html[data-hotel-theme="dark"] .tile-title,
+html[data-hotel-theme="dark"] .tile-title-w-btn,
+html[data-hotel-theme="dark"] .tile .tile-title {
+  color: var(--hotel-dark-text) !important;
+  background: transparent !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+/* Room view — preserve required status colors in dark mode */
+html[data-hotel-theme="dark"] .rv-page {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .rv-room-card {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .rv-room-card.hotel-dark-surface,
+html[data-hotel-theme="dark"] .rv-room-card__top.hotel-dark-surface,
+html[data-hotel-theme="dark"] .rv-dot.hotel-dark-surface {
+  background-color: unset;
+}
+
+html[data-hotel-theme="dark"] .rv-dot.is-assigned { background: #f8bbd0 !important; }
+html[data-hotel-theme="dark"] .rv-dot.is-checked-in { background: #86efac !important; }
+html[data-hotel-theme="dark"] .rv-dot.is-checking-out { background: #f87171 !important; }
+html[data-hotel-theme="dark"] .rv-dot.is-dirty { background: #fb923c !important; }
+html[data-hotel-theme="dark"] .rv-dot.is-cleaned { background: #22c55e !important; }
+html[data-hotel-theme="dark"] .rv-dot.is-maintenance { background: #ef4444 !important; }
+html[data-hotel-theme="dark"] .rv-dot.is-complimentary { background: #fde047 !important; }
+
+html[data-hotel-theme="dark"] .rv-room-card.is-available .rv-room-card__top { background: #bbf7d0 !important; }
+html[data-hotel-theme="dark"] .rv-room-card.is-assigned .rv-room-card__top { background: #fce7f3 !important; }
+html[data-hotel-theme="dark"] .rv-room-card.is-checked-in .rv-room-card__top { background: #dcfce7 !important; }
+html[data-hotel-theme="dark"] .rv-room-card.is-checking-out .rv-room-card__top { background: #fee2e2 !important; }
+html[data-hotel-theme="dark"] .rv-room-card.is-dirty .rv-room-card__top { background: #ffedd5 !important; }
+html[data-hotel-theme="dark"] .rv-room-card.is-cleaned .rv-room-card__top { background: #bbf7d0 !important; }
+html[data-hotel-theme="dark"] .rv-room-card.is-maintenance .rv-room-card__top { background: #fecaca !important; }
+html[data-hotel-theme="dark"] .rv-room-card.is-complimentary .rv-room-card__top { background: #fef9c3 !important; }
+
+html[data-hotel-theme="dark"] .rv-room-card__top,
+html[data-hotel-theme="dark"] .rv-room-card__top *,
+html[data-hotel-theme="dark"] .rv-room-card__number,
+html[data-hotel-theme="dark"] .rv-room-card__icon {
+  color: #1f2937 !important;
+}
+
+html[data-hotel-theme="dark"] .rv-stat-item__badge {
+  background: #940000 !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .rv-legend {
+  color: var(--hotel-dark-muted) !important;
+}
+
+/* Stay view — preserve required status colors in dark mode */
+html[data-hotel-theme="dark"] .sv-page {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-booking.hotel-dark-surface,
+html[data-hotel-theme="dark"] .sv-dot.hotel-dark-surface,
+html[data-hotel-theme="dark"] .sv-booking__tail.hotel-dark-surface,
+html[data-hotel-theme="dark"] .sv-booking__cap.hotel-dark-surface,
+html[data-hotel-theme="dark"] .sv-maintenance-bar.hotel-dark-surface,
+html[data-hotel-theme="dark"] .sv-cell.is-maintenance.hotel-dark-surface,
+html[data-hotel-theme="dark"] .sv-cell.sv-cell--maintenance.hotel-dark-surface {
+  background-color: unset;
+}
+
+html[data-hotel-theme="dark"] .sv-dot.is-assigned { background: #f8bbd0 !important; }
+html[data-hotel-theme="dark"] .sv-dot.is-checked-in { background: #86efac !important; }
+html[data-hotel-theme="dark"] .sv-dot.is-checking-out { background: #f87171 !important; }
+html[data-hotel-theme="dark"] .sv-dot.is-checked-out { background: #166534 !important; }
+html[data-hotel-theme="dark"] .sv-dot.is-maintenance { background: #ef4444 !important; }
+html[data-hotel-theme="dark"] .sv-dot.is-complimentary { background: #fde047 !important; }
+
+/* Compact / non-grid booking pills */
+html[data-hotel-theme="dark"] .sv-booking.is-assigned { background: #fce7f3 !important; border-color: #f9a8d4 !important; color: #1f2937 !important; }
+html[data-hotel-theme="dark"] .sv-booking.is-checked-in { background: #dcfce7 !important; border-color: #86efac !important; color: #1f2937 !important; }
+html[data-hotel-theme="dark"] .sv-booking.is-checking-out { background: #fee2e2 !important; border-color: #fca5a5 !important; color: #1f2937 !important; }
+html[data-hotel-theme="dark"] .sv-booking.is-checked-out { background: #d1fae5 !important; border-color: #059669 !important; color: #065f46 !important; }
+html[data-hotel-theme="dark"] .sv-booking.is-complimentary { background: #fef9c3 !important; border-color: #fde047 !important; color: #1f2937 !important; }
+
+/* Grid timeline — dual-tone capsules keep their own surfaces */
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-assigned,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checked-in,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checking-out,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checked-out,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-complimentary {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: #111 !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking__cap {
+  background: #1b3d24 !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking__cap * {
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checked-in .sv-booking__tail,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checked-out .sv-booking__tail {
+  background: #81c784 !important;
+  color: #1b5e20 !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-assigned .sv-booking__tail,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-complimentary .sv-booking__tail {
+  background: #f4aba8 !important;
+  color: #5d4037 !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checking-out .sv-booking__tail {
+  background: #ffcdd2 !important;
+  color: #4e342e !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checked-in .sv-booking__tail *,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checked-out .sv-booking__tail * {
+  color: #1b5e20 !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-assigned .sv-booking__tail *,
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-complimentary .sv-booking__tail * {
+  color: #5d4037 !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-booking.is-checking-out .sv-booking__tail * {
+  color: #4e342e !important;
+}
+
+html[data-hotel-theme="dark"] .sv-cell.is-maintenance,
+html[data-hotel-theme="dark"] .sv-cell.sv-cell--maintenance {
+  background: #fecaca !important;
+  color: #991b1b !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-cell.sv-cell--maintenance {
+  background: var(--hotel-dark-surface) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-maintenance-bar {
+  background: #78909c !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .sv-stat__badge {
+  background: #940000 !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .sv-legend {
+  color: var(--hotel-dark-muted) !important;
+}
+
+/* Stay view — toolbar / chrome contrast (icons were light-on-white) */
+html[data-hotel-theme="dark"] .sv-toolbar {
+  background: var(--hotel-dark-surface-2) !important;
+  border-bottom-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-icon-btn,
+html[data-hotel-theme="dark"] a.sv-icon-btn,
+html[data-hotel-theme="dark"] button.sv-icon-btn {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-icon-btn i,
+html[data-hotel-theme="dark"] .sv-icon-btn .fa,
+html[data-hotel-theme="dark"] .sv-icon-btn [class*="fa-"],
+html[data-hotel-theme="dark"] .sv-icon-btn * {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-icon-btn:hover,
+html[data-hotel-theme="dark"] .sv-icon-btn.is-active,
+html[data-hotel-theme="dark"] a.sv-icon-btn:hover,
+html[data-hotel-theme="dark"] button.sv-icon-btn:hover {
+  background: rgba(148, 0, 0, 0.28) !important;
+  border-color: #940000 !important;
+  color: #f3c1c1 !important;
+}
+
+html[data-hotel-theme="dark"] .sv-icon-btn:hover i,
+html[data-hotel-theme="dark"] .sv-icon-btn.is-active i,
+html[data-hotel-theme="dark"] .sv-icon-btn:hover .fa,
+html[data-hotel-theme="dark"] .sv-icon-btn.is-active .fa,
+html[data-hotel-theme="dark"] .sv-icon-btn:hover *,
+html[data-hotel-theme="dark"] .sv-icon-btn.is-active * {
+  color: #f3c1c1 !important;
+}
+
+html[data-hotel-theme="dark"] .sv-search-input,
+html[data-hotel-theme="dark"] .sv-date-input {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-view-tab {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-view-tab.is-active {
+  background: #940000 !important;
+  border-color: #940000 !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .sv-head,
+html[data-hotel-theme="dark"] .sv-stats {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-cell {
+  background: var(--hotel-dark-surface) !important;
+  border-color: var(--hotel-dark-border) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .sv-grid-main .sv-unit-row:nth-child(even) .sv-cell {
+  background: var(--hotel-dark-surface-2) !important;
+}
+
+/* Light mode: cream headers keep dark ink; brand/dark headers keep white (below) */
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark):not(.table-brand):not(.lb-table):not(.ci-table):not(.sv-table):not(.res-company-table):not(.co-stay-table):not(.cm-msg-table) thead:not(.thead-brand):not(.thead-dark) th,
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark):not(.table-brand):not(.lb-table):not(.ci-table):not(.sv-table):not(.res-company-table):not(.co-stay-table):not(.cm-msg-table) > thead:not(.thead-brand):not(.thead-dark) > tr > th {
+  color: #1a1210 !important;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) td,
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) tbody th {
+  color: #1a1210 !important;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) .text-muted,
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) small {
+  color: #5c5652 !important;
+}
+
+/* Deep-red / dark table headers → white labels (readable on brand fill) */
+.app-content .lb-table thead th,
+.app-content .rd-table thead th,
+.app-content .rs-table thead th,
+.app-content .ci-table thead th,
+.app-content .co-table thead th,
+.app-content .sv-table thead th,
+.app-content .res-company-table thead th,
+.app-content .co-stay-table thead th,
+.app-content .cm-msg-table thead th,
+.app-content .cm-review-table thead th,
+.app-content .ac-table thead th,
+.app-content .pos-table thead th,
+.app-content .pos-lines-table thead th,
+.app-content .hr-table thead th,
+.app-content .gst-table thead th,
+.app-content .lg-table thead th,
+.app-content .table-brand thead th,
+.app-content thead.thead-brand th,
+.app-content .table thead.bg-primary th,
+.app-content .table .thead-dark th,
+.app-content .table.table-dark thead th,
+.app-content .pg-table thead th,
+.app-content .ex-table thead th,
+.app-content .rp-table thead th,
+.app-content .an-table thead th,
+.app-content .dr-table thead th,
+.app-content .pu-table thead th,
+.app-content .bulk-table thead th,
+.app-content .update-rooms-table thead th,
+.app-content .rates-cal-table thead th,
+.app-content .bar-market-items-table thead th,
+.app-content .stores-page .stores-po-table thead th,
+.app-content .stores-page .stores-goods-receive-table thead th {
+  color: #fff !important;
+}
+
+.app-content .lb-table thead th,
+.app-content .rd-table thead th,
+.app-content .rs-table thead th,
+.app-content .ci-table thead th,
+.app-content .co-table thead th,
+.app-content .sv-table thead th,
+.app-content .res-company-table thead th,
+.app-content .co-stay-table thead th,
+.app-content .cm-msg-table thead th,
+.app-content .ac-table thead th,
+.app-content .pos-table thead th,
+.app-content .pos-lines-table thead th,
+.app-content .table-brand thead th,
+.app-content thead.thead-brand th,
+.app-content .table thead.bg-primary th,
+.app-content .bar-market-items-table thead th,
+.app-content .stores-page .stores-po-table thead th,
+.app-content .stores-page .stores-goods-receive-table thead th {
+  background: var(--brand, #940000) !important;
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand-dark, #7a0000) !important;
+}
+
+.app-content .lb-table thead th *,
+.app-content .rd-table thead th *,
+.app-content .rs-table thead th *,
+.app-content .ci-table thead th *,
+.app-content .co-table thead th *,
+.app-content .sv-table thead th *,
+.app-content .res-company-table thead th *,
+.app-content .co-stay-table thead th *,
+.app-content .cm-msg-table thead th *,
+.app-content .cm-review-table thead th *,
+.app-content .ac-table thead th *,
+.app-content .pos-table thead th *,
+.app-content .pos-lines-table thead th *,
+.app-content .hr-table thead th *,
+.app-content .gst-table thead th *,
+.app-content .lg-table thead th *,
+.app-content .table-brand thead th *,
+.app-content thead.thead-brand th *,
+.app-content .table thead.bg-primary th *,
+.app-content .table .thead-dark th *,
+.app-content .pg-table thead th *,
+.app-content .ex-table thead th *,
+.app-content .rp-table thead th *,
+.app-content .an-table thead th *,
+.app-content .dr-table thead th *,
+.app-content .pu-table thead th *,
+.app-content .bulk-table thead th *,
+.app-content .update-rooms-table thead th *,
+.app-content .rates-cal-table thead th *,
+.app-content .bar-market-items-table thead th *,
+.app-content .stores-page .stores-po-table thead th *,
+.app-content .stores-page .stores-goods-receive-table thead th * {
+  color: #fff !important;
+}
+
+/* --------------------------------------------------------------------------
+   Sidebar style (system): white | charcoal
+   Default is charcoal via data-sidebar-style.
+   Header switch can override until the next theme change.
+   -------------------------------------------------------------------------- */
+
+html[data-sidebar-style="white"] {
+  --panel-canvas: #f7f4f1;
+  --sidebar-bg: #ffffff;
+  --sidebar-profile-bg: #f7f4f1;
+  --sidebar-active-bg: color-mix(in srgb, var(--brand, #940000) 12%, #ffffff);
+  --sidebar-submenu-bg: #faf8f6;
+  --sidebar-hover-bg: color-mix(in srgb, var(--brand, #940000) 8%, #ffffff);
+  --sidebar-divider: rgba(26, 18, 16, 0.08);
+}
+
+/* Light + white sidebar: one warm canvas shared by body and rail accents */
+html[data-hotel-theme="light"][data-sidebar-style="white"] body.app,
+html[data-hotel-theme="light"][data-sidebar-style="white"] .app-content {
+  background-color: var(--panel-canvas) !important;
+}
+
+html[data-hotel-theme="light"][data-sidebar-style="white"] .app-header {
+  background-color: #ffffff !important;
+  border-bottom-color: rgba(26, 18, 16, 0.08);
+}
+
+html[data-sidebar-style="white"] .app-sidebar {
+  background-color: #ffffff !important;
+  box-shadow: none !important;
+  scrollbar-color: rgba(26, 18, 16, 0.2) #ffffff;
+  border-right: 1px solid rgba(26, 18, 16, 0.08);
+}
+
+html[data-sidebar-style="white"] .app-sidebar::-webkit-scrollbar-track,
+html[data-sidebar-style="white"] .app-sidebar::-webkit-scrollbar-corner {
+  background: #ffffff;
+}
+
+html[data-sidebar-style="white"] .app-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(26, 18, 16, 0.18);
+}
+
+html[data-sidebar-style="white"] .app-sidebar__user {
+  background: var(--panel-canvas, #f7f4f1) !important;
+  border-bottom-color: rgba(26, 18, 16, 0.08) !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar__user-name,
+html[data-sidebar-style="white"] .app-sidebar__user-designation {
+  color: #1a1210 !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar__user-designation {
+  opacity: 0.7;
+}
+
+html[data-sidebar-style="white"] .app-sidebar__user-avatar--initials {
+  color: #fff !important;
+}
+
+html[data-sidebar-style="white"] .app-menu > li {
+  border-bottom-color: rgba(26, 18, 16, 0.08) !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__label,
+html[data-sidebar-style="white"] .app-sidebar .treeview-item,
+html[data-sidebar-style="white"] .app-sidebar .treeview-indicator,
+html[data-sidebar-style="white"] .app-sidebar a,
+html[data-sidebar-style="white"] .app-sidebar .treeview-item .icon {
+  color: #2a2220 !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:hover,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:focus {
+  background: color-mix(in srgb, var(--brand, #940000) 16%, #ffffff) !important;
+  border-left-color: var(--brand, #940000) !important;
+  color: var(--brand-dark, #7a0000) !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:hover .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:hover .app-menu__label,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:focus .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:focus .app-menu__label,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:hover .treeview-indicator,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item:focus .treeview-indicator {
+  color: var(--brand-dark, #7a0000) !important;
+}
+
+/* Active stays solid deep red — don't let hover soften the current module */
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active:hover,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active:focus,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item:hover,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item:focus {
+  background: var(--brand, #940000) !important;
+  border-left-color: var(--brand-dark, #7a0000) !important;
+  color: #fff !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active:hover .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active:hover .app-menu__label,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active:focus .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active:focus .app-menu__label,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item:hover .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item:hover .app-menu__label {
+  color: #fff !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded [data-toggle='treeview'] {
+  background: var(--brand, #940000) !important;
+  border-left-color: var(--brand-dark, #7a0000) !important;
+  color: #fff !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active .app-menu__label,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item .app-menu__icon,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item .app-menu__label,
+html[data-sidebar-style="white"] .app-sidebar .app-menu__item.active .treeview-indicator,
+html[data-sidebar-style="white"] .app-sidebar .treeview.is-expanded > .app-menu__item .treeview-indicator {
+  color: #fff !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .treeview-menu {
+  background: #faf8f6 !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .treeview-item:hover,
+html[data-sidebar-style="white"] .app-sidebar .treeview-item:focus {
+  background: color-mix(in srgb, var(--brand, #940000) 16%, #ffffff) !important;
+  color: var(--brand-dark, #7a0000) !important;
+  border-left-color: var(--brand, #940000) !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .treeview-item.active {
+  background: var(--brand, #940000) !important;
+  color: #fff !important;
+  border-left-color: var(--brand-dark, #7a0000) !important;
+}
+
+html[data-sidebar-style="white"] .app-sidebar .treeview-item.active:hover,
+html[data-sidebar-style="white"] .app-sidebar .treeview-item.active:focus {
+  background: var(--brand, #940000) !important;
+  color: #fff !important;
+}
+
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item,
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item .icon {
+  color: #5c5652 !important;
+}
+
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item:hover,
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item:focus,
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item:hover .icon,
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item:focus .icon {
+  color: var(--brand-dark, #7a0000) !important;
+}
+
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item.active,
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item.active .icon,
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item.active:hover,
+html[data-sidebar-style="white"] .hotel-sidebar .treeview-item.active:hover .icon {
+  color: #fff !important;
+}
+
+/* Keep the shared panel top bar deep red in both light and dark themes. */
+html[data-hotel-theme][data-sidebar-style] .app-header {
+  background-color: #940000 !important;
+  border-bottom: 1px solid #7a0000 !important;
+  box-shadow: none !important;
+}
+
+html[data-hotel-theme][data-sidebar-style] .app-header__logo,
+html[data-hotel-theme][data-sidebar-style] .app-header__logo:focus,
+html[data-hotel-theme][data-sidebar-style] .app-header__logo:hover,
+html[data-hotel-theme][data-sidebar-style] .app-header__logo-text {
+  background-color: #940000 !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme][data-sidebar-style] .app-header .app-sidebar__toggle,
+html[data-hotel-theme][data-sidebar-style] .app-header .app-nav__item,
+html[data-hotel-theme][data-sidebar-style] .app-header .branch-switcher__label,
+html[data-hotel-theme][data-sidebar-style] .app-header .hotel-chrome-toggle {
+  color: #fff !important;
+}
+
+html[data-hotel-theme][data-sidebar-style] .app-header .app-sidebar__toggle:hover,
+html[data-hotel-theme][data-sidebar-style] .app-header .app-sidebar__toggle:focus,
+html[data-hotel-theme][data-sidebar-style] .app-header .app-nav__item:hover,
+html[data-hotel-theme][data-sidebar-style] .app-header .app-nav__item:focus,
+html[data-hotel-theme][data-sidebar-style] .app-header .hotel-chrome-toggle:hover,
+html[data-hotel-theme][data-sidebar-style] .app-header .hotel-chrome-toggle:focus {
+  background-color: rgba(255, 255, 255, 0.14) !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme][data-sidebar-style] .app-header .app-nav.app-nav--tools {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* Compact, consistent heading sizes across the platform-owner module. */
+.platform-owner .app-content h1,
+.platform-owner .app-content .h1 {
+  font-size: 1.25rem !important;
+}
+
+.platform-owner .app-content h2,
+.platform-owner .app-content .h2 {
+  font-size: 1.125rem !important;
+}
+
+.platform-owner .app-content h3,
+.platform-owner .app-content .h3 {
+  font-size: 0.9375rem !important;
+}
+
+.platform-owner .app-content h4,
+.platform-owner .app-content .h4 {
+  font-size: 0.875rem !important;
+}
+
+.platform-owner .app-content h5,
+.platform-owner .app-content .h5 {
+  font-size: 0.8125rem !important;
+}
+
+.platform-owner .app-content h6,
+.platform-owner .app-content .h6 {
+  font-size: 0.75rem !important;
+}
+
+.platform-owner .app-sidebar__user-name {
+  font-size: 0.875rem !important;
+}
+
+.platform-owner .app-sidebar__user-designation {
+  font-size: 0.75rem !important;
+}
+
+.platform-owner .app-sidebar .app-menu__item {
+  font-size: 0.875rem !important;
+}
+
+.platform-owner .app-sidebar .treeview-item {
+  font-size: 0.8125rem !important;
+}
+
+/* Keep panel tables compact and consistent across owner and hotel modules. */
+[data-hotel-layout="panel"] .app-content table,
+[data-hotel-layout="panel"] .app-content table th,
+[data-hotel-layout="panel"] .app-content table td,
+[data-hotel-layout="panel"] .app-content table th *,
+[data-hotel-layout="panel"] .app-content table td * {
+  font-size: 0.8125rem !important;
+}
+
+
+html[data-sidebar-style="white"] .hotel-sidebar__property {
+  background: var(--panel-canvas, #f7f4f1) !important;
+  border-bottom-color: rgba(26, 18, 16, 0.08) !important;
+}
+
+html[data-hotel-theme="dark"][data-sidebar-style="white"] .hotel-sidebar__property {
+  background: var(--panel-canvas, #f7f4f1) !important;
+}
+
+html[data-hotel-theme="dark"][data-sidebar-style="white"] .hotel-sidebar__property-name {
+  color: #1a1210 !important;
+}
+
+html[data-hotel-theme="dark"][data-sidebar-style="white"] .hotel-sidebar__property-city {
+  color: #5c5652 !important;
+}
+
+html[data-hotel-theme="dark"][data-sidebar-style="white"] .hotel-sidebar__property-logo.has-image {
+  background: #fff !important;
+  border-color: rgba(26, 18, 16, 0.12) !important;
+}
+
+.hotel-sidebar-icon-white {
+  display: none;
+}
+
+html[data-sidebar-style="white"] .hotel-sidebar-icon-charcoal {
+  display: none;
+}
+
+html[data-sidebar-style="white"] .hotel-sidebar-icon-white {
+  display: inline-block;
+}
+
+/*
+ * Platform owner / admin dark-mode visibility fixes.
+ * Page styles often hardcode #333 / #fff — override them here.
+ */
+html[data-hotel-theme="dark"] .hotel-settings-tabs {
+  border-bottom-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .hotel-settings-tabs a {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .hotel-settings-tabs a.active {
+  color: #f3c1c1 !important;
+  border-bottom-color: var(--brand, #940000) !important;
+}
+
+html[data-hotel-theme="dark"] .settings-section-title,
+html[data-hotel-theme="dark"] .settings-save-bar,
+html[data-hotel-theme="dark"] .hotel-start-step {
+  border-color: var(--hotel-dark-border) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .settings-save-bar {
+  background: var(--hotel-dark-surface) !important;
+}
+
+html[data-hotel-theme="dark"] .integration-ota-chip,
+html[data-hotel-theme="dark"] .plan-option,
+html[data-hotel-theme="dark"] .plan-option-card {
+  background: var(--hotel-dark-surface-2) !important;
+  border-color: var(--hotel-dark-border) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .integration-accordion .btn-link,
+html[data-hotel-theme="dark"] .app-content .btn-link,
+html[data-hotel-theme="dark"] .app-content .text-dark,
+html[data-hotel-theme="dark"] .app-content a.text-dark,
+html[data-hotel-theme="dark"] .app-content .card-title,
+html[data-hotel-theme="dark"] .app-content .control-label,
+html[data-hotel-theme="dark"] .app-content .label-text,
+html[data-hotel-theme="dark"] .animated-checkbox .label-text,
+html[data-hotel-theme="dark"] .animated-radio-button .label-text {
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .animated-checkbox input[type="checkbox"] + .label-text:before,
+html[data-hotel-theme="dark"] .animated-radio-button input[type="radio"] + .label-text:before {
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .animated-checkbox input[type="checkbox"]:checked + .label-text:before,
+html[data-hotel-theme="dark"] .animated-radio-button input[type="radio"]:checked + .label-text:before {
+  color: #f3c1c1 !important;
+}
+
+html[data-hotel-theme="dark"] .cm-test-response,
+html[data-hotel-theme="dark"] .plan-option-price,
+html[data-hotel-theme="dark"] .app-content .text-secondary {
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .close,
+html[data-hotel-theme="dark"] .modal-header .close {
+  color: var(--hotel-dark-text) !important;
+  text-shadow: none !important;
+  opacity: 0.85;
+}
+
+/* Keep brand primary action chips readable */
+html[data-hotel-theme="dark"] .hd-quick a.is-primary {
+  background: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .hd-quick a.is-primary,
+html[data-hotel-theme="dark"] .hd-quick a.is-primary * {
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] .hd-shortcuts a,
+html[data-hotel-theme="dark"] .hd-panel__body p {
+  color: var(--hotel-dark-muted) !important;
+}
+
+html[data-hotel-theme="dark"] .hd-shortcuts a:hover {
+  color: var(--hotel-dark-text) !important;
+}
+
+/* Avoid light-on-light from leftover white surfaces in admin tiles */
+html[data-hotel-theme="dark"] .app-content .bg-white,
+html[data-hotel-theme="dark"] .app-content .bg-light,
+html[data-hotel-theme="dark"] .app-content .table-light,
+html[data-hotel-theme="dark"] .app-content thead.thead-light th {
+  background-color: var(--hotel-dark-surface-2) !important;
+  color: var(--hotel-dark-text) !important;
+}
+
+html[data-hotel-theme="dark"] .widget-small.primary.coloured-icon,
+html[data-hotel-theme="dark"] .widget-small.info.coloured-icon,
+html[data-hotel-theme="dark"] .widget-small.warning.coloured-icon,
+html[data-hotel-theme="dark"] .widget-small.danger.coloured-icon {
+  background-color: var(--hotel-dark-surface) !important;
+  color: var(--hotel-dark-text) !important;
+  border-color: var(--hotel-dark-border) !important;
+}
+
+html[data-hotel-theme="dark"] .app-content .select2-container--default .select2-selection--single .select2-selection__rendered {
+  color: var(--hotel-dark-text) !important;
+}
+
+/* Align the logo-only sidebar brand area with the 50px panel top bar. */
+@media (min-width: 768px) {
+  [data-hotel-layout="panel"] .app-sidebar,
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .app-sidebar {
+    padding-top: 0 !important;
+  }
+}
+
+[data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property {
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  height: 50px;
+  min-height: 50px;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--sidebar-divider) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+/* Panel: charcoal / dark — logo strip matches sidebar charcoal */
+html[data-hotel-theme="dark"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property,
+html[data-sidebar-style="charcoal"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property {
+  background: var(--sidebar-bg, #222d32) !important;
+  border-bottom: 1px solid var(--sidebar-divider, rgba(255, 255, 255, 0.12)) !important;
+}
+
+[data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  flex: 0 0 100%;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: #fff !important;
+}
+
+html[data-hotel-theme="dark"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property-logo:not(.has-image),
+html[data-sidebar-style="charcoal"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property-logo:not(.has-image) {
+  background: var(--sidebar-bg, #222d32) !important;
+  color: #fff !important;
+  border: 0 !important;
+}
+
+html[data-hotel-theme="dark"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property-logo.has-image,
+html[data-sidebar-style="charcoal"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property-logo.has-image {
+  background: var(--sidebar-bg, #222d32) !important;
+  color: #fff !important;
+  border: 0 !important;
+  padding: 5px 10px !important;
+}
+
+html[data-hotel-theme="dark"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property-logo.has-image .hotel-sidebar__property-logo-img,
+html[data-sidebar-style="charcoal"] [data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__property-logo.has-image .hotel-sidebar__property-logo-img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  max-height: 40px;
+  margin: 0 auto;
+  padding: 2px 8px;
+  object-fit: contain;
+  background: #fff;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.2);
+  transform: scale(var(--sidebar-logo-scale, 1.5));
+  transform-origin: center;
+}
+
+[data-hotel-layout="panel"] .hotel-sidebar__property-logo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 50px;
+  margin: 0;
+  padding: 0;
+  object-fit: contain;
+  transform: scale(var(--sidebar-logo-scale, 1.5));
+  transform-origin: center;
+  box-sizing: border-box;
+}
+
+[data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 50px;
+  min-height: 50px;
+  max-height: 50px;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  overflow: hidden;
+  border: 0 !important;
+  border-bottom: 1px solid var(--sidebar-divider) !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  box-sizing: border-box;
+}
+
+[data-hotel-layout="panel"] .app-sidebar .hotel-sidebar__user-avatar {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  margin: 0 !important;
+}
+
+[data-hotel-layout="panel"] .app-sidebar .app-sidebar__user-info {
+  min-width: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 767.98px) {
+  [data-hotel-layout="panel"] .app-header {
+    align-items: center;
+    height: 50px;
+    min-height: 50px;
+    padding-left: max(6px, env(safe-area-inset-left, 0px));
+    padding-right: max(6px, env(safe-area-inset-right, 0px));
+    box-sizing: border-box;
+  }
+
+  [data-hotel-layout="panel"] .app-sidebar__toggle {
+    display: flex;
+    flex: 0 0 42px;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 50px;
+    padding: 0 !important;
+    line-height: 50px;
+  }
+
+  [data-hotel-layout="panel"] .app-header__logo {
+    flex: 1 1 0 !important;
+    min-width: 0;
+    width: auto !important;
+    max-width: none;
+    padding: 0 8px !important;
+    font-size: 15px !important;
+    line-height: 50px;
+  }
+
+  [data-hotel-layout="panel"] .app-header.has-branch-switcher .app-header__logo {
+    display: none !important;
+  }
+
+  [data-hotel-layout="panel"] .app-header__bar {
+    flex: 0 1 auto;
+    min-width: 0;
+    justify-content: flex-end;
+    gap: 4px;
+    padding: 0;
+  }
+
+  [data-hotel-layout="panel"] .app-header.has-branch-switcher .app-header__bar {
+    flex: 1 1 auto;
+    justify-content: space-between;
+  }
+
+  [data-hotel-layout="panel"] .app-header__spacer {
+    display: none;
+  }
+
+  [data-hotel-layout="panel"] .app-header .branch-switcher {
+    flex: 0 1 132px;
+    min-width: 0;
+  }
+
+  [data-hotel-layout="panel"] .app-header .branch-switcher__toggle {
+    width: 100%;
+    min-width: 0;
+    max-width: 132px;
+    padding: 0 7px !important;
+  }
+
+  [data-hotel-layout="panel"] .app-header .branch-switcher__label {
+    min-width: 0;
+    max-width: 72px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  [data-hotel-layout="panel"] .app-nav.app-nav--tools {
+    flex: 0 0 auto;
+    gap: 0;
+    padding: 1px;
+  }
+
+  [data-hotel-layout="panel"] .app-nav.app-nav--tools .app-nav__item,
+  [data-hotel-layout="panel"] .app-nav.app-nav--tools .hotel-chrome-toggle {
+    flex: 0 0 28px;
+    width: 28px;
+    min-width: 28px;
+    min-height: 26px;
+    padding: 0 !important;
+  }
+}
+
+@media (max-width: 399.98px) {
+  [data-hotel-layout="panel"] .app-header .branch-switcher {
+    flex: 0 0 36px;
+    width: 36px;
+  }
+
+  [data-hotel-layout="panel"] .app-header .branch-switcher__toggle {
+    width: 36px;
+    max-width: 36px;
+    padding: 0 !important;
+  }
+
+  [data-hotel-layout="panel"] .app-header .branch-switcher__label,
+  [data-hotel-layout="panel"] .app-header .branch-switcher__caret {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Deep red accent strip — outer panel cards / boxes / form surfaces only
+   -------------------------------------------------------------------------- */
+.app-content .tile,
+.app-content .card,
+.app-content .hd-stat,
+.app-content .hotel-dash-card,
+.app-content .metric-card,
+.app-content .summary-card,
+.app-content .card-box,
+.app-content .dept-card,
+.app-content .role-perm-card,
+.app-content .plan-option-card,
+.app-content .dept-hub-panel,
+.app-content .dept-hub-stat,
+.app-content .modal-content,
+.modal-content {
+  border-top: 3px solid var(--brand, #940000);
+}
+
+/*
+ * Nested surfaces / headers inside a tile or card already sit under the outer
+ * strip — kill inset duplicate deep-red accents (top or bottom).
+ * Channel OTA cards keep their own colored tops.
+ */
+.app-content .tile .tile,
+.app-content .tile .card,
+.app-content .card .card,
+.app-content .card .tile,
+.app-content .tile .hd-stat,
+.app-content .tile .hotel-dash-card,
+.app-content .tile .metric-card,
+.app-content .tile .summary-card,
+.app-content .tile .card-box,
+.app-content .tile .dept-card,
+.app-content .tile .role-perm-card,
+.app-content .tile .plan-option-card,
+.app-content .tile .dept-hub-panel,
+.app-content .tile .dept-hub-stat,
+.app-content .modal-content .tile,
+.app-content .modal-content .card,
+.modal-content .tile,
+.modal-content .card,
+.app-content .tile .is-brand,
+.app-content .tile .is-highlight,
+.app-content .tile [class*="-stat"],
+.app-content .tile [class*="-header"],
+.app-content .tile [class*="-head"]:not([class*="ota-card"]),
+.app-content .tile [class*="-toolbar"],
+.app-content .tile [class*="-filter"],
+.app-content .tile [class*="-divider"],
+.app-content .tile [class*="-section"],
+.app-content .tile [class*="-panel"]:not(.ota-rooms-panel),
+.app-content .tile [class*="side-panel"],
+.app-content .tile .be-subnav,
+.app-content .tile .sv-header,
+.app-content .card [class*="-header"],
+.app-content .card [class*="-head"],
+.app-content .card [class*="-toolbar"],
+.app-content .card [class*="-filter"],
+.app-content .card [class*="-divider"],
+.app-content .card [class*="-section"],
+.app-content .modal-content [class*="-header"],
+.app-content .modal-content [class*="-head"],
+.app-content .modal-content [class*="-section"],
+.modal-content [class*="-header"],
+.modal-content [class*="-section"] {
+  border-top: 0 !important;
+}
+
+.app-content .tile [class*="-header"],
+.app-content .tile [class*="-head"]:not([class*="ota-card"]),
+.app-content .tile [class*="-toolbar"],
+.app-content .tile [class*="-divider"],
+.app-content .tile [class*="-section"],
+.app-content .tile .be-subnav,
+.app-content .tile .sv-header,
+.app-content .tile .border-bottom,
+.app-content .card [class*="-header"],
+.app-content .card [class*="-toolbar"],
+.app-content .card [class*="-divider"],
+.app-content .card [class*="-section"],
+.app-content .card .border-bottom,
+.app-content .modal-content [class*="-header"],
+.app-content .modal-content [class*="-section"],
+.modal-content [class*="-header"],
+.modal-content [class*="-section"] {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Status / KPI surfaces keep their own coloring */
+.app-content .rv-room-card,
+.app-content .widget-small {
+  border-top: 0;
+}
+

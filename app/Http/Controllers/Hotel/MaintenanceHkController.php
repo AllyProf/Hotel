@@ -10,7 +10,11 @@ use App\Models\HotelStoreIndent;
 use App\Services\DepartmentProcurementIndexData;
 use App\Services\Erp\HkDepartmentStoresIndexData;
 use App\Services\Erp\HkStoreRequestIndexData;
+use App\Models\HotelAsset;
+use App\Models\HotelPmSchedule;
 use App\Services\Erp\HousekeepingMaintenanceService;
+use App\Services\Erp\MaintenanceAssetService;
+use App\Services\Linen\LinenBatchService;
 use App\Services\Stores\StoreConsumptionService;
 use App\Services\Stores\StoreIndentService;
 use Illuminate\Http\RedirectResponse;
@@ -28,6 +32,8 @@ class MaintenanceHkController extends Controller
         private HkDepartmentStoresIndexData $hkDepartmentStores,
         private StoreIndentService $storeIndents,
         private StoreConsumptionService $storeConsumption,
+        private MaintenanceAssetService $assets,
+        private LinenBatchService $linen,
     ) {}
 
     public function index(Request $request): View
@@ -50,6 +56,12 @@ class MaintenanceHkController extends Controller
             'maintenance' => $this->erp->maintenanceDashboard($hotel, $filter),
             'lost_found' => ['items' => $this->erp->lostFoundItems($hotel, $filter)],
             'rooms' => $this->erp->roomBoard($hotel),
+            'assets' => ['assets' => $this->assets->assets($hotel)],
+            'pm' => [
+                'schedules' => $this->assets->pmSchedules($hotel),
+                'due' => $this->assets->dueSchedules($hotel, 14),
+            ],
+            'linen' => ['batches' => $this->linen->list($hotel, 'all')],
             default => in_array($tab, $procTabs, true)
                 ? []
                 : $this->erp->housekeepingDashboard($hotel, $filter),
@@ -251,7 +263,47 @@ class MaintenanceHkController extends Controller
             return back()->with('warning', $e->getMessage());
         }
 
-        return back()->with('success', 'Room marked cleaned.');
+        return back()->with('success', 'Room marked cleaned — awaiting inspection.');
+    }
+
+    public function inspectTask(Request $request, HotelHousekeepingTask $task): RedirectResponse
+    {
+        abort_unless(auth()->user()->hasAnyPermission(['hk.inspect', 'hk.manage']), 403);
+
+        $hotel = auth()->user()->hotel()->firstOrFail();
+
+        $checklistKeys = array_keys(config('hotel_erp_hk.inspection.checklist', []));
+
+        $data = $request->validate([
+            'passed' => ['required', 'in:0,1'],
+            'notes' => ['nullable', 'string', 'max:2000'],
+            'checklist' => ['nullable', 'array'],
+        ]);
+
+        abort_unless((int) $task->hotel_id === (int) $hotel->id, 404);
+
+        $checklist = [];
+        $submitted = $data['checklist'] ?? [];
+        foreach ($checklistKeys as $key) {
+            $checklist[$key] = filter_var($submitted[$key] ?? false, FILTER_VALIDATE_BOOLEAN);
+        }
+
+        try {
+            $this->erp->submitInspection(
+                $hotel,
+                $task,
+                (bool) (int) $data['passed'],
+                $checklist,
+                $data['notes'] ?? null,
+            );
+        } catch (\InvalidArgumentException $e) {
+            return back()->with('warning', $e->getMessage());
+        }
+
+        return back()->with(
+            'success',
+            $data['passed'] ? 'Inspection approved — room is ready.' : 'Inspection rejected — room returned to housekeeping.'
+        );
     }
 
     public function storeMaintenanceOrder(Request $request): RedirectResponse
@@ -310,6 +362,45 @@ class MaintenanceHkController extends Controller
         }
 
         return back()->with('success', 'Room status updated.');
+    }
+
+    public function storeAsset(Request $request): RedirectResponse
+    {
+        abort_unless(auth()->user()->hasAnyPermission(['hk.assets.manage', 'hk.manage']), 403);
+        $hotel = auth()->user()->hotel()->firstOrFail();
+        $data = $request->validate([
+            'asset_number' => ['required', 'string', 'max:64'],
+            'name' => ['required', 'string', 'max:160'],
+            'category' => ['nullable', 'string', 'max:64'],
+            'location' => ['nullable', 'string', 'max:128'],
+        ]);
+        $this->assets->createAsset($hotel, $data);
+
+        return redirect()->route('hotel.maintenance-hk.index', ['tab' => 'assets'])->with('success', 'Asset registered.');
+    }
+
+    public function storePmSchedule(Request $request): RedirectResponse
+    {
+        abort_unless(auth()->user()->hasAnyPermission(['hk.pm.manage', 'hk.manage']), 403);
+        $hotel = auth()->user()->hotel()->firstOrFail();
+        $data = $request->validate([
+            'title' => ['required', 'string', 'max:160'],
+            'frequency' => ['required', 'string', 'max:32'],
+            'hotel_asset_id' => ['nullable', 'integer'],
+            'next_due_on' => ['nullable', 'date'],
+        ]);
+        $this->assets->createPmSchedule($hotel, $data);
+
+        return redirect()->route('hotel.maintenance-hk.index', ['tab' => 'pm'])->with('success', 'PM schedule created.');
+    }
+
+    public function completePmSchedule(HotelPmSchedule $pmSchedule): RedirectResponse
+    {
+        abort_unless(auth()->user()->hasAnyPermission(['hk.pm.manage', 'hk.manage']), 403);
+        $hotel = auth()->user()->hotel()->firstOrFail();
+        $this->assets->completePm($hotel, $pmSchedule);
+
+        return back()->with('success', 'PM marked complete.');
     }
 
     private function resolveTab(string $tab): string

@@ -9,6 +9,7 @@ use App\Models\HotelRatePlan;
 use App\Services\BranchContextService;
 use App\Services\ChannelManager\ChannelManagerPushService;
 use App\Services\HotelAmenityService;
+use App\Services\HotelRoomPhotoStorage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -19,6 +20,7 @@ class RoomController extends Controller
         private BranchContextService $branchContext,
         private HotelAmenityService $amenityService,
         private ChannelManagerPushService $cmPush,
+        private HotelRoomPhotoStorage $photoStorage,
     ) {}
 
     public function index(): View
@@ -168,7 +170,7 @@ class RoomController extends Controller
             'amenities' => ['nullable', 'array', 'max:9'],
             'amenities.*' => ['string', 'max:80'],
             'photos' => ['nullable', 'array', 'max:8'],
-            'photos.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:5120'],
+            'photos.*' => ['image', 'mimes:jpeg,png,jpg,webp', 'max:'.(int) config('hotel_booking_engine.photos.max_upload_kb', 40960)],
             'delete_photos' => ['nullable', 'array'],
             'delete_photos.*' => ['integer'],
         ], [], [
@@ -250,11 +252,14 @@ class RoomController extends Controller
                 break;
             }
 
-            $path = $file->store('hotel-rooms/'.$room->hotel_id.'/'.$room->id, 'public');
+            $stored = $this->photoStorage->store($file, (int) $room->hotel_id, (int) $room->id);
 
             $room->photos()->create([
                 'hotel_id' => $room->hotel_id,
-                'path' => $path,
+                'path' => $stored['path'],
+                'width' => $stored['width'],
+                'height' => $stored['height'],
+                'bytes' => $stored['bytes'],
                 'sort_order' => $existing,
                 'is_primary' => $existing === 0 && ! $room->photos()->where('is_primary', true)->exists(),
             ]);

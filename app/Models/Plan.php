@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\PlanCapabilityService;
 use App\Services\PlanFeatureService;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -19,6 +20,7 @@ class Plan extends Model
         'max_branches',
         'description',
         'features',
+        'capabilities',
         'is_active',
         'sort_order',
     ];
@@ -28,6 +30,7 @@ class Plan extends Model
         return [
             'price' => 'decimal:2',
             'features' => 'array',
+            'capabilities' => 'array',
             'is_active' => 'boolean',
         ];
     }
@@ -83,5 +86,26 @@ class Plan extends Model
     public function hasFeature(string $key): bool
     {
         return in_array($key, $this->enabledFeatureKeys(), true);
+    }
+
+    /** @return list<string> */
+    public function enabledCapabilityKeys(): array
+    {
+        return is_array($this->capabilities) ? array_values($this->capabilities) : [];
+    }
+
+    public function hasCapability(string $key): bool
+    {
+        if (! in_array($key, $this->enabledCapabilityKeys(), true)) {
+            return false;
+        }
+
+        $module = app(PlanCapabilityService::class)->moduleFor($key);
+        if ($module === null) {
+            return false;
+        }
+
+        // Separation of power: capability is useless without its parent module
+        return $this->hasFeature($module);
     }
 }

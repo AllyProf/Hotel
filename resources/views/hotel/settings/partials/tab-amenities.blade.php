@@ -3,7 +3,7 @@
   @method('PUT')
   <input type="hidden" name="tab" value="amenities">
 
-  <h4 class="settings-section-title">Built-in amenities</h4>
+  <h4 class="settings-section-title">{{ __('Built-in amenities') }}</h4>
   <div class="amenity-grid mb-4">
     @foreach(config('hotel_amenities', []) as $key => $amenity)
       <span class="badge badge-light border p-2 mb-1">
@@ -12,7 +12,7 @@
     @endforeach
   </div>
 
-  <h4 class="settings-section-title">Your custom amenities</h4>
+  <h4 class="settings-section-title">{{ __('Your custom amenities') }}</h4>
 
   @php $customAmenities = $settings->custom_amenities ?? []; @endphp
 
@@ -21,9 +21,9 @@
       <table class="table table-bordered settings-table">
         <thead>
           <tr>
-            <th>Label</th>
-            <th>Icon class</th>
-            <th>Remove</th>
+            <th>{{ __('Label') }}</th>
+            <th>{{ __('Icon class') }}</th>
+            <th>{{ __('Remove') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -39,7 +39,7 @@
               <td>
                 <label class="animated-checkbox mb-0">
                   <input type="checkbox" name="custom_amenities[{{ $index }}][_delete]" value="1">
-                  <span class="label-text">Delete</span>
+                  <span class="label-text">{{ __('Delete') }}</span>
                 </label>
               </td>
             </tr>
@@ -48,28 +48,28 @@
       </table>
     </div>
   @else
-    <p class="text-muted small mb-4">No custom amenities yet.</p>
+    <p class="text-muted small mb-4">{{ __('No custom amenities yet.') }}</p>
   @endif
 
-  <h4 class="settings-section-title">Add custom amenity</h4>
+  <h4 class="settings-section-title">{{ __('Add custom amenity') }}</h4>
   <div class="row">
     <div class="col-md-5">
       <div class="form-group">
-        <label class="control-label">Amenity name</label>
-        <input class="form-control" type="text" name="new_amenity_label" value="{{ old('new_amenity_label') }}" placeholder="e.g. Rooftop terrace">
+        <label class="control-label">{{ __('Amenity name') }}</label>
+        <input class="form-control" type="text" name="new_amenity_label" value="{{ old('new_amenity_label') }}" placeholder="{{ __('e.g. Rooftop terrace') }}">
       </div>
     </div>
     <div class="col-md-5">
       <div class="form-group">
-        <label class="control-label">Icon class <span class="text-muted">(optional)</span></label>
+        <label class="control-label">{{ __('Icon class') }} <span class="text-muted">{{ __('(optional)') }}</span></label>
         <input class="form-control" type="text" name="new_amenity_icon" value="{{ old('new_amenity_icon') }}" placeholder="fa fa-star">
-        <small class="form-text text-muted">Font Awesome class, e.g. <code>fa fa-leaf</code></small>
+        <small class="form-text text-muted">{{ __('Font Awesome class, e.g.') }} <code>fa fa-leaf</code></small>
       </div>
     </div>
   </div>
 
   <div class="settings-save-bar">
-    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save Amenities</button>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save Amenities') }}</button>
   </div>
 </form>
 

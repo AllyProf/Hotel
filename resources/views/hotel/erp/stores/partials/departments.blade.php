@@ -16,7 +16,7 @@
             <input type="search" name="department_search" id="storesDepartmentSearch" class="form-control"
               placeholder="{{ $ui['department_search_placeholder'] ?? 'Search Department…' }}" value="{{ $departmentSearch }}">
             <div class="input-group-append">
-              <button type="submit" class="btn btn-light border" aria-label="Search"><i class="fa fa-search"></i></button>
+              <button type="submit" class="btn btn-light border" aria-label="{{ __('Search') }}"><i class="fa fa-search"></i></button>
             </div>
           </div>
         </div>
@@ -29,9 +29,9 @@
   <table class="table table-bordered table-hover stores-master-table mb-0">
     <thead>
       <tr>
-        <th>Name</th>
-        <th>Contact Person</th>
-        <th class="text-right">Amount Issued</th>
+        <th>{{ __('Name') }}</th>
+        <th>{{ __('Contact Person') }}</th>
+        <th class="text-right">{{ __('Amount Issued') }}</th>
         <th style="width:72px"></th>
       </tr>
     </thead>
@@ -42,7 +42,7 @@
           <td>{{ $department->contact_person ?: '—' }}</td>
           <td class="text-right">{{ $storeDeptService->formatMoney((float) $department->amount_issued, $hotel) }}</td>
           <td class="text-nowrap">
-            <button type="button" class="stores-icon-btn text-primary js-stores-edit-department" title="Edit"
+            <button type="button" class="stores-icon-btn text-primary js-stores-edit-department" title="{{ __('Edit') }}"
               data-id="{{ $department->id }}"
               data-name="{{ $department->name }}"
               data-contact-person="{{ $department->contact_person }}"
@@ -52,15 +52,13 @@
             <form method="POST" action="{{ route('hotel.stores.departments.destroy', $department) }}" class="d-inline js-swal-delete">
               @csrf
               @method('DELETE')
-              <button type="submit" class="stores-icon-btn text-danger" title="Delete"><i class="fa fa-trash"></i></button>
+              <button type="submit" class="stores-icon-btn text-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></button>
             </form>
           </td>
         </tr>
       @empty
         <tr>
-          <td colspan="4" class="text-muted text-center py-4">
-            No departments yet. Use <strong>Add Department</strong> to create one.
-          </td>
+          <td colspan="4" class="text-muted text-center py-4">{{ __('No departments yet. Use') }}<strong>{{ __('Add Department') }}</strong>{{ __('to create one.') }}</td>
         </tr>
       @endforelse
     </tbody>

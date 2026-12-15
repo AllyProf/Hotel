@@ -73,22 +73,21 @@
         <div class="mh-room-card__body">
           <form method="POST" action="{{ route('hotel.maintenance-hk.rooms.status', $unit['id']) }}">
             @csrf
-            <label class="small text-muted mb-1">Change status</label>
-            <select name="status" class="form-control form-control-sm mb-2" aria-label="Room status">
+            <label class="small text-muted mb-1">{{ __('Change status') }}</label>
+            <select name="status" class="form-control form-control-sm mb-2" aria-label="{{ __('Room status') }}">
               @foreach(['available', 'dirty', 'cleaned', 'maintenance'] as $st)
                 <option value="{{ $st }}" {{ $status === $st ? 'selected' : '' }}>
                   {{ config('hotel_erp_hk.room_status_labels.'.$st, $st) }}
                 </option>
               @endforeach
             </select>
-            <button type="submit" class="btn btn-sm btn-primary btn-block">Save</button>
+            <button type="submit" class="btn btn-sm btn-primary btn-block">{{ __('Save') }}</button>
           </form>
         </div>
       </div>
     @endforeach
   </div>
 @empty
-  <p class="text-muted mb-0">
-    No room units configured. Add rooms under <a href="{{ route('hotel.rooms.index') }}">Rooms</a>.
+  <p class="text-muted mb-0">{{ __('No room units configured. Add rooms under') }}<a href="{{ route('hotel.rooms.index') }}">{{ __('Rooms') }}</a>.
   </p>
 @endforelse

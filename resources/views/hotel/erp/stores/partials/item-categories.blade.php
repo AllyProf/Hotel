@@ -16,7 +16,7 @@
             <input type="search" name="category_search" id="storesStoreDeptSearch" class="form-control"
               placeholder="{{ $ui['store_department_search_placeholder'] ?? 'Search department…' }}" value="{{ $categorySearch ?? '' }}">
             <div class="input-group-append">
-              <button type="submit" class="btn btn-light border" aria-label="Search"><i class="fa fa-search"></i></button>
+              <button type="submit" class="btn btn-light border" aria-label="{{ __('Search') }}"><i class="fa fa-search"></i></button>
             </div>
           </div>
         </div>
@@ -26,8 +26,7 @@
 </div>
 
 @if(($pmsServicesForStoreDepartments ?? collect())->isEmpty())
-  <p class="text-muted small px-3 mb-2">
-    Create services under <a href="{{ route('hotel.services.index') }}">PMS → Services</a>, then link each store department to a service here.
+  <p class="text-muted small px-3 mb-2">{{ __('Create services under') }}<a href="{{ route('hotel.services.index') }}">PMS → Services</a>, then link each store department to a service here.
   </p>
 @endif
 
@@ -52,7 +51,7 @@
             @endif
           </td>
           <td class="text-nowrap">
-            <button type="button" class="stores-icon-btn text-primary js-stores-edit-store-dept" title="Edit"
+            <button type="button" class="stores-icon-btn text-primary js-stores-edit-store-dept" title="{{ __('Edit') }}"
               data-id="{{ $cat->id }}"
               data-name="{{ e($cat->name) }}"
               data-service-id="{{ $cat->hotel_pms_service_id ?? '' }}">
@@ -61,7 +60,7 @@
             <form method="POST" action="{{ route('hotel.stores.categories.destroy', $cat) }}" class="d-inline js-swal-delete">
               @csrf
               @method('DELETE')
-              <button type="submit" class="stores-icon-btn text-danger" title="Delete"
+              <button type="submit" class="stores-icon-btn text-danger" title="{{ __('Delete') }}"
                 data-title="Delete department?"
                 data-text="Remove {{ e($cat->name) }}? Master items in this department will also be removed."
                 data-confirm="Yes, delete it">
@@ -72,9 +71,7 @@
         </tr>
       @empty
         <tr>
-          <td colspan="3" class="text-muted text-center py-4">
-            No departments yet. Use <strong>Add Department</strong> to link a name to a PMS service.
-          </td>
+          <td colspan="3" class="text-muted text-center py-4">{{ __('No departments yet. Use') }}<strong>{{ __('Add Department') }}</strong>{{ __('to link a name to a PMS service.') }}</td>
         </tr>
       @endforelse
     </tbody>

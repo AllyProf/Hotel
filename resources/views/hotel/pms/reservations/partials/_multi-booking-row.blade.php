@@ -19,17 +19,17 @@
 <div class="mb-booking-block" data-index="{{ $index }}">
   <div class="mb-booking-block__row mb-booking-block__row--top">
     <div class="mb-field">
-      <label class="control-label small">Check-in</label>
+      <label class="control-label small">{{ __('Check-in') }}</label>
       <input type="date" class="form-control form-control-sm js-mb-checkin js-mb-check-availability"
         name="bookings[{{ $index }}][checkin]" value="{{ $checkin }}" required>
     </div>
     <div class="mb-field">
-      <label class="control-label small">Check-out</label>
+      <label class="control-label small">{{ __('Check-out') }}</label>
       <input type="date" class="form-control form-control-sm js-mb-checkout js-mb-check-availability"
         name="bookings[{{ $index }}][checkout]" value="{{ $checkout }}" required>
     </div>
     <div class="mb-field mb-field--wide">
-      <label class="control-label small">Room Type</label>
+      <label class="control-label small">{{ __('Room Type') }}</label>
       <select class="form-control form-control-sm js-mb-room js-mb-check-availability" name="bookings[{{ $index }}][hotel_room_id]" required>
         @foreach($options['rooms'] as $room)
           <option value="{{ $room['id'] }}" {{ (int) $room['id'] === $roomId ? 'selected' : '' }}>{{ $room['name'] }}</option>
@@ -37,7 +37,7 @@
       </select>
     </div>
     <div class="mb-field">
-      <label class="control-label small">Rate Plan</label>
+      <label class="control-label small">{{ __('Rate Plan') }}</label>
       <select class="form-control form-control-sm js-mb-rate-plan" name="bookings[{{ $index }}][hotel_rate_plan_id]" required>
         @foreach($options['rooms'] as $room)
           @foreach($room['rate_plans'] as $plan)
@@ -51,13 +51,13 @@
       </select>
     </div>
     <div class="mb-field mb-field--narrow">
-      <label class="control-label small">#Rooms</label>
+      <label class="control-label small">{{ __('#Rooms') }}</label>
       <input type="number" min="1" max="50" step="1"
         class="form-control form-control-sm js-mb-room-count js-mb-check-availability"
         name="bookings[{{ $index }}][room_count]" value="{{ $roomCount }}" required>
     </div>
     <div class="mb-field mb-field--narrow">
-      <label class="control-label small">#Guests</label>
+      <label class="control-label small">{{ __('#Guests') }}</label>
       <select class="form-control form-control-sm" name="bookings[{{ $index }}][guest_count]" required>
         @for($i = 1; $i <= 8; $i++)
           <option value="{{ $i }}" {{ $guestCount === $i ? 'selected' : '' }}>{{ $i }}</option>
@@ -72,9 +72,9 @@
       </label>
     </div>
     <div class="mb-field mb-field--actions">
-      <button type="button" class="btn btn-primary btn-sm mb-action-btn js-mb-add-row" title="Add booking">+</button>
+      <button type="button" class="btn btn-primary btn-sm mb-action-btn js-mb-add-row" title="{{ __('Add booking') }}">+</button>
       @if(!empty($showRemove))
-        <button type="button" class="btn btn-secondary btn-sm mb-action-btn js-mb-remove-row" title="Remove booking">−</button>
+        <button type="button" class="btn btn-secondary btn-sm mb-action-btn js-mb-remove-row" title="{{ __('Remove booking') }}">−</button>
       @endif
     </div>
   </div>
@@ -88,32 +88,32 @@
         <input type="text" class="form-control js-mb-guest-name" name="bookings[{{ $index }}][guest_name]"
           value="{{ $booking['guest_name'] ?? '' }}" required>
         <div class="input-group-append">
-          <button type="button" class="btn btn-outline-secondary js-mb-guest-search" title="Search guest">
+          <button type="button" class="btn btn-outline-secondary js-mb-guest-search" title="{{ __('Search guest') }}">
             <i class="fa fa-search"></i>
           </button>
         </div>
       </div>
     </div>
     <div class="mb-field mb-field--wide">
-      <label class="control-label small">Email</label>
+      <label class="control-label small">{{ __('Email') }}</label>
       <div class="mb-email-wrap">
         <input type="email" class="form-control form-control-sm js-mb-guest-email" name="bookings[{{ $index }}][guest_email]"
-          value="{{ $booking['guest_email'] ?? '' }}" placeholder="Enter email" autocomplete="off">
+          value="{{ $booking['guest_email'] ?? '' }}" placeholder="{{ __('Enter email') }}" autocomplete="off">
         <div class="mb-email-suggest js-mb-email-suggest" role="listbox"></div>
       </div>
     </div>
     <div class="mb-field mb-field--wide">
-      <label class="control-label small">Phone</label>
+      <label class="control-label small">{{ __('Phone') }}</label>
       <div class="mb-phone-group">
-        <select class="js-mb-phone-code" id="mb_phone_code_{{ $index }}" aria-label="Phone country code"></select>
+        <select class="js-mb-phone-code" id="mb_phone_code_{{ $index }}" aria-label="{{ __('Phone country code') }}"></select>
         <input type="hidden" class="js-mb-phone-country-code" name="bookings[{{ $index }}][guest_phone_country_code]"
           value="{{ $phoneCountryCode }}">
         <input type="text" class="form-control form-control-sm js-mb-guest-phone" name="bookings[{{ $index }}][guest_phone]"
-          value="{{ $guestPhone }}" placeholder="Phone number">
+          value="{{ $guestPhone }}" placeholder="{{ __('Phone number') }}">
       </div>
     </div>
     <div class="mb-field">
-      <label class="control-label small">Payment Mode</label>
+      <label class="control-label small">{{ __('Payment Mode') }}</label>
       <select class="form-control form-control-sm js-mb-payment-mode" name="bookings[{{ $index }}][payment_mode]">
         @foreach($options['payment_modes'] as $mode)
           <option value="{{ $mode }}" {{ ($booking['payment_mode'] ?? $options['default_payment_mode'] ?? '') === $mode ? 'selected' : '' }}>{{ $mode }}</option>
@@ -121,25 +121,25 @@
       </select>
     </div>
     <div class="mb-field js-mb-payment-provider-wrap d-none">
-      <label class="control-label small js-mb-payment-provider-label">Provider</label>
+      <label class="control-label small js-mb-payment-provider-label">{{ __('Provider') }}</label>
       <select class="form-control form-control-sm js-mb-payment-provider" name="bookings[{{ $index }}][payment_provider]"
         data-selected="{{ $booking['payment_provider'] ?? '' }}">
-        <option value="">Select provider</option>
+        <option value="">{{ __('Select provider') }}</option>
       </select>
     </div>
     <div class="mb-field mb-field--wide">
-      <label class="control-label small">City</label>
+      <label class="control-label small">{{ __('City') }}</label>
       <select class="form-control form-control-sm js-mb-city" id="mb_city_{{ $index }}" name="bookings[{{ $index }}][guest_city]">
-        <option value="">Select city</option>
+        <option value="">{{ __('Select city') }}</option>
         @if($city !== '')
           <option value="{{ $city }}" selected>{{ $city }}</option>
         @endif
       </select>
     </div>
     <div class="mb-field mb-field--wide">
-      <label class="control-label small">Country</label>
+      <label class="control-label small">{{ __('Country') }}</label>
       <select class="form-control form-control-sm js-mb-country" id="mb_country_{{ $index }}" name="bookings[{{ $index }}][guest_country_code]">
-        <option value="">Select country</option>
+        <option value="">{{ __('Select country') }}</option>
       </select>
       <input type="hidden" class="js-mb-country-name" name="bookings[{{ $index }}][guest_country]"
         value="{{ $booking['guest_country'] ?? ($options['default_country'] ?? '') }}">
@@ -148,16 +148,16 @@
 
   <div class="mb-booking-block__row mb-booking-block__row--payment">
     <div class="mb-field">
-      <label class="control-label small">Amount Paid</label>
+      <label class="control-label small">{{ __('Amount Paid') }}</label>
       <input type="number" step="0.01" min="0" class="form-control form-control-sm js-mb-advance-amount"
         name="bookings[{{ $index }}][advance_amount]" value="{{ $advanceAmount }}">
     </div>
     <div class="mb-field mb-field--wide">
-      <label class="control-label small">Discount</label>
+      <label class="control-label small">{{ __('Discount') }}</label>
       <div class="mb-discount-wrap">
         <select class="form-control form-control-sm js-mb-discount-type" name="bookings[{{ $index }}][discount_type]">
-          <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>By %</option>
-          <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>By amount</option>
+          <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>{{ __('By %') }}</option>
+          <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>{{ __('By amount') }}</option>
         </select>
         <div class="input-group input-group-sm">
           <input type="number" step="0.01" min="0" @if($discountType === 'percent') max="100" @endif
@@ -166,14 +166,14 @@
             <span class="input-group-text js-mb-discount-suffix">{{ $discountType === 'amount' ? ($options['currency'] ?? 'USD') : '%' }}</span>
           </div>
         </div>
-        <button type="button" class="btn btn-outline-secondary btn-sm js-mb-discount-undo">Undo</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm js-mb-discount-undo">{{ __('Undo') }}</button>
       </div>
     </div>
     <div class="mb-field mb-field--wide">
-      <label class="control-label small">Payment notes</label>
+      <label class="control-label small">{{ __('Payment notes') }}</label>
       <input type="text" class="form-control form-control-sm js-mb-advance-comments"
         name="bookings[{{ $index }}][advance_comments]" value="{{ $advanceComments }}"
-        placeholder="Payment or booking notes">
+        placeholder="{{ __('Payment or booking notes') }}">
     </div>
     <div class="mb-field mb-field--summary">
       <div class="mb-row-total-summary">

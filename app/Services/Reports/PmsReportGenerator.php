@@ -13,6 +13,7 @@ use App\Models\HotelLog;
 use App\Models\HotelSwimmingVisit;
 use App\Models\HotelPaymentLink;
 use App\Models\HotelRatePlan;
+use App\Models\HotelBusinessDay;
 use App\Models\HotelRoom;
 use App\Models\HotelRoomUnit;
 use App\Services\CompanyDataService;
@@ -44,6 +45,7 @@ class PmsReportGenerator
             'arrival_report' => $this->bookingRows($this->bookings($hotel, $hotelCode, $filters, 'checkin')),
             'departure_report' => $this->bookingRows($this->bookings($hotel, $hotelCode, $filters, 'checkout')),
             'room_status_report' => $this->roomStatusRows($hotel, $filters),
+            'night_audit_report' => $this->nightAuditRows($hotel, $filters),
             'police_enquiry_report' => $this->policeEnquiryRows($this->bookings($hotel, $hotelCode, $filters, 'checkin')),
             'out_of_order_room_report' => $this->outOfOrderRows($hotel, $filters),
             'no_show_report' => $this->noShowRows($hotel, $hotelCode, $filters),
@@ -117,6 +119,7 @@ class PmsReportGenerator
     {
         return match ($reportKey) {
             'room_status_report' => ['Room No', 'Room Type', 'Status', 'Guest', 'Booking ID'],
+            'night_audit_report' => ['Business Date', 'Status', 'In-house', 'Arrivals', 'Departures', 'Room Revenue', 'Folio Charges', 'Payments', 'Closed At'],
             'expense_report' => ['Date', 'Type', 'Category', 'Vendor', 'Amount', 'Payment Type', 'Invoice No'],
             'payments_report' => ['Date', 'Booking ID', 'Guest', 'Amount', 'Mode', 'Source'],
             'laundry_report' => ['Date', 'Ticket No', 'Guest', 'Room', 'Guest Type', 'Status', 'Express', 'Total', 'Payment', 'Folio Posted'],
@@ -126,6 +129,36 @@ class PmsReportGenerator
             'item_consumption_report' => ['POS Outlet', 'Service Name', 'Qty', 'Amount', 'Tax', 'Total'],
             default => ['Booking ID', 'Guest Name', 'Check-In', 'Check-Out', 'Source', 'Room Type', 'Amount'],
         };
+    }
+
+    /** @param  array<string, mixed>  $filters
+     * @return list<array<string, string>>
+     */
+    private function nightAuditRows(Hotel $hotel, array $filters): array
+    {
+        $query = HotelBusinessDay::query()
+            ->where('hotel_id', $hotel->id)
+            ->orderByDesc('business_date');
+
+        if (! empty($filters['from_date'])) {
+            $query->whereDate('business_date', '>=', Carbon::parse($filters['from_date'])->format('Y-m-d'));
+        }
+
+        if (! empty($filters['to_date'])) {
+            $query->whereDate('business_date', '<=', Carbon::parse($filters['to_date'])->format('Y-m-d'));
+        }
+
+        return $query->limit(90)->get()->map(fn (HotelBusinessDay $day) => [
+            'Business Date' => optional($day->business_date)->format('d/m/Y') ?? '—',
+            'Status' => ucfirst((string) $day->status),
+            'In-house' => (string) $day->rooms_occupied,
+            'Arrivals' => (string) $day->arrivals,
+            'Departures' => (string) $day->departures,
+            'Room Revenue' => number_format((float) $day->room_revenue, 2),
+            'Folio Charges' => number_format((float) $day->folio_charges, 2),
+            'Payments' => number_format((float) $day->payments_collected, 2),
+            'Closed At' => $day->closed_at?->format('d/m/Y H:i') ?? '—',
+        ])->all();
     }
 
     /** @param  array<string, mixed>  $filters */

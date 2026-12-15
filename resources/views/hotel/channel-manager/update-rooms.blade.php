@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Update Available Rooms')
+@section('title', __('Update Available Rooms'))
 
 @push('styles')
   <style>
@@ -286,12 +286,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-bed"></i> Channel Manager <small class="text-muted">Update Available Rooms</small></h1>
+      <h1><i class="fa fa-bed"></i> {{ __('Channel Manager') }} <small class="text-muted">{{ __('Update Available Rooms') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="#">Channel Manager</a></li>
-      <li class="breadcrumb-item">Update Rooms</li>
+      <li class="breadcrumb-item"><a href="#">{{ __('Channel Manager') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Update Rooms') }}</li>
     </ul>
   </div>
 
@@ -303,15 +303,15 @@
           <input type="hidden" name="start_date" value="{{ $startDate }}">
 
           <div class="update-rooms-toolbar">
-            <h2>Update Available Rooms</h2>
+            <h2>{{ __('Update Available Rooms') }}</h2>
             <div class="update-rooms-actions">
-              <button type="button" class="btn btn-light border" id="resetRoomsBtn">Reset</button>
-              <button type="submit" class="btn btn-update-rooms-save">Save</button>
+              <button type="button" class="btn btn-light border" id="resetRoomsBtn">{{ __('Reset') }}</button>
+              <button type="submit" class="btn btn-update-rooms-save">{{ __('Save') }}</button>
             </div>
           </div>
 
           <div class="update-rooms-datebar">
-            <label for="startDatePicker">Choose Start Date:</label>
+            <label for="startDatePicker">{{ __('Choose Start Date:') }}</label>
             <div class="update-rooms-date-nav">
               <a href="{{ route('hotel.channel-manager.update-rooms', ['start_date' => \Carbon\Carbon::parse($startDate)->subDays($windowDays)->format('Y-m-d')]) }}"
                  class="btn btn-nav" title="Previous {{ $windowDays }} days">&laquo;</a>
@@ -326,15 +326,15 @@
 
           @if(empty($grid['rooms']))
             <div class="update-rooms-empty">
-              <p class="mb-2">No room types configured yet.</p>
-              <a href="{{ route('hotel.settings.index', ['tab' => 'rooms']) }}" class="btn btn-primary btn-sm">Add rooms in Settings</a>
+              <p class="mb-2">{{ __('No room types configured yet.') }}</p>
+              <a href="{{ route('hotel.settings.index', ['tab' => 'rooms']) }}" class="btn btn-primary btn-sm">{{ __('Add rooms in Settings') }}</a>
             </div>
           @else
             <div class="update-rooms-scroll">
               <table class="update-rooms-table" id="updateRoomsTable">
                 <thead>
                   <tr>
-                    <th class="room-col">Room</th>
+                    <th class="room-col">{{ __('Room') }}</th>
                     @foreach($grid['dates'] as $date)
                       <th>{{ $date->format('jS M') }}</th>
                     @endforeach
@@ -342,7 +342,7 @@
                 </thead>
                 <tbody>
                   <tr class="available-row">
-                    <td class="room-col">Available</td>
+                    <td class="room-col">{{ __('Available') }}</td>
                     @foreach($grid['dateKeys'] as $dateKey)
                       @php
                         $state = $grid['isOpen'][$dateKey] ?? 'open';
@@ -353,7 +353,7 @@
                           class="update-rooms-open-toggle js-availability-toggle {{ $state === 'closed' ? 'is-closed' : ($state === 'partial' ? 'is-partial' : '') }}"
                           data-date="{{ $dateKey }}"
                           data-label="{{ \Carbon\Carbon::parse($dateKey)->format('jS M') }}"
-                          title="Set Available or Stop Sell by OTA"
+                          title="{{ __('Set Available or Stop Sell by OTA') }}"
                           aria-label="Update availability for {{ $dateKey }}"></button>
                         <input type="hidden"
                           class="js-availability-input"
@@ -371,7 +371,7 @@
                       @foreach($grid['dateKeys'] as $dateKey)
                         <td class="update-rooms-count-cell">
                           <div class="update-rooms-count-wrap">
-                            <button type="button" class="update-rooms-step js-room-step" data-step="-1" aria-label="Decrease">−</button>
+                            <button type="button" class="update-rooms-step js-room-step" data-step="-1" aria-label="{{ __('Decrease') }}">−</button>
                             <input type="number"
                               class="update-rooms-count-input js-room-count"
                               name="rooms[{{ $room['id'] }}][{{ $dateKey }}]"
@@ -381,7 +381,7 @@
                               data-original="{{ $room['counts'][$dateKey] }}"
                               data-date="{{ $dateKey }}"
                               required>
-                            <button type="button" class="update-rooms-step js-room-step" data-step="1" aria-label="Increase">+</button>
+                            <button type="button" class="update-rooms-step js-room-step" data-step="1" aria-label="{{ __('Increase') }}">+</button>
                           </div>
                         </td>
                       @endforeach
@@ -389,7 +389,7 @@
                   @endforeach
 
                   <tr class="summary-row">
-                    <td class="room-col">Total Available Rooms</td>
+                    <td class="room-col">{{ __('Total Available Rooms') }}</td>
                     @foreach($grid['dateKeys'] as $dateKey)
                       <td class="js-total-cell" data-date="{{ $dateKey }}">
                         <span class="update-rooms-summary-value">{{ $grid['totals'][$dateKey] }}</span>
@@ -398,7 +398,7 @@
                   </tr>
 
                   <tr class="summary-row">
-                    <td class="room-col">Occupancy Percentage</td>
+                    <td class="room-col">{{ __('Occupancy Percentage') }}</td>
                     @foreach($grid['dateKeys'] as $dateKey)
                       <td class="js-occupancy-cell" data-date="{{ $dateKey }}">{{ number_format($grid['occupancy'][$dateKey], 0) }}%</td>
                     @endforeach
@@ -416,16 +416,16 @@
     <div class="modal-dialog modal-dialog-centered" role="document">
       <div class="modal-content">
         <div class="modal-header">
-          <h5 class="modal-title">Update Availability — <span id="otaModalDateLabel"></span></h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title">{{ __('Update Availability —') }} <span id="otaModalDateLabel"></span></h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <div class="modal-body">
           <div class="ota-availability-action">
-            <span class="font-weight-bold mr-2">Action:</span>
-            <label><input type="radio" name="ota_action" value="available" checked> Available</label>
-            <label><input type="radio" name="ota_action" value="stop_sell"> Stop Sell</label>
+            <span class="font-weight-bold mr-2">{{ __('Action:') }}</span>
+            <label><input type="radio" name="ota_action" value="available" checked> {{ __('Available') }}</label>
+            <label><input type="radio" name="ota_action" value="stop_sell"> {{ __('Stop Sell') }}</label>
           </div>
 
           <div class="ota-all-row">
@@ -446,8 +446,8 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-light border" data-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-update-rooms-save" id="otaAvailabilityApply">Apply</button>
+          <button type="button" class="btn btn-light border" data-dismiss="modal">{{ __('Cancel') }}</button>
+          <button type="button" class="btn btn-update-rooms-save" id="otaAvailabilityApply">{{ __('Apply') }}</button>
         </div>
       </div>
     </div>

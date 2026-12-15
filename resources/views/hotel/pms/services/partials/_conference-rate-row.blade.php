@@ -21,7 +21,7 @@
   </td>
   <td>
     <input type="text" class="form-control form-control-sm" name="{{ $namePrefix }}[label]" maxlength="120"
-      value="{{ old($namePrefix.'.label', $rate->label ?? '') }}" placeholder="Room / package name">
+      value="{{ old($namePrefix.'.label', $rate->label ?? '') }}" placeholder="{{ __('Room / package name') }}">
   </td>
   <td>
     <input type="number" class="form-control form-control-sm" name="{{ $namePrefix }}[capacity]" min="0" max="9999"

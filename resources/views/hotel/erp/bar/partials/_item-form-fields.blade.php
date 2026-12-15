@@ -26,16 +26,16 @@
   <div class="row">
     <div class="col-lg-5">
       <div class="form-group">
-        <label class="control-label">Item Name <span class="required-mark">*</span></label>
+        <label class="control-label">{{ __('Item Name') }}<span class="required-mark">*</span></label>
         <input type="text" class="form-control @error('item_name') is-invalid @enderror" name="item_name"
           value="{{ $field('item_name') }}" maxlength="120" required
-          list="barItemNameSuggestions" placeholder="e.g. Local Beer">
+          list="barItemNameSuggestions" placeholder="{{ __('e.g. Local Beer') }}">
         @error('item_name')<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>
       <div class="form-group">
-        <label class="control-label">Category</label>
+        <label class="control-label">{{ __('Category') }}</label>
         <select class="form-control @error('category_id') is-invalid @enderror" name="category_id">
-          <option value="">Select Category</option>
+          <option value="">{{ __('Select Category') }}</option>
           @foreach($categories as $category)
             <option value="{{ $category->id }}" {{ (string) $field('category_id') === (string) $category->id ? 'selected' : '' }}>
               {{ $category->name }}
@@ -45,24 +45,24 @@
         @error('category_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>
       <div class="form-group mb-lg-0">
-        <label class="control-label">Brand / Manufacturer</label>
+        <label class="control-label">{{ __('Brand / Manufacturer') }}</label>
         <input type="text" class="form-control @error('brand') is-invalid @enderror" name="brand"
-          value="{{ $field('brand') }}" maxlength="120" placeholder="Optional">
+          value="{{ $field('brand') }}" maxlength="120" placeholder="{{ __('Optional') }}">
         @error('brand')<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>
     </div>
 
     <div class="col-lg-7">
       <div class="bar-item-packaging-card">
-        <div class="bar-item-packaging-card__title"><i class="fa fa-cubes"></i> Unit &amp; Packaging</div>
+        <div class="bar-item-packaging-card__title"><i class="fa fa-cubes"></i>{{ __('Unit &amp; Packaging') }}</div>
 
-        <div class="bar-item-packaging-subtitle">Receiving Package (Purchased as)</div>
+        <div class="bar-item-packaging-subtitle">{{ __('Receiving Package (Purchased as)') }}</div>
         <div class="row">
           <div class="col-md-6">
             <div class="form-group mb-md-0">
-              <label class="control-label small text-muted mb-1">Unit</label>
+              <label class="control-label small text-muted mb-1">{{ __('Unit') }}</label>
               <select class="form-control js-bar-receive-package @error('package_id') is-invalid @enderror" name="package_id" required>
-                <option value="">Select unit</option>
+                <option value="">{{ __('Select unit') }}</option>
                 @foreach($packages as $package)
                   @php $pkgLabel = $package->abbreviation ?: $package->name; @endphp
                   <option value="{{ $package->id }}" data-unit-label="{{ $pkgLabel }}"
@@ -88,29 +88,29 @@
   </div>
 
   <details class="mt-3">
-    <summary class="text-muted small" style="cursor:pointer;">Inventory &amp; pricing (optional)</summary>
+    <summary class="text-muted small" style="cursor:pointer;">{{ __('Inventory &amp; pricing (optional)') }}</summary>
     <div class="row mt-3">
       <div class="col-md-6">
         <div class="form-group">
-          <label class="control-label">Expected unit price (procurement)</label>
+          <label class="control-label">{{ __('Expected unit price (procurement)') }}</label>
           <input type="number" class="form-control bar-item-no-spinners @error('expected_unit_price') is-invalid @enderror" name="expected_unit_price"
-            step="0.01" min="0" value="{{ $field('expected_unit_price') }}" placeholder="Optional">
+            step="0.01" min="0" value="{{ $field('expected_unit_price') }}" placeholder="{{ __('Optional') }}">
           @error('expected_unit_price')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group">
-          <label class="control-label">Stock on hand</label>
+          <label class="control-label">{{ __('Stock on hand') }}</label>
           <input type="number" class="form-control bar-item-no-spinners @error('stock_on_hand') is-invalid @enderror" name="stock_on_hand"
-            step="0.01" min="0" value="{{ $field('stock_on_hand') }}" placeholder="Optional">
+            step="0.01" min="0" value="{{ $field('stock_on_hand') }}" placeholder="{{ __('Optional') }}">
           @error('stock_on_hand')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
       </div>
       <div class="col-md-6">
         <div class="form-group">
-          <label class="control-label">Reorder level</label>
+          <label class="control-label">{{ __('Reorder level') }}</label>
           <input type="number" class="form-control bar-item-no-spinners @error('reorder_level') is-invalid @enderror" name="reorder_level"
-            step="0.01" min="0" value="{{ $field('reorder_level') }}" placeholder="Optional">
+            step="0.01" min="0" value="{{ $field('reorder_level') }}" placeholder="{{ __('Optional') }}">
           @error('reorder_level')<div class="invalid-feedback">{{ $message }}</div>@enderror
         </div>
       </div>

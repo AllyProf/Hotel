@@ -1,0 +1,68 @@
+/* Soft render / progress — wine brand digital UX */
+.hotel-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 2000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.hotel-progress.is-active {
+  opacity: 1;
+}
+
+.hotel-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #7a0000, #940000, #c0392b);
+}
+
+.hotel-progress.is-done .hotel-progress-bar {
+  transition: transform 0.2s ease;
+}
+
+.app-content {
+  animation: hotel-content-in 0.28s ease;
+}
+
+@keyframes hotel-content-in {
+  from {
+    opacity: 0.35;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hotel-sidebar__menu .treeview-item,
+.hotel-sidebar__menu .app-menu__item {
+  transition: background-color 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+}
+
+.hotel-sidebar__menu .treeview-item:hover,
+.hotel-sidebar__menu .app-menu__item:hover {
+  padding-left: 2px;
+}
+
+.hotel-sidebar__menu .treeview-item.active {
+  font-weight: 600;
+}
+
+body.hotel-nav-pending .app-content {
+  opacity: 0.55;
+  transition: opacity 0.15s ease;
+}
+
+@media (max-width: 767.98px) {
+  body.hotel-sidebar-open {
+    overflow: hidden;
+  }
+}

@@ -12,7 +12,7 @@
     @endif
     <input type="text" class="form-control form-control-sm" data-field="item_name"
       name="{{ $namePrefix }}[{{ $idx }}][item_name]" list="{{ $datalistId ?? '' }}" maxlength="120" required
-      value="{{ $item?->item_name ?? '' }}" placeholder="e.g. Local Beer">
+      value="{{ $item?->item_name ?? '' }}" placeholder="{{ __('e.g. Local Beer') }}">
   </td>
   <td>
     <select class="form-control form-control-sm" data-field="category_id" name="{{ $namePrefix }}[{{ $idx }}][category_id]">
@@ -54,7 +54,7 @@
       {{ ! $item || $item->is_active ? 'checked' : '' }}>
   </td>
   <td>
-    <button type="button" class="btn btn-sm btn-outline-danger js-sv-catalog-remove-item" title="Remove">
+    <button type="button" class="btn btn-sm btn-outline-danger js-sv-catalog-remove-item" title="{{ __('Remove') }}">
       <i class="fa fa-trash"></i>
     </button>
   </td>

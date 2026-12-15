@@ -41,7 +41,7 @@
     </div>
     <div class="text-center">
       @if(!empty($showRemove))
-        <button type="button" class="cb-remove-row js-cb-remove-row" title="Remove row">&times;</button>
+        <button type="button" class="cb-remove-row js-cb-remove-row" title="{{ __('Remove row') }}">&times;</button>
       @endif
     </div>
   </div>

@@ -16,7 +16,7 @@
             <input type="search" name="vendor_search" id="storesVendorSearch" class="form-control"
               placeholder="{{ $ui['vendor_search_placeholder'] ?? 'Search vendor…' }}" value="{{ $vendorSearch }}">
             <div class="input-group-append">
-              <button type="submit" class="btn btn-light border" aria-label="Search"><i class="fa fa-search"></i></button>
+              <button type="submit" class="btn btn-light border" aria-label="{{ __('Search') }}"><i class="fa fa-search"></i></button>
             </div>
           </div>
         </div>
@@ -45,7 +45,7 @@
             <td>{{ $vendor->{$col['key']} ?: '—' }}</td>
           @endforeach
           <td class="text-nowrap">
-            <button type="button" class="stores-icon-btn text-primary js-stores-edit-vendor" title="Edit"
+            <button type="button" class="stores-icon-btn text-primary js-stores-edit-vendor" title="{{ __('Edit') }}"
               data-id="{{ $vendor->id }}"
               data-name="{{ $vendor->name }}"
               data-gst-num="{{ $vendor->gst_num }}"
@@ -62,15 +62,13 @@
             <form method="POST" action="{{ route('hotel.stores.vendors.destroy', $vendor) }}" class="d-inline js-swal-delete">
               @csrf
               @method('DELETE')
-              <button type="submit" class="stores-icon-btn text-danger" title="Delete"><i class="fa fa-trash"></i></button>
+              <button type="submit" class="stores-icon-btn text-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></button>
             </form>
           </td>
         </tr>
       @empty
         <tr>
-          <td colspan="{{ max(count($vendorColumns) + 1, 1) }}" class="text-muted text-center py-4">
-            No vendors yet. Use <strong>Add Vendor</strong> to create one.
-          </td>
+          <td colspan="{{ max(count($vendorColumns) + 1, 1) }}" class="text-muted text-center py-4">{{ __('No vendors yet. Use') }}<strong>{{ __('Add Vendor') }}</strong>{{ __('to create one.') }}</td>
         </tr>
       @endforelse
     </tbody>

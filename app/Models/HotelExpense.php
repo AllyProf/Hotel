@@ -15,6 +15,12 @@ class HotelExpense extends Model
 
     public const PAID_OUT = 'paid_out';
 
+    public const APPROVAL_APPROVED = 'approved';
+
+    public const APPROVAL_PENDING = 'pending';
+
+    public const APPROVAL_REJECTED = 'rejected';
+
     /** @var list<string> */
     public const PAYMENT_TYPES = [
         'cash',
@@ -41,6 +47,7 @@ class HotelExpense extends Model
         'pos_label',
         'guest_name',
         'room_no',
+        'approval_status',
     ];
 
     protected function casts(): array

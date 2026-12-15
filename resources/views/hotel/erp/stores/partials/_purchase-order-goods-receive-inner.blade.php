@@ -35,24 +35,24 @@
       <div class="bar-market-stat-card bar-market-stat-card--budget">
         <span class="bar-market-stat-card__label">Budget ({{ $currency }})</span>
         <span class="bar-market-stat-card__value">{{ number_format($plannedTotal, 2, '.', ',') }}</span>
-        <span class="bar-market-stat-card__hint">Approved total for this PO</span>
+        <span class="bar-market-stat-card__hint">{{ __('Approved total for this PO') }}</span>
       </div>
     </div>
     <div class="col-lg-3 col-md-6">
       <div class="bar-market-stat-card bar-market-stat-card--used">
-        <span class="bar-market-stat-card__label">Amount received</span>
+        <span class="bar-market-stat-card__label">{{ __('Amount received') }}</span>
         <span class="bar-market-stat-card__value"><span class="js-stores-po-used">0</span> <small>{{ $currency }}</small></span>
       </div>
     </div>
     <div class="col-lg-3 col-md-6">
       <div class="bar-market-stat-card bar-market-stat-card--remaining js-stores-po-remaining-card">
-        <span class="bar-market-stat-card__label">Remaining</span>
+        <span class="bar-market-stat-card__label">{{ __('Remaining') }}</span>
         <span class="bar-market-stat-card__value"><span class="js-stores-po-remaining">0</span> <small>{{ $currency }}</small></span>
       </div>
     </div>
     <div class="col-lg-3 col-md-6">
       <div class="bar-market-stat-card bar-market-stat-card--missing">
-        <span class="bar-market-stat-card__label">Missing items</span>
+        <span class="bar-market-stat-card__label">{{ __('Missing items') }}</span>
         <span class="bar-market-stat-card__value js-stores-po-missing">0</span>
       </div>
     </div>
@@ -62,15 +62,15 @@
     <table class="table table-bordered mb-0 bar-market-items-table">
       <thead>
         <tr>
-          <th class="text-center bar-market-col-found">Found</th>
-          <th class="bar-market-col-name">Item Name</th>
-          <th class="text-center bar-market-col-plan">Plan</th>
-          <th class="text-center bar-market-col-bought">Received</th>
-          <th class="bar-market-col-recv-pkg">Recv. pkg</th>
-          <th class="bar-market-col-sell-pkg">Stock pkg</th>
-          <th class="text-center bar-market-col-cost">Total Cost</th>
-          <th class="text-center bar-market-col-sell-price">Unit rate</th>
-          <th class="text-center bar-market-col-expiry">Notes</th>
+          <th class="text-center bar-market-col-found">{{ __('Found') }}</th>
+          <th class="bar-market-col-name">{{ __('Item Name') }}</th>
+          <th class="text-center bar-market-col-plan">{{ __('Plan') }}</th>
+          <th class="text-center bar-market-col-bought">{{ __('Received') }}</th>
+          <th class="bar-market-col-recv-pkg">{{ __('Recv. pkg') }}</th>
+          <th class="bar-market-col-sell-pkg">{{ __('Stock pkg') }}</th>
+          <th class="text-center bar-market-col-cost">{{ __('Total Cost') }}</th>
+          <th class="text-center bar-market-col-sell-price">{{ __('Unit rate') }}</th>
+          <th class="text-center bar-market-col-expiry">{{ __('Notes') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -166,7 +166,7 @@
                 {{ $notesDefault ?: '—' }}
               @else
                 <input type="text" name="lines[{{ $line->id }}][receive_notes]" class="form-control form-control-sm"
-                  maxlength="500" placeholder="Optional" value="{{ $notesDefault }}">
+                  maxlength="500" placeholder="{{ __('Optional') }}" value="{{ $notesDefault }}">
               @endif
             </td>
           </tr>
@@ -174,8 +174,7 @@
       </tbody>
       <tfoot>
         <tr>
-          <th colspan="7" class="text-right align-middle">
-            TOTALS: <span class="text-muted font-weight-normal">(Planned: {{ number_format($plannedTotal, 2, '.', ',') }} {{ $currency }})</span>
+          <th colspan="7" class="text-right align-middle">{{ __('TOTALS:') }}<span class="text-muted font-weight-normal">(Planned: {{ number_format($plannedTotal, 2, '.', ',') }} {{ $currency }})</span>
           </th>
           <th colspan="2" class="text-right align-middle">
             <span class="bar-market-grand-total">
@@ -190,13 +189,13 @@
   <div class="row mt-4">
     <div class="col-md-12">
       <div class="form-group mb-0">
-        <label class="control-label">Notes (optional)</label>
+        <label class="control-label">{{ __('Notes (optional)') }}</label>
         @if($readOnly)
           <p class="text-muted mb-0">{{ $order->goods_receive_notes ?: '—' }}</p>
         @else
           <input type="text" class="form-control form-control-sm" name="goods_receive_notes" maxlength="2000"
             value="{{ old('goods_receive_notes', $order->goods_receive_notes) }}"
-            placeholder="Delivery or receipt notes">
+            placeholder="{{ __('Delivery or receipt notes') }}">
         @endif
       </div>
     </div>
@@ -206,8 +205,7 @@
     <a href="{{ $cancelUrl }}" class="btn btn-light border btn-sm mr-1">{{ $readOnly ? 'Back' : 'Cancel' }}</a>
     @if(! $readOnly)
       <button type="submit" class="btn btn-primary btn-sm">
-        <i class="fa fa-check"></i> Complete receive
-      </button>
+        <i class="fa fa-check"></i>{{ __('Complete receive') }}</button>
     @endif
   </div>
 </form>

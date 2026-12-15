@@ -1,6 +1,6 @@
 @extends('layouts.print-document')
 
-@section('title', 'Guest bills — '.$folio['booking_id'])
+@section('title', __('Guest bills').' — '.$folio['booking_id'])
 
 @push('styles')
   <style>
@@ -111,7 +111,7 @@
     <button type="button" class="btn btn-print-primary" onclick="window.print()">
       <i class="fa fa-print"></i> Print all bills
     </button>
-    <a href="{{ $stayUrl }}" class="btn btn-print-light">Back to stay</a>
+    <a href="{{ $stayUrl }}" class="btn btn-print-light">{{ __('Back to stay') }}</a>
   </div>
 @endsection
 
@@ -122,7 +122,7 @@
       @if($hotel->address)
         <p>{{ $hotel->address }}</p>
       @endif
-      <p class="co-print-title">GUEST FOLIO &amp; SERVICE BILLS</p>
+      <p class="co-print-title">{{ __('GUEST FOLIO &amp; SERVICE BILLS') }}</p>
     </div>
 
     <dl class="co-print-meta">
@@ -148,8 +148,8 @@
         <table class="table co-print-table mb-0">
           <thead>
             <tr>
-              <th>Description</th>
-              <th class="text-right">Amount</th>
+              <th>{{ __('Description') }}</th>
+              <th class="text-right">{{ __('Amount') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -167,7 +167,26 @@
           </tbody>
         </table>
       @else
-        <p class="text-muted mb-0" style="font-size:13px;">No folio charges recorded yet.</p>
+        <p class="text-muted mb-0" style="font-size:13px;">{{ __('No folio charges recorded yet.') }}</p>
+      @endif
+
+      @if(! empty($folio['payment_lines']))
+        <h4 class="mt-3 mb-2" style="font-size:13px;font-weight:700;">{{ __('Payments') }}</h4>
+        <table class="table co-print-table mb-0">
+          <tbody>
+            @foreach($folio['payment_lines'] as $line)
+              <tr>
+                <td>
+                  {{ $line['label'] }}
+                  @if(! empty($line['when']))
+                    <br><small class="text-muted">{{ $line['when'] }}</small>
+                  @endif
+                </td>
+                <td class="text-right">−{{ $formatter->formatMoney((float) $line['amount'], (string) ($line['currency'] ?? $folio['currency']), $hotel) }}</td>
+              </tr>
+            @endforeach
+          </tbody>
+        </table>
       @endif
 
       <div class="co-print-totals mt-3">
@@ -204,10 +223,10 @@
       <div class="co-laundry-block">
         <h4>Laundry bill — {{ $order->ticket_no }}
           @if($order->is_express)
-            <span class="badge badge-warning">Express</span>
+            <span class="badge badge-warning">{{ __('Express') }}</span>
           @endif
           @if(! $order->posted_to_folio)
-            <small class="text-muted">(not on folio)</small>
+            <small class="text-muted">{{ __('(not on folio)') }}</small>
           @endif
         </h4>
         <dl class="co-print-meta" style="margin-bottom:12px;">
@@ -219,10 +238,10 @@
         <table class="table co-print-table mb-0">
           <thead>
             <tr>
-              <th>Item</th>
-              <th class="text-right">Qty</th>
-              <th class="text-right">Unit</th>
-              <th class="text-right">Amount</th>
+              <th>{{ __('Item') }}</th>
+              <th class="text-right">{{ __('Qty') }}</th>
+              <th class="text-right">{{ __('Unit') }}</th>
+              <th class="text-right">{{ __('Amount') }}</th>
             </tr>
           </thead>
           <tbody>
@@ -251,7 +270,7 @@
     @endforeach
 
     <div class="co-print-foot">
-      <p class="mb-1">This document includes the guest folio and individual service bills for this stay.</p>
+      <p class="mb-1">{{ __('This document includes the guest folio and individual service bills for this stay.') }}</p>
       <p class="mb-0">Thank you for choosing {{ $hotel->display_name ?: $hotel->name }}.</p>
     </div>
   </div>

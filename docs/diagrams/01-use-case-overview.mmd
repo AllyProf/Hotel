@@ -1,0 +1,41 @@
+%%{init: {"theme": "base", "themeVariables": {"primaryColor": "#f8f1f1", "primaryTextColor": "#1c1416", "primaryBorderColor": "#7a1212", "lineColor": "#5c0d0d", "fontFamily": "Century Gothic, Segoe UI, Arial, sans-serif", "fontSize": "14px"}}}%%
+flowchart TB
+  PO([Platform Owner])
+  HA([Hotel Admin])
+  HS([Hotel Staff])
+  AU([Auditor])
+  PG([Public Guest])
+  OTA([OTA Channel])
+
+  UC1((Sign in / 2FA / Logout))
+  UC2((Profile and locale))
+  UC3((Onboard hotels))
+  UC4((Manage plans))
+  UC5((Platform settings))
+  UC6((Impersonate hotel))
+  UC7((SaaS payments))
+  UC8((Leads and support))
+  UC9((Platform audit log))
+  UC10((Reservations and stay))
+  UC11((Check-in / check-out))
+  UC12((Guests and companies))
+  UC13((Payment links))
+  UC14((Channel manager))
+  UC15((Booking engine))
+  UC16((POS and bar))
+  UC17((Stores and indents))
+  UC18((Accounts and expenses))
+  UC19((Staff and roles))
+  UC20((System audit))
+  UC21((Hotel SaaS invoices))
+  UC22((Request demo))
+  UC23((Book online))
+  UC24((Pay via link))
+  UC25((Sync reservations))
+
+  PO --- UC1 & UC2 & UC3 & UC4 & UC5 & UC6 & UC7 & UC8 & UC9
+  HA --- UC1 & UC2 & UC10 & UC11 & UC12 & UC13 & UC14 & UC15 & UC16 & UC17 & UC18 & UC19 & UC20 & UC21
+  HS --- UC1 & UC2 & UC10 & UC11 & UC12 & UC13 & UC14 & UC15 & UC16 & UC17 & UC18
+  AU --- UC1 & UC2 & UC20 & UC21
+  PG --- UC22 & UC23 & UC24
+  OTA --- UC25

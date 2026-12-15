@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Payment Status')
+@section('title', $ui['title'] ?? __('Payment Status'))
 
 @push('styles')
   <style>
@@ -57,7 +57,7 @@
       align-items: flex-end;
       gap: 12px;
       padding: 0 20px 16px;
-      border-bottom: 3px solid var(--pg-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .pg-field label {
@@ -253,13 +253,13 @@
 
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-link"></i> {{ $ui['title'] ?? 'Payment Status' }}</h1>
-      <p>Payment links, transactions, and settlement tracking</p>
+      <h1><i class="fa fa-link"></i> {{ $ui['title'] ?? __('Payment Status') }}</h1>
+      <p>{{ __('Payment links, transactions, and settlement tracking') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Payment Status' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Payment Status') }}</li>
     </ul>
   </div>
 
@@ -271,7 +271,7 @@
         @endif
 
         <div class="pg-header">
-          <h3>{{ $ui['title'] ?? 'Payment Status' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Payment Status') }}</h3>
         </div>
 
         <div class="pg-actions">
@@ -283,7 +283,7 @@
                 {{ $action['label'] }}
               </button>
             @else
-              <button type="button" class="btn btn-sm btn-pg is-muted" disabled title="Coming soon">{{ $action['label'] }}</button>
+              <button type="button" class="btn btn-sm btn-pg is-muted" disabled title="{{ __('Coming soon') }}">{{ $action['label'] }}</button>
             @endif
           @endforeach
         </div>
@@ -294,32 +294,32 @@
 
           <div class="pg-toolbar">
             <div class="pg-field pg-field--date">
-              <label for="from_date">From Date:</label>
+              <label for="from_date">{{ __('From Date:') }}</label>
               <input type="date" class="form-control" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
             </div>
 
             <div class="pg-field pg-field--date">
-              <label for="to_date">To Date:</label>
+              <label for="to_date">{{ __('To Date:') }}</label>
               <input type="date" class="form-control" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
             </div>
 
             <div class="pg-field pg-field--text">
-              <label for="transaction_id">Transaction ID:</label>
+              <label for="transaction_id">{{ __('Transaction ID:') }}</label>
               <input type="text" class="form-control" id="transaction_id" name="transaction_id" value="{{ $filters['transaction_id'] }}">
             </div>
 
             <div class="pg-field pg-field--text">
-              <label for="booking_id">Booking ID:</label>
+              <label for="booking_id">{{ __('Booking ID:') }}</label>
               <input type="text" class="form-control" id="booking_id" name="booking_id" value="{{ $filters['booking_id'] }}">
             </div>
 
             <div class="pg-field pg-field--text">
-              <label for="guest_name">Guest Name:</label>
+              <label for="guest_name">{{ __('Guest Name:') }}</label>
               <input type="text" class="form-control" id="guest_name" name="guest_name" value="{{ $filters['guest_name'] }}">
             </div>
 
             <div class="pg-field pg-field--select">
-              <label for="order_status">Order Status:</label>
+              <label for="order_status">{{ __('Order Status:') }}</label>
               <select class="form-control" id="order_status" name="order_status">
                 @foreach($orderStatusOptions as $value => $label)
                   <option value="{{ $value }}" {{ $filters['order_status'] === $value ? 'selected' : '' }}>{{ $label }}</option>
@@ -328,13 +328,13 @@
             </div>
 
             <div class="pg-field pg-field--text">
-              <label for="payment_link">Payment Link:</label>
+              <label for="payment_link">{{ __('Payment Link:') }}</label>
               <input type="text" class="form-control" id="payment_link" name="payment_link" value="{{ $filters['payment_link'] }}">
             </div>
 
             <div class="pg-field">
               <label>&nbsp;</label>
-              <button type="submit" class="btn btn-pg-submit">Submit</button>
+              <button type="submit" class="btn btn-pg-submit">{{ __('Submit') }}</button>
             </div>
           </div>
         </form>
@@ -367,7 +367,7 @@
                     <td>{{ $row['confirmation_id'] }}</td>
                     <td>
                       @if(! empty($row['payment_link_url']))
-                        <a href="{{ $row['payment_link_url'] }}" class="pg-link" target="_blank" rel="noopener">Link</a>
+                        <a href="{{ $row['payment_link_url'] }}" class="pg-link" target="_blank" rel="noopener">{{ __('Link') }}</a>
                       @else
                         —
                       @endif
@@ -401,13 +401,13 @@
 
             <div class="pg-nav">
               <a href="{{ $payments->onFirstPage() ? '#' : route('hotel.payment-gateway.index', $firstQuery) }}"
-                class="pg-nav-btn {{ $payments->onFirstPage() ? 'is-disabled' : '' }}" title="First page">&laquo;</a>
+                class="pg-nav-btn {{ $payments->onFirstPage() ? 'is-disabled' : '' }}" title="{{ __('First page') }}">&laquo;</a>
               <a href="{{ $payments->onFirstPage() ? '#' : route('hotel.payment-gateway.index', $prevQuery) }}"
-                class="pg-nav-btn {{ $payments->onFirstPage() ? 'is-disabled' : '' }}" title="Previous page">&lsaquo;</a>
+                class="pg-nav-btn {{ $payments->onFirstPage() ? 'is-disabled' : '' }}" title="{{ __('Previous page') }}">&lsaquo;</a>
               <a href="{{ $payments->onLastPage() ? '#' : route('hotel.payment-gateway.index', $nextQuery) }}"
-                class="pg-nav-btn {{ $payments->onLastPage() ? 'is-disabled' : '' }}" title="Next page">&rsaquo;</a>
+                class="pg-nav-btn {{ $payments->onLastPage() ? 'is-disabled' : '' }}" title="{{ __('Next page') }}">&rsaquo;</a>
               <a href="{{ $payments->onLastPage() ? '#' : route('hotel.payment-gateway.index', $lastQuery) }}"
-                class="pg-nav-btn {{ $payments->onLastPage() ? 'is-disabled' : '' }}" title="Last page">&raquo;</a>
+                class="pg-nav-btn {{ $payments->onLastPage() ? 'is-disabled' : '' }}" title="{{ __('Last page') }}">&raquo;</a>
             </div>
           </div>
         @else

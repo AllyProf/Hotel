@@ -1,4 +1,4 @@
-@foreach(['success' => ['title' => 'Success', 'type' => 'success'], 'warning' => ['title' => 'Notice', 'type' => 'warning'], 'error' => ['title' => 'Error', 'type' => 'error']] as $key => $meta)
+@foreach(['success' => ['title' => __('Success'), 'type' => 'success'], 'warning' => ['title' => __('Notice'), 'type' => 'warning'], 'error' => ['title' => __('Error'), 'type' => 'error']] as $key => $meta)
   @if(session($key))
     @push('scripts')
       <script>

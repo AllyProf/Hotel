@@ -7,7 +7,7 @@
       $active = ! empty($item['route_is']) && request()->routeIs($item['route_is']);
     @endphp
     <a href="{{ route($item['route']) }}" class="be-subnav__link {{ $active ? 'is-active' : '' }}">
-      {{ $item['label'] }}
+      {{ __((string) $item['label']) }}
     </a>
   @endforeach
 </div>

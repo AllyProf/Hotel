@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Bar')
+@section('title', __($ui['title'] ?? 'Bar'))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
@@ -25,7 +25,7 @@
       padding-bottom: 8px;
     }
     .bar-page-divider {
-      border-bottom: 2px solid #940000;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       margin: 0 20px;
     }
   </style>
@@ -34,12 +34,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-glass"></i> {{ $ui['title'] ?? 'Bar' }}</h1>
+      <h1><i class="fa fa-glass"></i> {{ __($ui['title'] ?? 'Bar') }}</h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Bar' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __($ui['title'] ?? 'Bar') }}</li>
     </ul>
   </div>
 
@@ -72,7 +72,7 @@
               <li class="nav-item">
                 <a class="nav-link {{ ($tab ?? 'stock') === $tabKey ? 'active' : '' }}"
                   href="{{ route('hotel.bar.index', ['tab' => $tabKey]) }}">
-                  {{ $tabLabel }}
+                  {{ __($tabLabel) }}
                   @if($tabBadge > 0)
                     <span class="badge badge-warning ml-1">{{ $tabBadge }}</span>
                   @endif
@@ -84,41 +84,34 @@
           <div class="bar-page-actions">
             @if(($tab ?? 'stock') === 'received')
               <a class="btn btn-light border btn-sm" href="{{ route('hotel.settings.index', ['tab' => 'bar']) }}">
-                <i class="fa fa-cog"></i> Recipient settings
-              </a>
+                <i class="fa fa-cog"></i>{{ __('Recipient settings') }}</a>
             @elseif(($tab ?? 'stock') === 'market')
               <a class="btn btn-light border btn-sm" href="{{ route('hotel.accounts.index', ['tab' => 'bar_budgets']) }}">
-                <i class="fa fa-calculator"></i> Accountant queue
-              </a>
+                <i class="fa fa-calculator"></i>{{ __('Accountant queue') }}</a>
             @elseif(($tab ?? 'stock') === 'stock-receive')
               <a class="btn btn-light border btn-sm" href="{{ route('hotel.bar.index', ['tab' => 'market']) }}">
-                <i class="fa fa-shopping-basket"></i> Market lists
-              </a>
+                <i class="fa fa-shopping-basket"></i>{{ __('Market lists') }}</a>
             @elseif(($tab ?? 'stock') === 'purchase-lists')
               @if($purchaseListRecipientsConfigured)
                 <a class="btn btn-primary btn-sm" href="{{ route('hotel.bar.purchase-lists.create') }}">
-                  <i class="fa fa-paper-plane"></i> New list
-                </a>
+                  <i class="fa fa-paper-plane"></i>{{ __('New list') }}</a>
               @else
                 <a class="btn btn-primary btn-sm" href="{{ route('hotel.settings.index', ['tab' => 'bar']) }}">
-                  <i class="fa fa-cog"></i> Recipients
-                </a>
+                  <i class="fa fa-cog"></i>{{ __('Recipients') }}</a>
               @endif
             @elseif(($tab ?? 'stock') === 'stock' && ($barStoreIndentsPending ?? 0) > 0)
               <a class="btn btn-light border btn-sm" href="{{ route('hotel.bar.index', ['tab' => 'store-indents']) }}">
-                <i class="fa fa-download"></i> Receive from store ({{ $barStoreIndentsPending }})
+                <i class="fa fa-download"></i> {{ __('Receive from store') }} ({{ $barStoreIndentsPending }})
               </a>
             @elseif(($tab ?? 'stock') === 'stock' && ($stockReceivePendingCount ?? 0) > 0)
               <a class="btn btn-light border btn-sm" href="{{ route('hotel.bar.index', ['tab' => 'stock-receive']) }}">
-                <i class="fa fa-truck"></i> Receive stock ({{ $stockReceivePendingCount }})
+                <i class="fa fa-truck"></i> {{ __('Receive stock') }} ({{ $stockReceivePendingCount }})
               </a>
             @elseif(($tab ?? 'stock') === 'items')
               <a class="btn btn-light border btn-sm" href="{{ route('hotel.services.show', $service) }}">
-                <i class="fa fa-cog"></i> Menu setup
-              </a>
+                <i class="fa fa-cog"></i>{{ __('Menu setup') }}</a>
               <a class="btn btn-primary btn-sm" href="{{ route('hotel.bar.items.create') }}">
-                <i class="fa fa-plus"></i> Register items
-              </a>
+                <i class="fa fa-plus"></i>{{ __('Register items') }}</a>
             @endif
           </div>
         </div>

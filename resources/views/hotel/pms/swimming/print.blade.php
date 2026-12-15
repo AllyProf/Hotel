@@ -1,6 +1,6 @@
 @extends('layouts.print-document')
 
-@section('title', 'Pool bill '.$visit->visit_no)
+@section('title', __('Pool bill').' '.$visit->visit_no)
 
 @push('styles')
   <style>
@@ -17,8 +17,8 @@
 
 @section('toolbar')
   <div class="print-doc-toolbar">
-    <button type="button" class="btn btn-print-primary" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
-    <a href="{{ route('hotel.swimming.show', $visit) }}" class="btn btn-print-light">Back</a>
+    <button type="button" class="btn btn-print-primary" onclick="window.print()"><i class="fa fa-print"></i> {{ __('Print') }}</button>
+    <a href="{{ route('hotel.swimming.show', $visit) }}" class="btn btn-print-light">{{ __('Back') }}</a>
   </div>
 @endsection
 
@@ -26,7 +26,7 @@
   <div class="co-print-wrap">
     <div class="co-print-head">
       <h2>{{ $hotel->display_name ?: $hotel->name }}</h2>
-      <p style="font-weight:700;color:var(--co-brand);margin-top:8px;">SWIMMING POOL RECEIPT</p>
+      <p style="font-weight:700;color:var(--co-brand);margin-top:8px;">{{ __('SWIMMING POOL RECEIPT') }}</p>
     </div>
 
     <dl class="co-print-meta">
@@ -73,9 +73,9 @@
     </div>
 
     @if($visit->notes)
-      <p class="mt-3 mb-0" style="font-size:13px;"><strong>Notes:</strong> {{ $visit->notes }}</p>
+      <p class="mt-3 mb-0" style="font-size:13px;"><strong>{{ __('Notes:') }}</strong> {{ $visit->notes }}</p>
     @endif
 
-    <p class="text-center text-muted mt-4 mb-0" style="font-size:12px;">Thank you — enjoy your swim.</p>
+    <p class="text-center text-muted mt-4 mb-0" style="font-size:12px;">{{ __('Thank you — enjoy your swim.') }}</p>
   </div>
 @endsection

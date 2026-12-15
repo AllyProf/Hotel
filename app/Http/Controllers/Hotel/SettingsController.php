@@ -15,6 +15,7 @@ use App\Services\HotelSettingsService;
 use App\Services\Stores\StoreCategoryService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -71,6 +72,8 @@ class SettingsController extends Controller
 
         match ($tab) {
             'hotel' => $this->updateHotel($request, $hotel, $settings),
+            'operations' => $this->updateOperations($request, $settings),
+            'guest' => $this->updateGuest($request, $settings),
             'rooms' => $this->updateRooms($request, $hotel),
             'rateplan' => $this->updateRateplans($request, $hotel),
             'pms' => $this->updatePms($request, $settings, $hotel),
@@ -131,6 +134,13 @@ class SettingsController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'display_name' => ['nullable', 'string', 'max:255'],
+            'legal_name' => ['nullable', 'string', 'max:255'],
+            'tin' => ['nullable', 'string', 'max:64'],
+            'property_type' => ['nullable', 'string', 'max:64'],
+            'star_rating' => ['nullable', 'integer', 'min:1', 'max:5'],
+            'sidebar_logo_scale' => ['required', 'numeric', 'min:1', 'max:3'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:2048'],
+            'remove_logo' => ['nullable', 'boolean'],
             'country' => ['nullable', 'string', 'max:100'],
             'country_code' => ['nullable', 'string', 'size:2'],
             'address' => ['nullable', 'string', 'max:255'],
@@ -152,7 +162,69 @@ class SettingsController extends Controller
             'bank_ifsc' => ['nullable', 'string', 'max:32'],
         ]);
 
+        unset($validated['logo'], $validated['remove_logo']);
+
+        $disk = Storage::disk('public');
+
+        if ($request->boolean('remove_logo') && is_string($hotel->logo_path) && $hotel->logo_path !== '') {
+            if ($disk->exists($hotel->logo_path)) {
+                $disk->delete($hotel->logo_path);
+            }
+            $validated['logo_path'] = null;
+        }
+
+        if ($request->hasFile('logo')) {
+            $oldPath = $hotel->logo_path;
+            $validated['logo_path'] = $request->file('logo')->store('hotels/'.$hotel->id.'/logo', 'public');
+            if (is_string($oldPath) && $oldPath !== '' && $disk->exists($oldPath)) {
+                $disk->delete($oldPath);
+            }
+        }
+
         $hotel->update($validated);
+    }
+
+    private function updateOperations(Request $request, $settings): void
+    {
+        $validated = $request->validate([
+            'deposit_percent' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'cancellation_hours' => ['nullable', 'integer', 'min:0', 'max:720'],
+            'no_show_fee_percent' => ['nullable', 'numeric', 'min:0', 'max:100'],
+            'default_locale' => ['nullable', 'string', Rule::in(['en', 'sw'])],
+            'housekeeping_turnaround_hours' => ['nullable', 'numeric', 'min:0', 'max:48'],
+        ]);
+
+        $operations = array_merge($this->settingsService->defaultOperations(), $settings->operations ?? [], $validated);
+        $operations['tax_inclusive'] = $request->boolean('tax_inclusive');
+        $operations['deposit_required'] = $request->boolean('deposit_required');
+        $operations['deposit_percent'] = (float) ($operations['deposit_percent'] ?? 0);
+        $operations['cancellation_hours'] = (int) ($operations['cancellation_hours'] ?? 24);
+        $operations['no_show_fee_percent'] = (float) ($operations['no_show_fee_percent'] ?? 100);
+        $operations['housekeeping_turnaround_hours'] = (float) ($operations['housekeeping_turnaround_hours'] ?? 2);
+
+        $settings->update(['operations' => $operations]);
+    }
+
+    private function updateGuest(Request $request, $settings): void
+    {
+        $validated = $request->validate([
+            'welcome_message' => ['nullable', 'string', 'max:2000'],
+            'house_rules' => ['nullable', 'string', 'max:5000'],
+            'wifi_ssid' => ['nullable', 'string', 'max:120'],
+            'wifi_password' => ['nullable', 'string', 'max:120'],
+            'pets_policy' => ['nullable', 'string', 'max:2000'],
+            'smoking_policy' => ['nullable', 'string', 'max:2000'],
+            'children_policy' => ['nullable', 'string', 'max:2000'],
+        ]);
+
+        $guest = array_merge($this->settingsService->defaultGuest(), $settings->guest ?? [], $validated);
+        $guest['send_confirmation_email'] = $request->boolean('send_confirmation_email');
+        $guest['send_confirmation_sms'] = $request->boolean('send_confirmation_sms');
+        $guest['pets_allowed'] = $request->boolean('pets_allowed');
+        $guest['smoking_allowed'] = $request->boolean('smoking_allowed');
+        $guest['wifi_password'] = $this->settingsService->encryptGuestSecret((string) ($guest['wifi_password'] ?? ''));
+
+        $settings->update(['guest' => $guest]);
     }
 
     private function updateRooms(Request $request, $hotel): void
@@ -450,6 +522,15 @@ class SettingsController extends Controller
             'checkout_time' => ['nullable', 'string', 'max:20'],
             'early_checkin_policy' => ['nullable', 'string'],
             'cancellation_policy' => ['nullable', 'string'],
+            'mail_from_name' => ['nullable', 'string', 'max:120'],
+            'mail_reply_to' => ['nullable', 'email', 'max:255'],
+            'social_instagram' => ['nullable', 'string', 'max:500'],
+            'social_whatsapp' => ['nullable', 'string', 'max:500'],
+            'social_facebook' => ['nullable', 'string', 'max:500'],
+            'social_twitter' => ['nullable', 'string', 'max:500'],
+            'social_youtube' => ['nullable', 'string', 'max:500'],
+            'social_linkedin' => ['nullable', 'string', 'max:500'],
+            'footer_locations_text' => ['nullable', 'string', 'max:2000'],
             'room_amenities' => ['nullable', 'array'],
             'rateplan_amenities' => ['nullable', 'array'],
             'be_rateplans' => ['nullable', 'array'],
@@ -459,35 +540,49 @@ class SettingsController extends Controller
         $be['hide_unavailable_room'] = $request->boolean('hide_unavailable_room');
         $be['show_arrival_departure_time'] = $request->boolean('show_arrival_departure_time');
         $be['tripadvisor_connect'] = $request->boolean('tripadvisor_connect');
+        $be['footer_locations'] = collect(preg_split('/\r\n|\r|\n/', (string) $request->input('footer_locations_text', '')))
+            ->map(fn ($line) => trim((string) $line))
+            ->filter()
+            ->values()
+            ->all();
+        unset($be['footer_locations_text']);
+
+        $hotelId = (int) auth()->user()->hotel_id;
 
         if ($request->has('be_rateplans')) {
             foreach ($request->input('be_rateplans', []) as $rpId => $rpData) {
-                HotelRatePlan::where('id', $rpId)->update([
-                    'be_ratio' => $rpData['be_ratio'] ?? 1,
-                    'extra_adult' => $rpData['extra_adult'] ?? 0,
-                    'extra_child' => $rpData['extra_child'] ?? 0,
-                    'description' => $rpData['description'] ?? null,
-                    'policy' => $rpData['policy'] ?? null,
-                ]);
+                HotelRatePlan::where('id', $rpId)
+                    ->where('hotel_id', $hotelId)
+                    ->update([
+                        'be_ratio' => $rpData['be_ratio'] ?? 1,
+                        'extra_adult' => $rpData['extra_adult'] ?? 0,
+                        'extra_child' => $rpData['extra_child'] ?? 0,
+                        'description' => $rpData['description'] ?? null,
+                        'policy' => $rpData['policy'] ?? null,
+                    ]);
             }
         }
 
         foreach ($request->input('room_descriptions', []) as $roomId => $description) {
             HotelRoom::where('id', $roomId)
-                ->where('hotel_id', auth()->user()->hotel_id)
+                ->where('hotel_id', $hotelId)
                 ->update(['description' => $description]);
         }
 
         if ($request->has('room_amenities_room_id')) {
-            HotelRoom::where('id', $request->input('room_amenities_room_id'))->update([
-                'amenities' => array_values($request->input('room_amenities', [])),
-            ]);
+            HotelRoom::where('id', $request->input('room_amenities_room_id'))
+                ->where('hotel_id', $hotelId)
+                ->update([
+                    'amenities' => array_values($request->input('room_amenities', [])),
+                ]);
         }
 
         if ($request->has('rateplan_amenities_plan_id')) {
-            HotelRatePlan::where('id', $request->input('rateplan_amenities_plan_id'))->update([
-                'amenities' => array_values(array_slice($request->input('rateplan_amenities', []), 0, 3)),
-            ]);
+            HotelRatePlan::where('id', $request->input('rateplan_amenities_plan_id'))
+                ->where('hotel_id', $hotelId)
+                ->update([
+                    'amenities' => array_values(array_slice($request->input('rateplan_amenities', []), 0, 3)),
+                ]);
         }
 
         $settings->update(['be' => $be]);
@@ -539,12 +634,18 @@ class SettingsController extends Controller
             ? array_values(array_filter(array_map('trim', $hintsRaw)))
             : array_values(array_filter(array_map('trim', preg_split('/[\s,;]+/', (string) $hintsRaw) ?: [])));
 
+        $currentHr = is_array($settings->hr) ? $settings->hr : [];
+        $accessDefaults = $defaults['access'] ?? [];
+        $accessCurrent = is_array($currentHr['access'] ?? null) ? $currentHr['access'] : [];
+
         $settings->update([
             'hr' => [
-                'min_password_length' => max(6, min(32, (int) $request->input('min_password_length', 8))),
+                'min_password_length' => max(8, min(32, (int) $request->input('min_password_length', 8))),
                 'require_strong_password' => $request->boolean('require_strong_password'),
                 'email_domain_hints' => $hints,
                 'staff_document_types' => $types !== [] ? $types : $defaults['staff_document_types'],
+                // Preserve Access & Security / Invitation policy written by other screens.
+                'access' => array_merge($accessDefaults, $accessCurrent),
             ],
         ]);
     }

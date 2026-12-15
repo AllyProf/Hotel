@@ -22,7 +22,7 @@
   <meta charset="utf-8">
   <title>{{ $invoiceTitle }}</title>
   <style>
-    body { font-family: Arial, sans-serif; max-width: 960px; margin: 24px auto; color: #222; padding: 0 16px; }
+    body { font-family: "Century Gothic", CenturyGothic, AppleGothic, "Segoe UI", Tahoma, sans-serif; max-width: 960px; margin: 24px auto; color: #222; padding: 0 16px; }
     h1 { font-size: 20px; margin: 0 0 16px; font-weight: 600; }
     .details { margin-bottom: 20px; }
     .details label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
@@ -40,8 +40,8 @@
 </head>
 <body>
   <div class="no-print" style="text-align:center;margin-bottom:16px">
-    <button onclick="window.print()">Print</button>
-    <button onclick="window.close()">Close</button>
+    <button onclick="window.print()">{{ __('Print') }}</button>
+    <button onclick="window.close()">{{ __('Close') }}</button>
   </div>
 
   <h1>{{ $invoiceTitle }}</h1>

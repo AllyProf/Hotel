@@ -1,9 +1,9 @@
 <div class="ac-toolbar">
-  <button type="button" class="btn btn-ac-outline" data-toggle="modal" data-target="#acAddVendorModal">Add Vendor</button>
-  <a href="{{ route('hotel.expenses.index') }}" class="btn btn-ac-outline">PMS Expenses</a>
+  <button type="button" class="btn btn-ac-outline" data-toggle="modal" data-target="#acAddVendorModal">{{ __('Add Vendor') }}</button>
+  <a href="{{ route('hotel.expenses.index') }}" class="btn btn-ac-outline">{{ __('PMS Expenses') }}</a>
   <form method="GET" action="{{ route('hotel.accounts.index') }}" class="ac-search d-flex">
     <input type="hidden" name="tab" value="payables">
-    <input class="form-control" type="search" name="search" value="{{ $filters['search'] }}" placeholder="Search...">
+    <input class="form-control" type="search" name="search" value="{{ $filters['search'] }}" placeholder="{{ __('Search...') }}">
   </form>
 </div>
 
@@ -49,7 +49,7 @@
                     @csrf
                     <select name="payment_type" class="form-control form-control-sm d-inline-block mb-1" style="width:auto;min-width:120px;" required>
                       @foreach($paymentModes as $value => $label)
-                        <option value="{{ $value }}">{{ $label }}</option>
+                        <option value="{{ $value }}">{{ __($label) }}</option>
                       @endforeach
                     </select>
                     <input type="date" name="expense_date" class="form-control form-control-sm d-inline-block mb-1" style="width:auto;" value="{{ now()->format('Y-m-d') }}" required>
@@ -78,11 +78,11 @@
       <div class="mt-3">{{ $payables->links() }}</div>
     @endif
   @else
-    <div class="ac-empty">No data found</div>
+    <div class="ac-empty">{{ __('No data found') }}</div>
   @endif
 
   @if($vendors && $vendors->isNotEmpty())
-    <h5 class="mt-4 mb-3">Vendors</h5>
+    <h5 class="mt-4 mb-3">{{ __('Vendors') }}</h5>
     <div class="table-responsive">
       <table class="table table-bordered table-hover ac-table mb-0">
         <thead>

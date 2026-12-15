@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Hotel;
 
+use App\Http\Controllers\Concerns\AuthorizesHotelOwned;
 use App\Http\Controllers\Controller;
 use App\Models\HotelExpense;
 use App\Services\ExpenseDataService;
@@ -11,6 +12,8 @@ use Illuminate\View\View;
 
 class ExpenseController extends Controller
 {
+    use AuthorizesHotelOwned;
+
     public function __construct(
         private ExpenseDataService $expenses,
     ) {}
@@ -98,8 +101,12 @@ class ExpenseController extends Controller
 
     public function destroy(Request $request, HotelExpense $expense): RedirectResponse
     {
-        $hotel = auth()->user()->hotel()->firstOrFail();
-        abort_unless((int) $expense->hotel_id === (int) $hotel->id, 404);
+        $hotel = $this->currentHotel();
+        $this->assertOwns($expense, $hotel);
+
+        if (! auth()->user()->hasPermission('expenses.manage') && $expense->approval_status === HotelExpense::APPROVAL_PENDING) {
+            return $this->redirectAfterExpense($request)->with('warning', 'Pending expenses cannot be deleted until reviewed.');
+        }
 
         $expense->delete();
 

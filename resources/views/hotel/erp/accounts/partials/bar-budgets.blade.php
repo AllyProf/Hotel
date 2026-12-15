@@ -2,10 +2,8 @@
 
 <div class="ac-content ac-bar-budgets">
   @if(! $isBarAccountant)
-    <div class="alert alert-info">
-      Assign accountant approvers under
-      <a href="{{ route('hotel.settings.index', ['tab' => 'bar']) }}">Settings → Bar</a>,
-      or sign in as <strong>hotel admin</strong> (full access).
+    <div class="alert alert-info">{{ __('Assign accountant approvers under') }}<a href="{{ route('hotel.settings.index', ['tab' => 'bar']) }}">Settings → Bar</a>,
+      or sign in as <strong>{{ __('hotel admin') }}</strong> (full access).
     </div>
   @endif
 
@@ -13,12 +11,12 @@
     <table class="table table-bordered table-hover ac-table mb-0">
       <thead>
         <tr>
-          <th>Reference</th>
-          <th>Module</th>
-          <th>Department</th>
-          <th>Budget</th>
-          <th>Prepared by</th>
-          <th>Submitted</th>
+          <th>{{ __('Reference') }}</th>
+          <th>{{ __('Module') }}</th>
+          <th>{{ __('Department') }}</th>
+          <th>{{ __('Budget') }}</th>
+          <th>{{ __('Prepared by') }}</th>
+          <th>{{ __('Submitted') }}</th>
           <th></th>
         </tr>
       </thead>
@@ -59,7 +57,7 @@
           @endphp
           <tr>
             <td><strong>{{ $order->po_number }}</strong></td>
-            <td>Store PO</td>
+            <td>{{ __('Store PO') }}</td>
             <td>{{ $order->storeDepartment?->name ?? '—' }}</td>
             <td>{{ $budgetLabel }}</td>
             <td>{{ $order->creator?->name ?? '—' }}</td>
@@ -77,7 +75,7 @@
         @endforeach
         @if(($barBudgetsPending ?? collect())->isEmpty() && ($storeDeskPosPending ?? collect())->isEmpty())
           <tr>
-            <td colspan="7" class="text-center text-muted py-4">Nothing waiting for approval.</td>
+            <td colspan="7" class="text-center text-muted py-4">{{ __('Nothing waiting for approval.') }}</td>
           </tr>
         @endif
       </tbody>
@@ -89,12 +87,12 @@
       <table class="table table-bordered table-hover ac-table mb-0">
         <thead>
           <tr>
-            <th>Reference</th>
-            <th>Module</th>
-            <th>Department</th>
-            <th>Budget</th>
-            <th>Reason</th>
-            <th>Rejected</th>
+            <th>{{ __('Reference') }}</th>
+            <th>{{ __('Module') }}</th>
+            <th>{{ __('Department') }}</th>
+            <th>{{ __('Budget') }}</th>
+            <th>{{ __('Reason') }}</th>
+            <th>{{ __('Rejected') }}</th>
             <th></th>
           </tr>
         </thead>
@@ -154,24 +152,24 @@
                 · {{ $budgetLabelModal }}
               </p>
               <div class="form-group">
-                <label class="control-label">Payables vendor</label>
+                <label class="control-label">{{ __('Payables vendor') }}</label>
                 <select class="form-control" name="hotel_vendor_id" required>
                   @forelse($payablesVendors as $vendor)
                     <option value="{{ $vendor->id }}" @selected($approveVendorId === (int) $vendor->id)>
                       {{ $vendor->name }}
                     </option>
                   @empty
-                    <option value="">Add a vendor under Payables first</option>
+                    <option value="">{{ __('Add a vendor under Payables first') }}</option>
                   @endforelse
                 </select>
               </div>
               <div class="form-group mb-0">
-                <label class="control-label">Notes <span class="text-muted font-weight-normal">(optional)</span></label>
-                <textarea class="form-control" name="accounting_notes" rows="2" maxlength="2000" placeholder="Optional"></textarea>
+                <label class="control-label">{{ __('Notes') }}<span class="text-muted font-weight-normal">(optional)</span></label>
+                <textarea class="form-control" name="accounting_notes" rows="2" maxlength="2000" placeholder="{{ __('Optional') }}"></textarea>
               </div>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
               <button type="submit" class="btn btn-primary js-swal-confirm-btn"
                 data-title="Approve {{ $list->reference_no }}?"
                 data-text="Creates one open PO in Payables ({{ $budgetLabelModal }})."
@@ -192,14 +190,14 @@
             </div>
             <div class="modal-body">
               <div class="form-group mb-0">
-                <label class="control-label">Reason <span class="text-danger">*</span></label>
+                <label class="control-label">{{ __('Reason') }}<span class="text-danger">*</span></label>
                 <textarea class="form-control js-bar-budget-reject-reason" name="accounting_notes" rows="4" maxlength="2000"
                   required></textarea>
               </div>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-light border" data-dismiss="modal">Cancel</button>
-              <button type="submit" class="btn btn-danger">Reject</button>
+              <button type="button" class="btn btn-light border" data-dismiss="modal">{{ __('Cancel') }}</button>
+              <button type="submit" class="btn btn-danger">{{ __('Reject') }}</button>
             </div>
           </form>
         </div>
@@ -215,15 +213,15 @@
               <button type="button" class="close text-white" data-dismiss="modal"><span>&times;</span></button>
             </div>
             <div class="modal-body">
-              <p class="mb-2">Vendor: <strong>{{ $order->vendor?->name ?? '—' }}</strong>. Total: {{ number_format((float) $order->total, 2) }}.</p>
+              <p class="mb-2">{{ __('Vendor:') }}<strong>{{ $order->vendor?->name ?? '—' }}</strong>. Total: {{ number_format((float) $order->total, 2) }}.</p>
               <div class="form-group mb-0">
-                <label class="control-label">Notes (optional)</label>
+                <label class="control-label">{{ __('Notes (optional)') }}</label>
                 <textarea class="form-control" name="accounting_notes" rows="2" maxlength="2000"></textarea>
               </div>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
-              <button type="submit" class="btn btn-primary">Approve for invoicing</button>
+              <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
+              <button type="submit" class="btn btn-primary">{{ __('Approve for invoicing') }}</button>
             </div>
           </form>
         </div>
@@ -238,13 +236,13 @@
             </div>
             <div class="modal-body">
               <div class="form-group mb-0">
-                <label class="control-label">Reason <span class="text-danger">*</span></label>
+                <label class="control-label">{{ __('Reason') }}<span class="text-danger">*</span></label>
                 <textarea class="form-control js-bar-budget-reject-reason" name="accounting_notes" rows="4" maxlength="2000" required></textarea>
               </div>
             </div>
             <div class="modal-footer">
-              <button type="button" class="btn btn-light border" data-dismiss="modal">Cancel</button>
-              <button type="submit" class="btn btn-danger">Reject</button>
+              <button type="button" class="btn btn-light border" data-dismiss="modal">{{ __('Cancel') }}</button>
+              <button type="submit" class="btn btn-danger">{{ __('Reject') }}</button>
             </div>
           </form>
         </div>

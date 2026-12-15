@@ -30,7 +30,7 @@
       @endforeach
     </div>
 
-    <h5 class="font-weight-bold mb-3">Get started in 3 steps</h5>
+    <h5 class="font-weight-bold mb-3">{{ __('Get started in 3 steps') }}</h5>
     @foreach($cm['steps'] as $index => $step)
       <div class="hotel-start-step">
         <span class="hotel-start-step__num">{{ $index + 1 }}</span>
@@ -45,7 +45,7 @@
     @endforeach
 
     <div class="mt-4">
-      <h5 class="font-weight-bold mb-3"><i class="fa fa-globe"></i> Your connected channels</h5>
+      <h5 class="font-weight-bold mb-3"><i class="fa fa-globe"></i> {{ __('Your connected channels') }}</h5>
       <div class="row">
         @foreach($otas as $ota)
           <div class="col-6 col-md-4 col-lg-3 mb-2">

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'POS')
+@section('title', __('POS'))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
@@ -10,11 +10,11 @@
 @section('content')
   @inject('posOrderService', 'App\Services\Pos\PosOrderService')
   <div class="app-title">
-    <div><h1><i class="fa fa-money"></i> POS</h1></div>
+    <div><h1><i class="fa fa-money"></i>{{ __('POS') }}</h1></div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">POS</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __('POS') }}</li>
     </ul>
   </div>
 
@@ -54,7 +54,7 @@
           <label>{{ $posUi['report_type'] ?? 'Report' }}</label>
           <select name="report_type" id="posReportType" class="form-control">
             @foreach($reportTypes as $key => $label)
-              <option value="{{ $key }}">{{ $label }}</option>
+              <option value="{{ $key }}">{{ __($label) }}</option>
             @endforeach
           </select>
         </div>
@@ -109,14 +109,14 @@
       <table class="table table-bordered table-hover pos-table mb-0">
         <thead>
           <tr>
-            <th>Date</th>
+            <th>{{ __('Date') }}</th>
             <th>{{ $posUi['table_items'] ?? 'Items' }}</th>
-            <th>Guest / Details</th>
+            <th>{{ __('Guest / Details') }}</th>
             <th>{{ $posUi['table_waiter'] ?? 'Waiter' }}</th>
-            <th class="text-right">Order Amount</th>
-            <th class="text-right">Balance</th>
-            <th>Status</th>
-            <th>Action</th>
+            <th class="text-right">{{ __('Order Amount') }}</th>
+            <th class="text-right">{{ __('Balance') }}</th>
+            <th>{{ __('Status') }}</th>
+            <th>{{ __('Action') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -162,7 +162,7 @@
                     @csrf
                     @method('DELETE')
                     <button type="submit" class="btn btn-light border btn-sm text-danger js-pos-delete-order-btn"
-                      title="{{ $posUi['action_delete'] ?? 'Delete' }}" aria-label="Delete order">
+                      title="{{ $posUi['action_delete'] ?? 'Delete' }}" aria-label="{{ __('Delete order') }}">
                       <i class="fa fa-trash"></i>
                     </button>
                   </form>
@@ -195,7 +195,7 @@
               </td>
             </tr>
           @empty
-            <tr><td colspan="8" class="text-center text-muted py-4">No current orders.</td></tr>
+            <tr><td colspan="8" class="text-center text-muted py-4">{{ __('No current orders.') }}</td></tr>
           @endforelse
         </tbody>
       </table>
@@ -206,22 +206,22 @@
       <div class="pos-section-tools">
         <input type="search" class="form-control pos-section-search" name="search"
           placeholder="{{ $posUi['search_placeholder'] ?? 'Search…' }}"
-          value="{{ $search }}" form="posSearchForm" aria-label="Search billed orders">
+          value="{{ $search }}" form="posSearchForm" aria-label="{{ __('Search billed orders') }}">
       </div>
     </div>
     <div class="table-responsive px-3 pb-4">
       <table class="table table-bordered table-hover pos-table mb-0">
         <thead>
           <tr>
-            <th>Date</th>
-            <th>Invoice No.</th>
+            <th>{{ __('Date') }}</th>
+            <th>{{ __('Invoice No.') }}</th>
             <th>{{ $posUi['table_items'] ?? 'Items' }}</th>
-            <th>Guest / Details</th>
+            <th>{{ __('Guest / Details') }}</th>
             <th>{{ $posUi['table_waiter'] ?? 'Waiter' }}</th>
-            <th class="text-right">Billed Amount</th>
-            <th class="text-right">Balance</th>
-            <th>Status</th>
-            <th>Action</th>
+            <th class="text-right">{{ __('Billed Amount') }}</th>
+            <th class="text-right">{{ __('Balance') }}</th>
+            <th>{{ __('Status') }}</th>
+            <th>{{ __('Action') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -271,7 +271,7 @@
               </td>
             </tr>
           @empty
-            <tr><td colspan="9" class="text-center text-muted py-4">No billed orders in this range.</td></tr>
+            <tr><td colspan="9" class="text-center text-muted py-4">{{ __('No billed orders in this range.') }}</td></tr>
           @endforelse
         </tbody>
       </table>

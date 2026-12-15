@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Companies')
+@section('title', $ui['title'] ?? __('Companies'))
 
 @push('styles')
   <style>
@@ -207,13 +207,13 @@
   @inject('companyData', 'App\Services\CompanyDataService')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-building-o"></i> {{ $ui['title'] ?? 'Companies' }}</h1>
-      <p>Corporate accounts, billing, and contracted rates</p>
+      <h1><i class="fa fa-building-o"></i> {{ $ui['title'] ?? __('Companies') }}</h1>
+      <p>{{ __('Corporate accounts, billing, and contracted rates') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Companies' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Companies') }}</li>
     </ul>
   </div>
 
@@ -228,22 +228,20 @@
         @endif
 
         <div class="co-header">
-          <h3>{{ $ui['title'] ?? 'Companies' }}</h3>
+          <h3>{{ $ui['title'] ?? __('Companies') }}</h3>
 
           <div class="co-header-actions">
-            <button type="button" class="btn btn-sm btn-co js-co-open-add" data-toggle="modal" data-target="#coAddCompanyModal">
-              Add Company
-            </button>
-            <button type="button" class="btn btn-sm btn-co is-muted" disabled title="Coming soon">City Ledger</button>
-            <button type="button" class="btn btn-sm btn-co is-muted" disabled title="Coming soon">Ageing Report</button>
+            <button type="button" class="btn btn-sm btn-co js-co-open-add" data-toggle="modal" data-target="#coAddCompanyModal">{{ __('Add Company') }}</button>
+            <button type="button" class="btn btn-sm btn-co is-muted" disabled title="{{ __('Coming soon') }}">{{ __('City Ledger') }}</button>
+            <button type="button" class="btn btn-sm btn-co is-muted" disabled title="{{ __('Coming soon') }}">{{ __('Ageing Report') }}</button>
             <button type="button" class="btn btn-sm btn-co" data-toggle="modal" data-target="#coUploadModal">
               <i class="fa fa-upload"></i> Upload
             </button>
 
             <form method="GET" action="{{ route('hotel.companies.index') }}" class="co-search mb-0">
               <input type="hidden" name="per_page" value="{{ $filters['per_page'] }}">
-              <input type="search" name="search" value="{{ $filters['search'] }}" placeholder="Search...">
-              <button type="submit" title="Search"><i class="fa fa-search"></i></button>
+              <input type="search" name="search" value="{{ $filters['search'] }}" placeholder="{{ __('Search...') }}">
+              <button type="submit" title="{{ __('Search') }}"><i class="fa fa-search"></i></button>
             </form>
           </div>
         </div>
@@ -277,7 +275,7 @@
                   <td>{{ $stats['invoices'] > 0 ? $stats['invoices'] : '—' }}</td>
                   <td>{{ $stats['payments'] > 0 ? $companyData->moneyLabel($stats['payments'], $currency) : '—' }}</td>
                   <td>
-                    <button type="button" class="co-action-btn js-co-view" title="View company"
+                    <button type="button" class="co-action-btn js-co-view" title="{{ __('View company') }}"
                       data-name="{{ $company->name }}"
                       data-contact="{{ $company->contact_person }}"
                       data-email="{{ $company->email }}"
@@ -295,7 +293,7 @@
                 <tr>
                   <td colspan="{{ count($ui['columns'] ?? []) }}" class="text-center text-muted py-5">
                     No companies found.
-                    <button type="button" class="btn btn-link p-0 align-baseline js-co-open-add" data-toggle="modal" data-target="#coAddCompanyModal">Add Company</button> to get started.
+                    <button type="button" class="btn btn-link p-0 align-baseline js-co-open-add" data-toggle="modal" data-target="#coAddCompanyModal">{{ __('Add Company') }}</button> to get started.
                   </td>
                 </tr>
               @endforelse
@@ -331,24 +329,24 @@
           <input type="hidden" name="search" value="{{ $filters['search'] }}">
           <input type="hidden" name="per_page" value="{{ $filters['per_page'] }}">
           <div class="modal-header" style="background:#940000;color:#fff;">
-            <h5 class="modal-title">Upload Companies (Excel)</h5>
-            <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+            <h5 class="modal-title">{{ __('Upload Companies (Excel)') }}</h5>
+            <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
               <span aria-hidden="true">&times;</span>
             </button>
           </div>
           <div class="modal-body">
             <p class="text-muted mb-3" style="font-size:13px;">
               Upload Excel (.xlsx, .xls) or CSV with columns:
-              <strong>Name</strong>, Contact Person, Email, Phone, Address, GST/ VAT.
+              <strong>{{ __('Name') }}</strong>, Contact Person, Email, Phone, Address, GST/ VAT.
             </p>
             <div class="form-group mb-2">
-              <label class="control-label">Excel file</label>
+              <label class="control-label">{{ __('Excel file') }}</label>
               <input type="file" class="form-control-file" name="file" accept=".xlsx,.xls,.csv" required>
             </div>
-            <a href="{{ route('hotel.companies.template') }}" class="small">Download sample template</a>
+            <a href="{{ route('hotel.companies.template') }}" class="small">{{ __('Download sample template') }}</a>
           </div>
           <div class="modal-footer">
-            <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+            <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Cancel') }}</button>
             <button type="submit" class="btn btn-primary js-co-upload-submit" style="background:#940000;border-color:#940000;">
               <i class="fa fa-upload"></i> Upload
             </button>
@@ -362,27 +360,27 @@
     <div class="modal-dialog modal-lg" role="document">
       <div class="modal-content">
         <div class="modal-header" style="background:#940000;color:#fff;">
-          <h5 class="modal-title js-co-modal-title">Company</h5>
-          <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+          <h5 class="modal-title js-co-modal-title">{{ __('Company') }}</h5>
+          <button type="button" class="close text-white" data-dismiss="modal" aria-label="{{ __('Close') }}">
             <span aria-hidden="true">&times;</span>
           </button>
         </div>
         <div class="modal-body">
           <table class="table table-sm mb-0">
             <tbody>
-              <tr><th style="width:34%;">Contact Person</th><td class="js-co-modal-contact"></td></tr>
-              <tr><th>Email</th><td class="js-co-modal-email"></td></tr>
-              <tr><th>Phone</th><td class="js-co-modal-phone"></td></tr>
-              <tr><th>Address</th><td class="js-co-modal-address"></td></tr>
-              <tr><th>GST/ VAT</th><td class="js-co-modal-gst"></td></tr>
-              <tr><th>Contracted Rates</th><td class="js-co-modal-rates"></td></tr>
-              <tr><th>Total Billed</th><td class="js-co-modal-billed"></td></tr>
-              <tr><th>Total Outstanding</th><td class="js-co-modal-outstanding"></td></tr>
+              <tr><th style="width:34%;">{{ __('Contact Person') }}</th><td class="js-co-modal-contact"></td></tr>
+              <tr><th>{{ __('Email') }}</th><td class="js-co-modal-email"></td></tr>
+              <tr><th>{{ __('Phone') }}</th><td class="js-co-modal-phone"></td></tr>
+              <tr><th>{{ __('Address') }}</th><td class="js-co-modal-address"></td></tr>
+              <tr><th>{{ __('GST/ VAT') }}</th><td class="js-co-modal-gst"></td></tr>
+              <tr><th>{{ __('Contracted Rates') }}</th><td class="js-co-modal-rates"></td></tr>
+              <tr><th>{{ __('Total Billed') }}</th><td class="js-co-modal-billed"></td></tr>
+              <tr><th>{{ __('Total Outstanding') }}</th><td class="js-co-modal-outstanding"></td></tr>
             </tbody>
           </table>
         </div>
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-secondary" data-dismiss="modal">{{ __('Close') }}</button>
         </div>
       </div>
     </div>

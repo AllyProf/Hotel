@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', config('hotel_stores.title', 'Stores'))
+@section('title', __(config('hotel_stores.title', 'Stores')))
 
 @push('styles')
   @include('hotel.partials.brand-tab-styles')
@@ -12,8 +12,8 @@
     <div><h1><i class="fa fa-archive"></i> {{ config('hotel_stores.title', 'Stores') }}</h1></div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">Stores</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Stores') }}</li>
     </ul>
   </div>
 
@@ -24,7 +24,7 @@
           <li class="nav-item">
             <a class="nav-link {{ $mainTab === $key ? 'active' : '' }}"
               href="{{ route('hotel.stores.index', ['tab' => $key, 'settings' => $key === 'settings' ? $settingsTab : null]) }}">
-              {{ $label }}
+              {{ __($label) }}
               @if($key === 'purchase-orders' && ($storePlPendingCount ?? 0) > 0)
                 <span class="badge badge-warning ml-1">{{ $storePlPendingCount }}</span>
               @endif
@@ -44,15 +44,14 @@
             <li class="nav-item">
               <a class="nav-link {{ $settingsTab === $key ? 'active' : '' }}"
                 href="{{ route('hotel.stores.index', ['tab' => 'settings', 'settings' => $key]) }}">
-                {{ $label }}
+                {{ __($label) }}
               </a>
             </li>
           @endforeach
         </ul>
         <div class="stores-settings-bar-actions">
-          <a href="{{ route('hotel.roles.index') }}" class="btn btn-light btn-sm mr-2" title="Assign PO approve, invoice, edit, delete">
-            <i class="fa fa-lock"></i> Roles &amp; access
-          </a>
+          <a href="{{ route('hotel.roles.index') }}" class="btn btn-light btn-sm mr-2" title="{{ __('Assign PO approve, invoice, edit, delete') }}">
+            <i class="fa fa-lock"></i>{{ __('Roles &amp; access') }}</a>
           <a href="{{ route('hotel.settings.index') }}" class="btn btn-stores-config btn-sm">
             {{ $ui['configure_user'] ?? 'Configure User' }}
           </a>

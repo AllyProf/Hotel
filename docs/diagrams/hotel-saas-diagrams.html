@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EmCa Hotel SaaS — Use Case &amp; ERD</title>
+  <script type="module">
+    import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+    mermaid.initialize({
+      startOnLoad: true,
+      securityLevel: 'strict',
+      theme: 'base',
+      themeVariables: {
+        primaryColor: '#f8f1f1',
+        primaryTextColor: '#1c1416',
+        primaryBorderColor: '#940000',
+        secondaryColor: '#ffffff',
+        tertiaryColor: '#faf7f7',
+        lineColor: '#7a0000',
+        fontFamily: '"Century Gothic", "Segoe UI", Arial, sans-serif',
+        fontSize: '15px',
+      },
+      flowchart: { curve: 'basis', htmlLabels: true, padding: 12, nodeSpacing: 28, rankSpacing: 40 },
+      er: { layoutDirection: 'TB', entityPadding: 12, useMaxWidth: true },
+    });
+  </script>
+  <style>
+    :root {
+      --ink: #1c1416;
+      --muted: #5c5356;
+      --brand: #940000;
+      --line: #e5ddd9;
+      --paper: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #ece7e4;
+      font-family: "Century Gothic", "Segoe UI", Arial, sans-serif;
+      line-height: 1.45;
+    }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: #fff;
+      border-bottom: 1px solid var(--line);
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+    .toolbar p {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toolbar button {
+      border: 1px solid var(--brand);
+      background: var(--brand);
+      color: #fff;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .pages {
+      max-width: 1100px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+      display: grid;
+      gap: 24px;
+    }
+    .page {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 28px 32px 36px;
+      page-break-after: always;
+      break-after: page;
+    }
+    .page header {
+      border-bottom: 2px solid var(--brand);
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    .page header .eyebrow {
+      margin: 0 0 4px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      font-weight: 700;
+    }
+    .page header h2 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+    .page header .meta {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .note {
+      margin: 0 0 16px;
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 70ch;
+    }
+    .diagram {
+      width: 100%;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      padding: 16px;
+      background: #fff;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+    .mermaid svg {
+      max-width: 100% !important;
+      height: auto !important;
+    }
+    .legend {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+      font-size: 12px;
+    }
+    .legend div {
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+    }
+    .legend strong {
+      color: var(--brand);
+    }
+    .footer {
+      margin-top: 18px;
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    @media print {
+      body { background: #fff; }
+      .toolbar { display: none; }
+      .pages { max-width: none; margin: 0; padding: 0; gap: 0; }
+      .page {
+        border: 0;
+        border-radius: 0;
+        padding: 12mm 14mm;
+        margin: 0;
+        min-height: auto;
+      }
+      .diagram { border: 0; padding: 0; overflow: visible; }
+      @page {
+        size: A4 landscape;
+        margin: 10mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div>
+      <h1>EmCa Hotel SaaS diagrams</h1>
+      <p>Open in browser → Print → Save as PDF (A4 landscape). Paste into Word/Docs from the PDF or screenshot each page.</p>
+    </div>
+    <button type="button" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="pages">
+    <!-- PAGE 1: Use cases by actor -->
+    <section class="page">
+      <header>
+        <p class="eyebrow">Figure 1 — Use case overview</p>
+        <h2>System actors and primary use cases</h2>
+        <p class="meta">EmCa Hotel SaaS · Multi-tenant hotel platform · Document pack</p>
+      </header>
+      <p class="note">Oval nodes are use cases. Stick figures / rounded actors show who initiates them. Staff permissions further restrict hotel use cases by role.</p>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+  subgraph A["Actors"]
+    direction TB
+    PO(["Platform Owner"])
+    HA(["Hotel Admin"])
+    HS(["Hotel Staff"])
+    AU(["Auditor"])
+    PG(["Public Guest"])
+    OTA(["OTA / Channel"])
+  end
+
+  subgraph B["Authentication"]
+    U1(("Sign in / 2FA / Logout"))
+    U2(("Profile and locale"))
+  end
+
+  subgraph C["Platform administration"]
+    U3(("Onboard hotels"))
+    U4(("Manage plans"))
+    U5(("Platform settings"))
+    U6(("Impersonate hotel"))
+    U7(("SaaS payments"))
+    U8(("Leads and support"))
+    U9(("Platform audit log"))
+  end
+
+  subgraph D["Hotel operations"]
+    U10(("Reservations and stay"))
+    U11(("Check-in / check-out"))
+    U12(("Guests and companies"))
+    U13(("Payment links"))
+    U14(("Channel manager"))
+    U15(("Booking engine"))
+    U16(("POS and bar"))
+    U17(("Stores and indents"))
+    U18(("Accounts and expenses"))
+    U19(("Staff and roles"))
+    U20(("System audit"))
+    U21(("Hotel SaaS invoices"))
+  end
+
+  subgraph E["Public and integrations"]
+    U22(("Request demo"))
+    U23(("Book online"))
+    U24(("Pay via link"))
+    U25(("Sync reservations"))
+  end
+
+  PO --- U1 & U2 & U3 & U4 & U5 & U6 & U7 & U8 & U9
+  HA --- U1 & U2 & U10 & U11 & U12 & U13 & U14 & U15 & U16 & U17 & U18 & U19 & U20 & U21
+  HS --- U1 & U2 & U10 & U11 & U12 & U13 & U14 & U15 & U16 & U17 & U18
+  AU --- U1 & U2 & U20 & U21
+  PG --- U22 & U23 & U24
+  OTA --- U25
+        </pre>
+      </div>
+      <div class="legend">
+        <div><strong>Platform Owner</strong> — SaaS-wide control, billing, hotels, plans</div>
+        <div><strong>Hotel Admin</strong> — full hotel access within plan features</div>
+        <div><strong>Hotel Staff</strong> — permission-scoped Front Desk, HK, POS, etc.</div>
+        <div><strong>Auditor</strong> — read-only audit, reports, invoices</div>
+      </div>
+      <div class="footer"><span>EmCa Hotel SaaS</span><span>Figure 1 of 3</span></div>
+    </section>
+
+    <!-- PAGE 2: ERD tenant core -->
+    <section class="page">
+      <header>
+        <p class="eyebrow">Figure 2 — Entity relationship diagram (core)</p>
+        <h2>Tenant core: hotel, users, rooms, reservations</h2>
+        <p class="meta">Primary keys implied · Foreign keys shown as relationship lines</p>
+      </header>
+      <p class="note"><code>hotels</code> is the tenant root. <code>cm_reservations</code> is the stay hub for PMS, channel, and direct booking.</p>
+      <div class="diagram">
+        <pre class="mermaid">
+erDiagram
+  PLAN ||--o{ HOTEL : "plan_id"
+  HOTEL ||--o| HOTEL_SETTING : "hotel_id"
+  HOTEL ||--o{ BRANCH : "hotel_id"
+  HOTEL ||--o{ HOTEL_ROLE : "hotel_id"
+  HOTEL ||--o{ USER : "hotel_id"
+  HOTEL_ROLE ||--o{ USER : "hotel_role_id"
+  BRANCH ||--o{ USER : "branch_id"
+  HOTEL ||--o{ HOTEL_ROOM : "hotel_id"
+  HOTEL_ROOM ||--o{ HOTEL_ROOM_UNIT : "hotel_room_id"
+  BRANCH ||--o{ HOTEL_ROOM_UNIT : "branch_id"
+  HOTEL ||--o{ CM_RESERVATION : "hotel_id"
+  HOTEL_ROOM_UNIT ||--o{ CM_RESERVATION : "room_unit_id"
+  CM_RESERVATION ||--o{ HOTEL_PAYMENT_LINK : "cm_reservation_id"
+  HOTEL ||--o{ HOTEL_GUEST : "hotel_id"
+  HOTEL ||--o{ HOTEL_COMPANY : "hotel_id"
+  HOTEL ||--o{ HOTEL_SAAS_INVOICE : "hotel_id"
+  PLAN ||--o{ HOTEL_SAAS_INVOICE : "plan_id"
+
+  PLAN {
+    int id PK
+    string name
+    int max_rooms
+    int max_users
+    json features
+  }
+  HOTEL {
+    int id PK
+    int plan_id FK
+    string name
+    string status
+  }
+  USER {
+    int id PK
+    int hotel_id FK
+    int hotel_role_id FK
+    string role
+  }
+  CM_RESERVATION {
+    int id PK
+    int hotel_id FK
+    int room_unit_id FK
+    string booking_id
+    string pms_status
+  }
+        </pre>
+      </div>
+      <div class="footer"><span>EmCa Hotel SaaS</span><span>Figure 2 of 3</span></div>
+    </section>
+
+    <!-- PAGE 3: ERD ERP + audit -->
+    <section class="page">
+      <header>
+        <p class="eyebrow">Figure 3 — Entity relationship diagram (ERP &amp; audit)</p>
+        <h2>Stores, POS, expenses, and audit trails</h2>
+        <p class="meta">Operational log vs forensic audit are separate tables</p>
+      </header>
+      <p class="note"><code>hotel_logs</code> = front-office history. <code>hotel_audit_events</code> = system audit. Platform actions go to <code>platform_activity_logs</code>.</p>
+      <div class="diagram">
+        <pre class="mermaid">
+erDiagram
+  HOTEL ||--o{ HOTEL_DEPARTMENT : "hotel_id"
+  HOTEL ||--o{ HOTEL_VENDOR : "hotel_id"
+  HOTEL ||--o{ HOTEL_POS_ORDER : "hotel_id"
+  CM_RESERVATION ||--o{ HOTEL_POS_ORDER : "cm_reservation_id"
+  HOTEL_COMPANY ||--o{ HOTEL_POS_ORDER : "hotel_company_id"
+  HOTEL ||--o{ HOTEL_PURCHASE_ORDER : "hotel_id"
+  HOTEL_VENDOR ||--o{ HOTEL_PURCHASE_ORDER : "hotel_vendor_id"
+  HOTEL ||--o{ HOTEL_STORE_INDENT : "hotel_id"
+  HOTEL_DEPARTMENT ||--o{ HOTEL_STORE_INDENT : "hotel_department_id"
+  HOTEL ||--o{ HOTEL_EXPENSE : "hotel_id"
+  HOTEL ||--o{ HOTEL_LOG : "hotel_id"
+  HOTEL ||--o{ HOTEL_AUDIT_EVENT : "hotel_id"
+  USER ||--o{ HOTEL_AUDIT_EVENT : "actor_user_id"
+  USER ||--o{ PLATFORM_ACTIVITY_LOG : "user_id"
+  HOTEL ||--o{ PLATFORM_ACTIVITY_LOG : "hotel_id"
+
+  HOTEL_POS_ORDER {
+    int id PK
+    int hotel_id FK
+    string order_no
+    string status
+    decimal total
+  }
+  HOTEL_PURCHASE_ORDER {
+    int id PK
+    int hotel_id FK
+    int hotel_vendor_id FK
+    string po_number
+    string status
+  }
+  HOTEL_STORE_INDENT {
+    int id PK
+    int hotel_id FK
+    int hotel_department_id FK
+    string indent_number
+    string status
+  }
+  HOTEL_AUDIT_EVENT {
+    int id PK
+    int hotel_id FK
+    int actor_user_id FK
+    string event
+    string category
+  }
+  HOTEL_LOG {
+    int id PK
+    int hotel_id FK
+    string action_type
+    datetime logged_at
+  }
+        </pre>
+      </div>
+      <div class="legend">
+        <div><strong>hotel_logs</strong> — PMS operational history (dual-writes into audit)</div>
+        <div><strong>hotel_audit_events</strong> — forensic who/what/when trail</div>
+        <div><strong>platform_activity_logs</strong> — platform-owner actions</div>
+        <div><strong>Soft deletes</strong> — guests, companies, vendors</div>
+      </div>
+      <div class="footer"><span>EmCa Hotel SaaS</span><span>Figure 3 of 3</span></div>
+    </section>
+  </div>
+</body>
+</html>

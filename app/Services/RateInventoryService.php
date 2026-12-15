@@ -369,12 +369,33 @@ class RateInventoryService
             ->where('date', $dateKey)
             ->first();
 
+        return $this->mergeRatesWithDefaults($plan, $override);
+    }
+
+    /**
+     * Bulk effective local/intl rates keyed by Y-m-d (base + inventory overrides).
+     *
+     * @return array<string, array{local: ?float, international: ?float}>
+     */
+    public function ratesForDateRange(HotelRatePlan $plan, Carbon $from, Carbon $to): array
+    {
+        $fromKey = $from->copy()->startOfDay()->toDateString();
+        $toKey = $to->copy()->startOfDay()->toDateString();
         $defaults = $this->defaultRates($plan);
 
-        return [
-            'local' => $override?->local_rate !== null ? (float) $override->local_rate : $defaults['local'],
-            'international' => $override?->international_rate !== null ? (float) $override->international_rate : $defaults['international'],
-        ];
+        $overrides = HotelRateInventory::query()
+            ->where('hotel_rate_plan_id', $plan->id)
+            ->whereBetween('date', [$fromKey, $toKey])
+            ->get()
+            ->keyBy(fn (HotelRateInventory $row) => Carbon::parse($row->date)->toDateString());
+
+        $out = [];
+        for ($cursor = Carbon::parse($fromKey); $cursor->lte(Carbon::parse($toKey)); $cursor->addDay()) {
+            $key = $cursor->toDateString();
+            $out[$key] = $this->mergeRatesWithDefaults($plan, $overrides->get($key), $defaults);
+        }
+
+        return $out;
     }
 
     /** @return array{local: ?float, international: ?float} */
@@ -396,15 +417,103 @@ class RateInventoryService
         ];
     }
 
-    public function cmRateForPlan(HotelRatePlan $plan, string $dateKey): float
+    public function barRatePlan(Hotel $hotel): ?HotelRatePlan
     {
-        $rates = $this->rateForDate($plan, $dateKey);
+        return HotelRatePlan::query()
+            ->where('hotel_id', $hotel->id)
+            ->with('room')
+            ->orderByDesc('is_master')
+            ->orderBy('id')
+            ->first();
+    }
 
-        if ($rates['international'] !== null && $rates['international'] > 0) {
-            return $rates['international'];
+    /**
+     * Pick one sellable amount from local/intl using pricing_mode + guest preference.
+     * guestType: local | international | auto
+     *
+     * @param  array{local: ?float, international: ?float}  $rates
+     */
+    public function pickRate(array $rates, HotelRatePlan $plan, string $guestType = 'auto'): float
+    {
+        $local = (float) ($rates['local'] ?? 0);
+        $international = (float) ($rates['international'] ?? 0);
+        $mode = $plan->pricing_mode ?? HotelRatePlan::PRICING_BOTH;
+        $guestType = in_array($guestType, ['local', 'international', 'auto'], true) ? $guestType : 'auto';
+
+        if ($mode === HotelRatePlan::PRICING_LOCAL) {
+            return $local > 0 ? $local : $international;
         }
 
-        return (float) ($rates['local'] ?? 0);
+        if ($mode === HotelRatePlan::PRICING_INTERNATIONAL) {
+            return $international > 0 ? $international : $local;
+        }
+
+        if ($guestType === 'local') {
+            return $local > 0 ? $local : $international;
+        }
+
+        if ($guestType === 'international') {
+            return $international > 0 ? $international : $local;
+        }
+
+        return $international > 0 ? $international : $local;
+    }
+
+    public function effectiveRate(HotelRatePlan $plan, string $dateKey, string $guestType = 'auto'): float
+    {
+        return $this->pickRate($this->rateForDate($plan, $dateKey), $plan, $guestType);
+    }
+
+    /** Average nightly effective rate over [checkin, checkout) stay nights. */
+    public function averageEffectiveRate(
+        HotelRatePlan $plan,
+        Carbon $checkin,
+        Carbon $checkout,
+        string $guestType = 'auto',
+    ): float {
+        $start = $checkin->copy()->startOfDay();
+        $end = $checkout->copy()->startOfDay()->subDay();
+
+        if ($end->lt($start)) {
+            return $this->effectiveRate($plan, $start->toDateString(), $guestType);
+        }
+
+        $byDate = $this->ratesForDateRange($plan, $start, $end);
+        $values = [];
+
+        foreach ($byDate as $pair) {
+            $amount = $this->pickRate($pair, $plan, $guestType);
+            if ($amount > 0) {
+                $values[] = $amount;
+            }
+        }
+
+        if ($values === []) {
+            return 0.0;
+        }
+
+        return round(array_sum($values) / count($values), 2);
+    }
+
+    public function cmRateForPlan(HotelRatePlan $plan, string $dateKey): float
+    {
+        return $this->effectiveRate($plan, $dateKey, 'auto');
+    }
+
+    /**
+     * @param  array{local: ?float, international: ?float}|null  $defaults
+     * @return array{local: ?float, international: ?float}
+     */
+    private function mergeRatesWithDefaults(HotelRatePlan $plan, ?HotelRateInventory $override, ?array $defaults = null): array
+    {
+        $defaults ??= $this->defaultRates($plan);
+
+        return [
+            'local' => $override?->local_rate !== null ? (float) $override->local_rate : $defaults['local'],
+            'international' => $override?->international_rate !== null
+                ? (float) $override->international_rate
+                : $defaults['international'],
+        ];
     }
 
     private function normalizeRate(mixed $value): ?float

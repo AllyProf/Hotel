@@ -2,8 +2,12 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\Hotel;
 use App\Models\HotelExpense;
+use App\Models\HotelOpsApproval;
+use App\Models\User;
+use App\Services\Ops\OpsApprovalService;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -11,14 +15,17 @@ use Illuminate\Http\UploadedFile;
 
 class ExpenseDataService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
+        private OpsApprovalService $approvals,
         private HotelSettingsService $settings,
     ) {}
 
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.expenses', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.expenses', []));
     }
 
     /** @return array<string, mixed> */
@@ -28,16 +35,23 @@ class ExpenseDataService
         $settings = $hotel->settings()->first();
         $reservation = is_array($settings?->reservation) ? $settings->reservation : [];
 
+        $defaults = [
+            'Electricity Expenses',
+            'Staff Expenses',
+            'Purchases',
+            'Maintenance Expenses',
+            'Housekeeping Expenses',
+        ];
+        $categories = $reservation['expense_categories'] ?? $defaults;
+
         return [
-            'payment_types' => HotelExpense::paymentTypeLabels(),
-            'paid_types' => HotelExpense::paidTypeLabels(),
-            'categories' => $reservation['expense_categories'] ?? [
-                'Electricity Expenses',
-                'Staff Expenses',
-                'Purchases',
-                'Maintenance Expenses',
-                'Housekeeping Expenses',
-            ],
+            'payment_types' => collect(HotelExpense::paymentTypeLabels())
+                ->map(fn (string $label) => __($label))
+                ->all(),
+            'paid_types' => collect(HotelExpense::paidTypeLabels())
+                ->map(fn (string $label) => __($label))
+                ->all(),
+            'categories' => array_map(fn (string $label) => __($label), $categories),
         ];
     }
 
@@ -248,12 +262,19 @@ class ExpenseDataService
     }
 
     /** @param  array<string, mixed>  $data */
-    public function createExpense(Hotel $hotel, array $data, ?UploadedFile $details = null): HotelExpense
+    public function createExpense(Hotel $hotel, array $data, ?UploadedFile $details = null, ?User $actor = null): HotelExpense
     {
+        $actor ??= auth()->user();
+        $needsApproval = $actor
+            && ! $actor->isHotelAdmin()
+            && ! $actor->hasPermission('expenses.approve')
+            && (float) ($data['amount'] ?? 0) > 0;
+
         $expense = new HotelExpense([
             'hotel_id' => $hotel->id,
             'entry_type' => HotelExpense::ENTRY_EXPENSE,
             'paid_type' => $data['paid_type'] ?? HotelExpense::PAID_OUT,
+            'approval_status' => $needsApproval ? HotelExpense::APPROVAL_PENDING : HotelExpense::APPROVAL_APPROVED,
             'payment_type' => $data['payment_type'],
             'amount' => $data['amount'],
             'category' => $data['category'] ?? null,
@@ -271,6 +292,18 @@ class ExpenseDataService
         }
 
         $expense->save();
+
+        if ($needsApproval && $actor) {
+            $this->approvals->request($hotel, [
+                'approval_type' => HotelOpsApproval::TYPE_EXPENSE,
+                'title' => 'Expense: '.($data['category'] ?? 'General'),
+                'details' => $data['comments'] ?? null,
+                'amount' => $data['amount'],
+                'subject_type' => HotelExpense::class,
+                'subject_id' => $expense->id,
+                'payload' => ['category' => $data['category'] ?? null],
+            ], $actor);
+        }
 
         return $expense;
     }

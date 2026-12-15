@@ -31,8 +31,8 @@ class BarCatalogService
     public function uiConfig(): array
     {
         return config('hotel_bar.ui', [
-            'title' => 'Bar',
-            'items_title' => 'Register items',
+            'title' => __('Bar'),
+            'items_title' => __('Register items'),
         ]);
     }
 

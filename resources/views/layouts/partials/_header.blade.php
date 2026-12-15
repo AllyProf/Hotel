@@ -1,126 +1,139 @@
-<header class="app-header">
-  <a class="app-header__logo" href="{{ route('dashboard') }}">{{ config('app.name', 'Hotel SaaS') }}</a>
-  <a class="app-sidebar__toggle" href="#" data-toggle="sidebar" aria-label="Hide Sidebar"></a>
-  <ul class="app-nav">
-    @if(!empty($showBranchSwitcher) && $activeBranch)
-      <li class="dropdown branch-switcher">
-        <a class="app-nav__item branch-switcher__toggle" href="#" data-toggle="dropdown" aria-label="Switch branch">
-          <i class="fa fa-sitemap fa-lg"></i>
-          <span class="branch-switcher__label d-none d-md-inline">{{ $activeBranch->name }}</span>
-          <i class="fa fa-caret-down branch-switcher__caret d-none d-md-inline"></i>
-        </a>
-        <ul class="dropdown-menu dropdown-menu-right branch-switcher__menu">
-          <li class="dropdown-header">Switch branch</li>
-          @foreach($switcherBranches as $branch)
-            <li>
-              @if($branch->id === $activeBranch->id)
-                <span class="dropdown-item branch-switcher__item is-active">
-                  <i class="fa fa-check branch-switcher__check"></i>
-                  <span>
-                    {{ $branch->name }}
-                    @if($branch->is_headquarters)
-                      <small class="d-block text-muted">Headquarters</small>
-                    @endif
-                  </span>
-                </span>
-              @else
-                <form action="{{ route('hotel.branches.switch') }}" method="POST">
-                  @csrf
-                  <input type="hidden" name="branch_id" value="{{ $branch->id }}">
-                  <button type="submit" class="dropdown-item branch-switcher__item">
+@php
+  $headerBrand = trim((string) ($headerBrand ?? ''));
+  if ($headerBrand === '' || strcasecmp($headerBrand, 'Laravel') === 0) {
+    $headerBrand = 'Hotel SaaS';
+  }
+@endphp
+<header class="app-header {{ !empty($showBranchSwitcher) && $activeBranch ? 'has-branch-switcher' : '' }}">
+  <a class="app-header__logo" href="{{ route('dashboard') }}" aria-label="{{ $headerBrand }}" title="{{ $headerBrand }}">
+    <span class="app-header__logo-text">{{ $headerBrand }}</span>
+  </a>
+  <a class="app-sidebar__toggle" href="#" data-toggle="sidebar" aria-label="{{ __('Hide Sidebar') }}"></a>
+
+  <div class="app-header__bar">
+    <div class="app-header__left">
+      @if(!empty($showBranchSwitcher) && $activeBranch)
+        <div class="dropdown branch-switcher">
+          <a class="app-nav__item branch-switcher__toggle" href="#" data-toggle="dropdown" aria-label="{{ __('Switch branch') }}">
+            <i class="fa fa-sitemap" aria-hidden="true"></i>
+            <span class="branch-switcher__label">{{ $activeBranch->name }}</span>
+            <i class="fa fa-caret-down branch-switcher__caret" aria-hidden="true"></i>
+          </a>
+          <ul class="dropdown-menu branch-switcher__menu">
+            <li class="dropdown-header">{{ __('Switch branch') }}</li>
+            @foreach($switcherBranches as $branch)
+              <li>
+                @if($branch->id === $activeBranch->id)
+                  <span class="dropdown-item branch-switcher__item is-active">
+                    <i class="fa fa-check branch-switcher__check"></i>
                     <span>
                       {{ $branch->name }}
                       @if($branch->is_headquarters)
-                        <small class="d-block text-muted">Headquarters</small>
+                        <small class="d-block text-muted">{{ __('Headquarters') }}</small>
                       @endif
                     </span>
-                  </button>
-                </form>
-              @endif
+                  </span>
+                @else
+                  <form action="{{ route('hotel.branches.switch') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="branch_id" value="{{ $branch->id }}">
+                    <button type="submit" class="dropdown-item branch-switcher__item">
+                      <span>
+                        {{ $branch->name }}
+                        @if($branch->is_headquarters)
+                          <small class="d-block text-muted">{{ __('Headquarters') }}</small>
+                        @endif
+                      </span>
+                    </button>
+                  </form>
+                @endif
+              </li>
+            @endforeach
+            <li class="dropdown-divider"></li>
+            <li>
+              <a class="dropdown-item branch-switcher__manage" href="{{ route('hotel.branches.index') }}">
+                <i class="fa fa-cog"></i> {{ __('Manage branches') }}
+              </a>
             </li>
-          @endforeach
-          <li class="dropdown-divider"></li>
-          <li>
-            <a class="dropdown-item branch-switcher__manage" href="{{ route('hotel.branches.index') }}">
-              <i class="fa fa-cog"></i> Manage branches
-            </a>
-          </li>
-        </ul>
-      </li>
-    @endif
-    <li class="app-search">
-      <input class="app-search__input" type="search" placeholder="Search">
-      <button class="app-search__button"><i class="fa fa-search"></i></button>
-    </li>
-    <li class="dropdown">
-      <a class="app-nav__item" href="#" data-toggle="dropdown" aria-label="Show notifications">
-        <i class="fa fa-bell-o fa-lg"></i>
-      </a>
-      <ul class="app-notification dropdown-menu dropdown-menu-right">
-        <li class="app-notification__title">You have 4 new notifications.</li>
-        <div class="app-notification__content">
-          <li>
-            <a class="app-notification__item" href="javascript:;">
-              <span class="app-notification__icon">
-                <span class="fa-stack fa-lg">
-                  <i class="fa fa-circle fa-stack-2x text-primary"></i>
-                  <i class="fa fa-envelope fa-stack-1x fa-inverse"></i>
-                </span>
-              </span>
-              <div>
-                <p class="app-notification__message">New reservation received</p>
-                <p class="app-notification__meta">2 min ago</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="app-notification__item" href="javascript:;">
-              <span class="app-notification__icon">
-                <span class="fa-stack fa-lg">
-                  <i class="fa fa-circle fa-stack-2x text-danger"></i>
-                  <i class="fa fa-bed fa-stack-1x fa-inverse"></i>
-                </span>
-              </span>
-              <div>
-                <p class="app-notification__message">Room 204 needs maintenance</p>
-                <p class="app-notification__meta">5 min ago</p>
-              </div>
-            </a>
-          </li>
-          <li>
-            <a class="app-notification__item" href="javascript:;">
-              <span class="app-notification__icon">
-                <span class="fa-stack fa-lg">
-                  <i class="fa fa-circle fa-stack-2x text-success"></i>
-                  <i class="fa fa-money fa-stack-1x fa-inverse"></i>
-                </span>
-              </span>
-              <div>
-                <p class="app-notification__message">Payment completed</p>
-                <p class="app-notification__meta">2 days ago</p>
-              </div>
-            </a>
-          </li>
+          </ul>
         </div>
-        <li class="app-notification__footer"><a href="#">See all notifications.</a></li>
-      </ul>
-    </li>
-    <li class="dropdown">
-      <a class="app-nav__item" href="#" data-toggle="dropdown" aria-label="Open Profile Menu">
-        <i class="fa fa-user fa-lg"></i>
-      </a>
-      <ul class="dropdown-menu settings-menu dropdown-menu-right">
-        <li><a class="dropdown-item" href="{{ route('pages.user') }}"><i class="fa fa-cog fa-lg"></i> Settings</a></li>
-        <li><a class="dropdown-item" href="{{ route('pages.user') }}"><i class="fa fa-user fa-lg"></i> Profile</a></li>
-        <li>
-          <form action="{{ route('logout') }}" method="POST">
-            @csrf
-            <button type="submit" class="dropdown-item border-0 bg-transparent w-100 text-left">
-              <i class="fa fa-sign-out fa-lg"></i> Logout
-            </button>
-          </form>
+      @endif
+    </div>
+
+    <div class="app-header__right">
+      @php
+        $headerClockTz = trim((string) (auth()->user()?->hotel?->timezone ?: config('app.timezone', 'UTC')));
+        if ($headerClockTz === '') {
+          $headerClockTz = 'UTC';
+        }
+        try {
+          $headerNow = now($headerClockTz);
+        } catch (\Throwable) {
+          $headerClockTz = (string) config('app.timezone', 'UTC');
+          $headerNow = now($headerClockTz);
+        }
+      @endphp
+      <div
+        class="app-header-clock"
+        data-header-clock
+        data-timezone="{{ $headerClockTz }}"
+        title="{{ $headerClockTz }}"
+      >
+        <span class="app-header-clock__date" data-header-clock-date>{{ $headerNow->format('D, d M Y') }}</span>
+        <span class="app-header-clock__time" data-header-clock-time>{{ $headerNow->format('H:i:s') }}</span>
+      </div>
+
+      <form
+        class="app-header-search"
+        role="search"
+        data-global-search
+        data-suggest-url="{{ url('/search/suggest') }}"
+        autocomplete="off"
+      >
+        <label class="sr-only" for="global-header-search">{{ __('Search') }}</label>
+        <i class="fa fa-search app-header-search__icon" aria-hidden="true"></i>
+        <input
+          id="global-header-search"
+          class="app-header-search__input"
+          type="search"
+          name="q"
+          data-global-search-input
+          placeholder="{{ __('Search modules…') }}"
+          autocomplete="off"
+        >
+        <button type="button" class="app-header-search__btn" data-global-search-go aria-label="{{ __('Open') }}">
+          <i class="fa fa-arrow-right" aria-hidden="true"></i>
+        </button>
+        <div class="app-header-search__panel" data-global-search-panel hidden></div>
+      </form>
+
+      <ul class="app-nav app-nav--tools">
+        @include('layouts.partials._header-locale-theme')
+        <li class="dropdown hotel-chrome-dropdown">
+          <a class="app-nav__item hotel-chrome-toggle hotel-chrome-toggle--profile" href="#" data-toggle="dropdown" aria-label="{{ __('Open Profile Menu') }}">
+            <i class="fa fa-user" aria-hidden="true"></i>
+            <span class="hotel-chrome-toggle__text d-none d-lg-inline">{{ __('Account') }}</span>
+            <i class="fa fa-caret-down hotel-chrome-caret d-none d-lg-inline" aria-hidden="true"></i>
+          </a>
+          <ul class="dropdown-menu settings-menu dropdown-menu-right hotel-chrome-menu">
+            <li class="dropdown-header">{{ auth()->user()?->name }}</li>
+            <li><a class="dropdown-item" href="{{ route('profile.edit') }}"><i class="fa fa-user fa-fw"></i> {{ __('Profile') }}</a></li>
+            @if(auth()->user()?->isPlatformOwner())
+              <li><a class="dropdown-item" href="{{ route('admin.settings.index') }}"><i class="fa fa-cog fa-fw"></i> {{ __('Settings') }}</a></li>
+            @elseif(auth()->user()?->isHotelAdmin() || auth()->user()?->hasPermission('settings.view') || auth()->user()?->hasPermission('settings.manage'))
+              <li><a class="dropdown-item" href="{{ route('hotel.settings.index') }}"><i class="fa fa-cog fa-fw"></i> {{ __('Settings') }}</a></li>
+            @endif
+            <li>
+              <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit" class="dropdown-item border-0 bg-transparent w-100 text-left">
+                  <i class="fa fa-sign-out fa-fw"></i> {{ __('Logout') }}
+                </button>
+              </form>
+            </li>
+          </ul>
         </li>
       </ul>
-    </li>
-  </ul>
+    </div>
+  </div>
 </header>

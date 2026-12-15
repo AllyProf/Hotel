@@ -33,7 +33,7 @@
   </div>
   <div class="col-md-2 col-lg-1">
     <div class="form-group">
-      <label class="control-label">Nights</label>
+      <label class="control-label">{{ __('Nights') }}</label>
       <input type="text" class="form-control js-res-nights" readonly tabindex="-1" value="1">
     </div>
   </div>
@@ -95,7 +95,7 @@
   </div>
   <div class="col-md-3 col-lg-2">
     <div class="form-group">
-      <label class="control-label">Booked By</label>
+      <label class="control-label">{{ __('Booked By') }}</label>
       <input type="text" class="form-control @error('booked_by') is-invalid @enderror" name="booked_by"
         value="{{ old('booked_by') }}">
       @error('booked_by')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -106,7 +106,7 @@
 <div class="row">
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Business Segment</label>
+      <label class="control-label">{{ __('Business Segment') }}</label>
       <select class="form-control @error('segment') is-invalid @enderror" name="segment">
         @foreach($options['segments'] as $segment)
           <option value="{{ $segment }}" {{ old('segment', $options['default_segment'] ?? '') === $segment ? 'selected' : '' }}>
@@ -119,14 +119,14 @@
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Bill To</label>
+      <label class="control-label">{{ __('Bill To') }}</label>
       <div class="input-group">
         <input type="text" class="form-control js-res-bill-to @error('bill_to') is-invalid @enderror" name="bill_to"
           value="{{ old('bill_to') }}" readonly>
         <input type="hidden" name="bill_to_company_id" class="js-res-bill-to-company-id"
           value="{{ old('bill_to_company_id') }}">
         <div class="input-group-append">
-          <button type="button" class="btn btn-outline-secondary js-res-bill-to-search" title="Select company">
+          <button type="button" class="btn btn-outline-secondary js-res-bill-to-search" title="{{ __('Select company') }}">
             <i class="fa fa-search"></i>
           </button>
         </div>
@@ -136,7 +136,7 @@
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Payment Mode</label>
+      <label class="control-label">{{ __('Payment Mode') }}</label>
       <select class="form-control js-res-payment-mode @error('payment_mode') is-invalid @enderror" name="payment_mode">
         @foreach($options['payment_modes'] as $mode)
           <option value="{{ $mode }}" {{ old('payment_mode', $options['default_payment_mode'] ?? '') === $mode ? 'selected' : '' }}>
@@ -149,19 +149,19 @@
   </div>
   <div class="col-md-3 js-res-payment-provider-wrap d-none">
     <div class="form-group">
-      <label class="control-label js-res-payment-provider-label">Provider</label>
+      <label class="control-label js-res-payment-provider-label">{{ __('Provider') }}</label>
       <select class="form-control js-res-payment-provider @error('payment_provider') is-invalid @enderror" name="payment_provider">
-        <option value="">Select provider</option>
+        <option value="">{{ __('Select provider') }}</option>
       </select>
       @error('payment_provider')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Guest Type</label>
+      <label class="control-label">{{ __('Guest Type') }}</label>
       <select class="form-control js-res-guest-type @error('guest_type') is-invalid @enderror" name="guest_type">
-        <option value="international" {{ $guestType === 'international' ? 'selected' : '' }}>International</option>
-        <option value="local" {{ $guestType === 'local' ? 'selected' : '' }}>Local</option>
+        <option value="international" {{ $guestType === 'international' ? 'selected' : '' }}>{{ __('International') }}</option>
+        <option value="local" {{ $guestType === 'local' ? 'selected' : '' }}>{{ __('Local') }}</option>
       </select>
       @error('guest_type')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
@@ -189,18 +189,18 @@
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Per day VAT</label>
+      <label class="control-label">{{ __('Per day VAT') }}</label>
       <input type="number" step="0.01" min="0" class="form-control js-res-daily-tax @error('daily_tax') is-invalid @enderror"
         name="daily_tax" value="{{ old('daily_tax', 0) }}">
-      <small class="text-muted js-res-daily-tax-hint">Auto-calculated from settings VAT rate.</small>
+      <small class="text-muted js-res-daily-tax-hint">{{ __('Auto-calculated from settings VAT rate.') }}</small>
       @error('daily_tax')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Room No</label>
+      <label class="control-label">{{ __('Room No') }}</label>
       <select class="form-control js-res-room-unit @error('room_unit_id') is-invalid @enderror" name="room_unit_id">
-        <option value="">Select room</option>
+        <option value="">{{ __('Select room') }}</option>
         @foreach($options['rooms'] as $room)
           @foreach($room['units'] as $unit)
             <option value="{{ $unit['id'] }}" data-room-id="{{ $room['id'] }}"
@@ -218,7 +218,7 @@
 <div class="row">
   <div class="col-md-12">
     <div class="alert alert-light border mb-0 js-res-pricing-summary">
-      <strong>Booking total:</strong>
+      <strong>{{ __('Booking total:') }}</strong>
       <span class="js-res-total-gross">0</span>
       <span class="js-res-currency-label">{{ $currency }}</span>
       <span class="text-muted mx-2">|</span>
@@ -245,7 +245,7 @@
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Email</label>
+      <label class="control-label">{{ __('Email') }}</label>
       <input type="email" class="form-control @error('guest_email') is-invalid @enderror" name="guest_email"
         value="{{ old('guest_email') }}">
       @error('guest_email')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -253,12 +253,12 @@
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Phone</label>
+      <label class="control-label">{{ __('Phone') }}</label>
       <div class="input-group">
         <input type="text" class="form-control @error('guest_phone') is-invalid @enderror" name="guest_phone"
           value="{{ old('guest_phone') }}">
         <div class="input-group-append">
-          <button type="button" class="btn btn-outline-secondary" disabled title="Coming soon"><i class="fa fa-search"></i></button>
+          <button type="button" class="btn btn-outline-secondary" disabled title="{{ __('Coming soon') }}"><i class="fa fa-search"></i></button>
         </div>
       </div>
       @error('guest_phone')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
@@ -266,9 +266,9 @@
   </div>
   <div class="col-md-2">
     <div class="form-group">
-      <label class="control-label">Gender</label>
+      <label class="control-label">{{ __('Gender') }}</label>
       <select class="form-control @error('guest_gender') is-invalid @enderror" name="guest_gender">
-        <option value="">Select</option>
+        <option value="">{{ __('Select') }}</option>
         @foreach($options['genders'] as $gender)
           <option value="{{ $gender }}" {{ old('guest_gender') === $gender ? 'selected' : '' }}>{{ $gender }}</option>
         @endforeach
@@ -281,7 +281,7 @@
       <label class="control-label d-block">&nbsp;</label>
       <label class="animated-checkbox mt-2">
         <input type="checkbox" name="guest_vip" value="1" {{ old('guest_vip') ? 'checked' : '' }}>
-        <span class="label-text">VIP Guest</span>
+        <span class="label-text">{{ __('VIP Guest') }}</span>
       </label>
     </div>
   </div>
@@ -290,10 +290,10 @@
 <div class="row">
   <div class="col-md-3">
     <div class="form-group res-select2-host">
-      <label class="control-label">Country</label>
+      <label class="control-label">{{ __('Country') }}</label>
       <select class="form-control res-select-country @error('guest_country_code') is-invalid @enderror"
         id="res_guest_country_code" name="guest_country_code">
-        <option value="">Select country</option>
+        <option value="">{{ __('Select country') }}</option>
       </select>
       <input type="hidden" name="guest_country" id="res_guest_country_name"
         value="{{ old('guest_country', $options['default_country'] ?? '') }}">
@@ -303,19 +303,19 @@
   </div>
   <div class="col-md-3">
     <div class="form-group res-select2-host">
-      <label class="control-label">City</label>
+      <label class="control-label">{{ __('City') }}</label>
       <select class="form-control res-select-city @error('guest_city') is-invalid @enderror"
         id="res_guest_city" name="guest_city">
-        <option value="">Select city</option>
+        <option value="">{{ __('Select city') }}</option>
       </select>
       @error('guest_city')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
     </div>
   </div>
   <div class="col-md-6">
     <div class="form-group">
-      <label class="control-label">Address</label>
+      <label class="control-label">{{ __('Address') }}</label>
       <input type="text" class="form-control @error('guest_address') is-invalid @enderror" name="guest_address"
-        value="{{ old('guest_address') }}" placeholder="1234 Main St">
+        value="{{ old('guest_address') }}" placeholder="{{ __('1234 Main St') }}">
       @error('guest_address')<div class="invalid-feedback">{{ $message }}</div>@enderror
     </div>
   </div>
@@ -324,7 +324,7 @@
 <div class="row">
   <div class="col-md-4">
     <div class="form-group">
-      <label class="control-label">Special Request</label>
+      <label class="control-label">{{ __('Special Request') }}</label>
       <input type="text" class="form-control @error('special_request') is-invalid @enderror" name="special_request"
         value="{{ old('special_request') }}">
       @error('special_request')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -332,9 +332,9 @@
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">Identity</label>
+      <label class="control-label">{{ __('Identity') }}</label>
       <select class="form-control @error('identity_type') is-invalid @enderror" name="identity_type">
-        <option value="">Select</option>
+        <option value="">{{ __('Select') }}</option>
         @foreach($options['identity_types'] as $type)
           <option value="{{ $type }}" {{ old('identity_type') === $type ? 'selected' : '' }}>{{ $type }}</option>
         @endforeach
@@ -344,7 +344,7 @@
   </div>
   <div class="col-md-3">
     <div class="form-group">
-      <label class="control-label">ID detail</label>
+      <label class="control-label">{{ __('ID detail') }}</label>
       <input type="text" class="form-control @error('identity_detail') is-invalid @enderror" name="identity_detail"
         value="{{ old('identity_detail') }}">
       @error('identity_detail')<div class="invalid-feedback">{{ $message }}</div>@enderror
@@ -352,10 +352,10 @@
   </div>
   <div class="col-md-2">
     <div class="form-group">
-      <label class="control-label">Photo Id</label>
+      <label class="control-label">{{ __('Photo Id') }}</label>
       <div class="custom-file">
         <input type="file" class="custom-file-input @error('photo_id') is-invalid @enderror" id="photo_id" name="photo_id">
-        <label class="custom-file-label" for="photo_id">Upload</label>
+        <label class="custom-file-label" for="photo_id">{{ __('Upload') }}</label>
       </div>
       @error('photo_id')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
     </div>
@@ -364,7 +364,7 @@
 
 <label class="animated-checkbox">
   <input type="checkbox" name="send_payment_link" value="1" {{ old('send_payment_link') ? 'checked' : '' }}>
-  <span class="label-text">Send Payment Link</span>
+  <span class="label-text">{{ __('Send Payment Link') }}</span>
 </label>
 
 <script type="application/json" id="res-room-data">@json($options['rooms'])</script>

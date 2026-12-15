@@ -1,6 +1,15 @@
 :root {
   --brand: #940000;
   --brand-dark: #7a0000;
+  --brand-soft: rgba(148, 0, 0, 0.1);
+  --brand-soft-strong: rgba(148, 0, 0, 0.16);
+  --brand-border: rgba(148, 0, 0, 0.22);
+  /* Align Vali / Bootstrap primary tokens with deep red */
+  --primary: #940000;
+  --sv-brand: var(--brand);
+  --sv-brand-dark: var(--brand-dark);
+  --neutral-soft: rgba(26, 18, 16, 0.07);
+  --neutral-border: rgba(26, 18, 16, 0.14);
   --white: #ffffff;
   --black: #000000;
   --sidebar-bg: #222d32;
@@ -9,6 +18,12 @@
   --sidebar-submenu-bg: #2a383e;
   --sidebar-hover-bg: #0d1214;
   --sidebar-divider: rgba(255, 255, 255, 0.12);
+  --emca-font: "Century Gothic", CenturyGothic, AppleGothic, "URW Gothic L", Futura, "Trebuchet MS", "Segoe UI", sans-serif;
+}
+
+::selection {
+  background: rgba(148, 0, 0, 0.28);
+  color: var(--black);
 }
 
 body,
@@ -30,12 +45,124 @@ body,
 .app-content label,
 .app-content td,
 .app-content th {
-  font-family: 'Century Gothic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-family: var(--emca-font) !important;
+}
+
+/* Light-mode ink only — dark mode uses hotel-theme.css */
+html:not([data-hotel-theme="dark"]) body,
+html:not([data-hotel-theme="dark"]) .app-content,
+html:not([data-hotel-theme="dark"]) .app-title,
+html:not([data-hotel-theme="dark"]) .tile-title,
+html:not([data-hotel-theme="dark"]) .app-content h1,
+html:not([data-hotel-theme="dark"]) .app-content h2,
+html:not([data-hotel-theme="dark"]) .app-content h3,
+html:not([data-hotel-theme="dark"]) .app-content h4,
+html:not([data-hotel-theme="dark"]) .app-content h5,
+html:not([data-hotel-theme="dark"]) .app-content h6,
+html:not([data-hotel-theme="dark"]) .app-content p,
+html:not([data-hotel-theme="dark"]) .app-content div,
+html:not([data-hotel-theme="dark"]) .app-content span,
+html:not([data-hotel-theme="dark"]) .app-content a,
+html:not([data-hotel-theme="dark"]) .app-content li,
+html:not([data-hotel-theme="dark"]) .app-content input,
+html:not([data-hotel-theme="dark"]) .app-content label,
+html:not([data-hotel-theme="dark"]) .app-content td,
+html:not([data-hotel-theme="dark"]) .app-content th {
   color: var(--black);
 }
 
+/* Deep-red filled buttons → white label; light/outline buttons → black */
+.app-content .btn-primary,
+.app-content .btn-primary *,
+.app-content .btn-success,
+.app-content .btn-success *,
+.app-content .btn-info,
+.app-content .btn-info *,
+.app-content .btn-warning,
+.app-content .btn-warning *,
+.app-content .btn-danger,
+.app-content .btn-danger *,
+.app-content .btn-dark,
+.app-content .btn-dark *,
+.app-content .btn-sv,
+.app-content .btn-sv *,
+.app-content .btn-sv-manage,
+.app-content .btn-sv-manage *,
+.app-content .btn-hr,
+.app-content .btn-hr *,
+.app-content .btn-stores,
+.app-content .btn-stores *,
+.app-content .btn-stores-po-create,
+.app-content .btn-stores-po-create *,
+.app-content .btn-stores-po-approve,
+.app-content .btn-stores-po-approve *,
+.app-content .btn-secondary,
+.app-content .btn-secondary * {
+  color: #fff !important;
+}
+
+.app-content .btn-light,
+.app-content .btn-light *,
+.app-content .btn-default,
+.app-content .btn-default *,
+.app-content .btn-link,
+.app-content .btn-outline-primary,
+.app-content .btn-outline-primary *,
+.app-content .btn-outline-secondary,
+.app-content .btn-outline-secondary *,
+.app-content .btn-outline-success,
+.app-content .btn-outline-success *,
+.app-content .btn-outline-info,
+.app-content .btn-outline-info *,
+.app-content .btn-outline-warning,
+.app-content .btn-outline-warning *,
+.app-content .btn-outline-danger,
+.app-content .btn-outline-danger *,
+.app-content .btn-sv-outline,
+.app-content .btn-sv-outline *,
+.app-content .btn-hr-outline,
+.app-content .btn-hr-outline *,
+.app-content .btn.border:not(.btn-primary):not(.btn-success):not(.btn-info):not(.btn-warning):not(.btn-danger):not(.btn-dark):not(.btn-sv):not(.btn-hr):not(.btn-stores):not(.btn-secondary),
+.app-content .btn.border:not(.btn-primary):not(.btn-success):not(.btn-info):not(.btn-warning):not(.btn-danger):not(.btn-dark):not(.btn-sv):not(.btn-hr):not(.btn-stores):not(.btn-secondary) * {
+  color: #000 !important;
+}
+
+.app-content .btn-outline-primary:hover,
+.app-content .btn-outline-primary:hover *,
+.app-content .btn-sv-outline:hover,
+.app-content .btn-sv-outline:hover *,
+.app-content .btn-outline-success:hover,
+.app-content .btn-outline-success:hover *,
+.app-content .btn-outline-info:hover,
+.app-content .btn-outline-info:hover *,
+.app-content .btn-outline-warning:hover,
+.app-content .btn-outline-warning:hover * {
+  color: #fff !important;
+}
+
+/* Brand-filled pills/chips only (not underline tabs) */
+.app-content .be-subnav__link.is-active,
+.app-content .be-subnav__link.is-active *,
+.app-content .be-subnav__link.is-active:hover,
+.app-content .nav-pills .nav-link.active,
+.app-content .nav-pills .nav-link.active *,
+.app-content .pms-brand-tabs.nav-pills .nav-link.active,
+.app-content .pms-brand-tabs.nav-pills .nav-link.active * {
+  color: #fff !important;
+}
+
+.app-sidebar,
+.app-sidebar *,
+.app-header,
+.app-header *,
+.app-title,
+.treeview-menu,
+.dropdown-menu {
+  font-family: var(--emca-font) !important;
+}
+
 .app-content button {
-  font-family: 'Century Gothic', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+  font-family: var(--emca-font) !important;
 }
 
 .fa, .fas, .far, .fab, .icon, [class^="fa-"], [class*=" fa-"], i, .app-sidebar__toggle {
@@ -43,21 +170,138 @@ body,
 }
 
 .app-header {
-  background-color: var(--brand) !important;
+  background-color: var(--white) !important;
+  border-bottom: 1px solid rgba(26, 18, 16, 0.1);
+  box-shadow: 0 1px 0 rgba(26, 18, 16, 0.04);
 }
 
 .app-header__logo {
-  background-color: var(--brand) !important;
-  color: var(--white) !important;
+  background-color: var(--white) !important;
+  color: var(--brand) !important;
+  font-family: var(--emca-font) !important;
   font-weight: 700;
-  width: 230px;
-  max-width: 230px;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.app-header__logo-text {
+  display: none;
+}
+
+/* Desktop: sidebar owns the top-left corner (no header logo strip) */
+@media (min-width: 768px) {
+  [data-hotel-layout="panel"] .app-header {
+    left: 230px;
+    width: auto;
+    right: 0;
+  }
+
+  [data-hotel-layout="panel"] .app-header__logo {
+    display: none !important;
+  }
+
+  [data-hotel-layout="panel"] .app-sidebar {
+    padding-top: 10px !important;
+    padding-bottom: 0;
+    z-index: 1040;
+    background-clip: padding-box;
+  }
+
+  [data-hotel-layout="panel"] .hotel-sidebar__property {
+    margin: 0 10px;
+    border-radius: 10px;
+    border-bottom: 0;
+  }
+
+  [data-hotel-layout="panel"] .hotel-sidebar__user {
+    margin: 8px 0 0;
+    border-bottom: 1px solid var(--sidebar-divider);
+  }
+
+  [data-hotel-layout="panel"] .hotel-sidebar__menu {
+    margin-top: 0;
+    padding-bottom: 24px;
+    margin-bottom: 0;
+  }
+
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .app-header {
+    left: 50px;
+  }
+
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .app-sidebar {
+    padding-top: 10px !important;
+  }
+
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .app-sidebar:hover {
+    z-index: 1041;
+  }
+
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .hotel-sidebar__property {
+    margin: 0 4px;
+    padding: 0;
+    justify-content: center;
+    min-height: 50px;
+  }
+
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .hotel-sidebar__property-logo {
+    width: 100%;
+    flex: 1 1 auto;
+    min-height: 50px;
+    border-radius: 10px;
+    border-right: 0;
+  }
+
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .hotel-sidebar__property-info,
+  [data-hotel-layout="panel"].sidebar-mini.sidenav-toggled .hotel-sidebar__user {
+    display: none;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .app-header {
+    padding-left: env(safe-area-inset-left, 0);
+    padding-right: max(8px, env(safe-area-inset-right, 0));
+  }
+
+  .app-header__logo {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: calc(100% - 96px);
+    font-size: 16px !important;
+    text-align: left !important;
+    padding-left: 10px !important;
+    padding-right: 8px !important;
+  }
+
+  .app-header__logo-text {
+    display: inline;
+  }
+
+  .app-nav {
+    flex: none;
+  }
+
+  .branch-switcher__toggle {
+    max-width: 120px;
+    padding: 0 8px !important;
+  }
 }
 
 .app-nav__item,
 .app-search__input,
-.app-search__button {
-  color: var(--white) !important;
+.app-search__button,
+.app-sidebar__toggle {
+  color: var(--brand-dark) !important;
+}
+
+.app-sidebar__toggle:hover,
+.app-sidebar__toggle:focus,
+.app-nav__item:hover,
+.app-nav__item:focus {
+  color: var(--brand) !important;
+  background-color: rgba(148, 0, 0, 0.08) !important;
 }
 
 .branch-switcher__toggle {
@@ -69,7 +313,7 @@ body,
 }
 
 .branch-switcher__label {
-  color: var(--white) !important;
+  color: var(--brand-dark) !important;
   font-weight: 600;
   white-space: nowrap;
   overflow: hidden;
@@ -132,10 +376,32 @@ body,
   border-left-color: var(--brand) !important;
 }
 
-/* Sidebar — match reference: charcoal base, black active, #940000 accent */
+/* Sidebar — charcoal base, black active, wine accent */
 .app-sidebar {
   background-color: var(--sidebar-bg) !important;
   box-shadow: 0 8px 17px rgba(0, 0, 0, 0.35) !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) var(--sidebar-bg);
+}
+
+.app-sidebar::-webkit-scrollbar {
+  width: 6px;
+  height: 0;
+}
+
+.app-sidebar::-webkit-scrollbar-track {
+  background: var(--sidebar-bg);
+}
+
+.app-sidebar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+}
+
+.app-sidebar::-webkit-scrollbar-corner {
+  background: var(--sidebar-bg);
 }
 
 .app-sidebar__user {
@@ -154,6 +420,23 @@ body,
   flex: 0 0 48px;
   margin-right: 12px;
   border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+.app-sidebar__user-avatar--initials {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+  color: var(--white) !important;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  object-fit: unset;
+}
+
+.hotel-sidebar__user {
+  margin-bottom: 0 !important;
+  border-bottom: 1px solid var(--sidebar-divider);
 }
 
 .app-sidebar__user-info {
@@ -247,44 +530,63 @@ body,
   color: var(--white) !important;
 }
 
-/* Hotel sidebar — Aiosell Live style */
-.hotel-sidebar__brand {
-  background: #1a2226;
-  padding: 14px 16px;
-  border-bottom: 1px solid var(--sidebar-divider);
-}
-
-.hotel-sidebar__brand-title {
-  color: var(--white) !important;
-  font-size: 18px;
-  font-weight: 700;
-  letter-spacing: 0.2px;
-}
-
+/* Hotel sidebar — property sits flush under the top bar */
 .hotel-sidebar__property {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   gap: 10px;
   background: #eceff1;
-  padding: 10px 12px;
+  padding: 0 12px 0 0;
+  min-height: 66px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  overflow: hidden;
 }
 
 .hotel-sidebar__property-logo {
-  width: 42px;
-  height: 42px;
-  flex: 0 0 42px;
+  width: 66px;
+  min-height: 66px;
+  flex: 0 0 66px;
+  align-self: stretch;
   background: var(--brand);
   color: var(--white) !important;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: 700;
-  font-size: 16px;
+  font-size: 20px;
+  overflow: hidden;
+  border-radius: 0;
+  margin: 0;
+}
+
+[data-hotel-layout="panel"] .hotel-sidebar__property-logo {
+  border-radius: 10px 0 0 10px;
+}
+
+.hotel-sidebar__property-logo.has-image {
+  background: #fff;
+  border: 0;
+  border-right: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 0;
+}
+
+.hotel-sidebar__property-logo-img {
+  width: 140%;
+  height: 140%;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+  margin: -20% 0 0 -8%;
 }
 
 .hotel-sidebar__property-info {
   min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 10px 0;
 }
 
 .hotel-sidebar__property-name {
@@ -292,17 +594,25 @@ body,
   font-weight: 700;
   font-size: 13px;
   margin: 0 0 2px;
-  line-height: 1.2;
-  white-space: nowrap;
+  line-height: 1.25;
+  max-width: 100%;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   overflow: hidden;
-  text-overflow: ellipsis;
+  word-break: break-word;
 }
 
 .hotel-sidebar__property-city {
   color: #607d8b !important;
   font-size: 11px;
   margin: 0;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
 }
 
 .hotel-sidebar .hotel-sidebar__menu {
@@ -312,6 +622,15 @@ body,
 .hotel-sidebar .app-menu__item {
   padding-top: 11px;
   padding-bottom: 11px;
+  font-size: 0.8125rem; /* main module labels — slightly smaller than default 1.08em */
+}
+
+.hotel-sidebar .app-menu__item .app-menu__label {
+  font-size: inherit;
+}
+
+.hotel-sidebar .app-menu__item .app-menu__icon {
+  font-size: 0.9em;
 }
 
 .hotel-sidebar .treeview-indicator {
@@ -345,20 +664,66 @@ body,
   opacity: 0.75;
 }
 
+/* Solid action buttons — deep red (#940000), override Vali teal */
 .btn-primary,
+.btn-success,
+.btn-info,
+.btn-warning,
+.btn-sv,
+.btn-sv-manage,
+.btn-hr,
+.btn-stores,
+.btn-stores-po-create,
+.btn-stores-po-approve,
 .bg-primary,
-.badge-primary,
-.widget-small.primary.coloured-icon,
-.app-notification__footer a {
-  background-color: var(--brand) !important;
-  border-color: var(--brand) !important;
+.bg-success,
+.bg-info,
+.bg-warning,
+.app-notification__footer a,
+input[type="submit"].btn-primary,
+button.btn-primary,
+a.btn-primary {
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  color: var(--white) !important;
 }
 
 .btn-primary:hover,
 .btn-primary:focus,
-.btn-primary:active {
-  background-color: var(--brand-dark) !important;
-  border-color: var(--brand-dark) !important;
+.btn-primary:active,
+.btn-primary:not(:disabled):not(.disabled):active,
+.btn-primary:not(:disabled):not(.disabled).active,
+.show > .btn-primary.dropdown-toggle,
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
+.btn-success:not(:disabled):not(.disabled):active,
+.btn-info:hover,
+.btn-info:focus,
+.btn-info:active,
+.btn-info:not(:disabled):not(.disabled):active,
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active,
+.btn-warning:not(:disabled):not(.disabled):active,
+.btn-sv:hover,
+.btn-sv-manage:hover,
+.btn-hr:hover,
+.btn-stores:hover,
+.btn-stores-po-create:hover:not(:disabled),
+.btn-stores-po-approve:hover:not(:disabled) {
+  background-color: var(--brand-dark, #7a0000) !important;
+  border-color: var(--brand-dark, #7a0000) !important;
+  color: var(--white) !important;
+  box-shadow: none !important;
+}
+
+.btn-primary:focus,
+.btn-primary.focus,
+.btn-primary:not(:disabled):not(.disabled):active:focus,
+.btn-primary:not(:disabled):not(.disabled).active:focus,
+.show > .btn-primary.dropdown-toggle:focus {
+  box-shadow: 0 0 0 0.2rem rgba(148, 0, 0, 0.35) !important;
 }
 
 .btn-primary,
@@ -373,11 +738,29 @@ body,
 .btn-secondary:focus,
 .btn-secondary:active,
 .btn-success,
+.btn-success:hover,
+.btn-success:focus,
+.btn-success:active,
 .btn-info,
+.btn-info:hover,
+.btn-info:focus,
+.btn-info:active,
+.btn-warning,
+.btn-warning:hover,
+.btn-warning:focus,
+.btn-warning:active,
 .btn-danger,
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active,
 .btn-dark,
-.app-content .badge-success,
-.app-content .badge-primary {
+.btn-dark:hover,
+.btn-dark:focus,
+.btn-dark:active,
+.btn-sv,
+.btn-sv:hover,
+.btn-hr,
+.btn-hr:hover {
   color: var(--white) !important;
 }
 
@@ -389,11 +772,68 @@ body,
 .btn-success .fa,
 .btn-info i,
 .btn-info .fa,
+.btn-warning i,
+.btn-warning .fa,
 .btn-danger i,
 .btn-danger .fa,
 .btn-dark i,
 .btn-dark .fa,
+.btn-sv i,
+.btn-sv .fa,
 .icon-btn i {
+  color: var(--white) !important;
+}
+
+.btn-primary.disabled,
+.btn-primary:disabled,
+.btn-success.disabled,
+.btn-success:disabled,
+.btn-info.disabled,
+.btn-info:disabled {
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  opacity: 0.65;
+}
+
+.btn-danger,
+.bg-danger {
+  background-color: var(--brand-dark, #7a0000) !important;
+  border-color: var(--brand-dark, #7a0000) !important;
+}
+
+.btn-danger:hover,
+.btn-danger:focus,
+.btn-danger:active {
+  background-color: #5c0000 !important;
+  border-color: #5c0000 !important;
+}
+
+.btn-outline-primary,
+.btn-outline-success,
+.btn-outline-info,
+.btn-outline-warning,
+.btn-outline-danger,
+.btn-sv-outline,
+.btn-stores-outline {
+  color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  background-color: transparent !important;
+}
+
+.btn-outline-primary:hover,
+.btn-outline-success:hover,
+.btn-outline-info:hover,
+.btn-outline-warning:hover,
+.btn-outline-danger:hover,
+.btn-outline-primary:focus,
+.btn-outline-success:focus,
+.btn-outline-info:focus,
+.btn-outline-warning:focus,
+.btn-outline-danger:focus,
+.btn-sv-outline:hover,
+.btn-stores-outline:hover:not(:disabled) {
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
   color: var(--white) !important;
 }
 
@@ -451,8 +891,7 @@ body,
 }
 
 .btn-secondary,
-.bg-secondary,
-.badge-secondary {
+.bg-secondary {
   background-color: var(--black) !important;
   border-color: var(--black) !important;
   color: var(--white) !important;
@@ -497,17 +936,22 @@ a {
   outline: 0;
 }
 
-.app-content .control-label {
+html:not([data-hotel-theme="dark"]) .app-content .control-label {
   color: var(--black) !important;
   font-weight: 600;
 }
 
-.app-content .form-control {
+html[data-hotel-theme="dark"] .app-content .control-label {
+  color: #eef1f4 !important;
+  font-weight: 600;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .form-control {
   border-color: rgba(0, 0, 0, 0.2);
   color: var(--black);
 }
 
-.app-content .form-control::placeholder {
+html:not([data-hotel-theme="dark"]) .app-content .form-control::placeholder {
   color: rgba(0, 0, 0, 0.45);
 }
 
@@ -546,10 +990,16 @@ a {
   background: var(--white);
 }
 
-.app-title h1,
-.tile-title,
-.line-head {
+html:not([data-hotel-theme="dark"]) .app-title h1,
+html:not([data-hotel-theme="dark"]) .tile-title,
+html:not([data-hotel-theme="dark"]) .line-head {
   color: var(--black) !important;
+}
+
+html[data-hotel-theme="dark"] .app-title h1,
+html[data-hotel-theme="dark"] .tile-title,
+html[data-hotel-theme="dark"] .line-head {
+  color: #eef1f4 !important;
 }
 
 .app-breadcrumb {
@@ -560,8 +1010,117 @@ a {
   background-color: var(--brand) !important;
 }
 
-.widget-small.primary.coloured-icon .icon {
+/* KPI / status cards: one quiet tone (no rainbow icons) */
+.widget-small.primary,
+.widget-small.info,
+.widget-small.warning,
+.widget-small.danger {
+  background-color: var(--brand) !important;
+  color: var(--white) !important;
+}
+
+.widget-small.primary.coloured-icon,
+.widget-small.info.coloured-icon,
+.widget-small.warning.coloured-icon,
+.widget-small.danger.coloured-icon {
+  background-color: var(--white) !important;
+  color: var(--black) !important;
+  border: 1px solid rgba(26, 18, 16, 0.08);
+  box-shadow: 0 1px 2px rgba(26, 18, 16, 0.04);
+}
+
+.widget-small.primary.coloured-icon .icon,
+.widget-small.info.coloured-icon .icon,
+.widget-small.warning.coloured-icon .icon,
+.widget-small.danger.coloured-icon .icon {
   background: var(--brand) !important;
+  color: var(--white) !important;
+}
+
+/* Status badges — soft brand family (readable, not rainbow) */
+.app-content .badge-primary,
+.app-content .badge-success,
+.app-content .badge-info,
+.app-content .badge-warning,
+.app-content .badge-danger,
+.app-content .label-primary,
+.app-content .label-success,
+.app-content .label-info,
+.app-content .label-warning,
+.app-content .label-danger {
+  background-color: var(--brand-soft) !important;
+  color: var(--brand) !important;
+  border: 1px solid var(--brand-border);
+  font-weight: 600;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .badge-secondary,
+html:not([data-hotel-theme="dark"]) .app-content .badge-light,
+html:not([data-hotel-theme="dark"]) .app-content .badge-dark,
+html:not([data-hotel-theme="dark"]) .app-content .label-default,
+html:not([data-hotel-theme="dark"]) .app-content .label-secondary {
+  background-color: var(--neutral-soft) !important;
+  color: #333 !important;
+  border: 1px solid var(--neutral-border);
+  font-weight: 600;
+}
+
+/* Flash / notice boxes — same quiet tone */
+html:not([data-hotel-theme="dark"]) .app-content .alert-success,
+html:not([data-hotel-theme="dark"]) .app-content .alert-info,
+html:not([data-hotel-theme="dark"]) .app-content .alert-warning,
+html:not([data-hotel-theme="dark"]) .app-content .alert-danger,
+html:not([data-hotel-theme="dark"]) .app-content .alert-primary,
+html:not([data-hotel-theme="dark"]) .login-content .alert-success,
+html:not([data-hotel-theme="dark"]) .login-content .alert-info,
+html:not([data-hotel-theme="dark"]) .login-content .alert-warning,
+html:not([data-hotel-theme="dark"]) .login-content .alert-danger {
+  background-color: var(--brand-soft) !important;
+  border-color: var(--brand-border) !important;
+  color: var(--black) !important;
+}
+
+.app-content .alert-success .close,
+.app-content .alert-info .close,
+.app-content .alert-warning .close,
+.app-content .alert-danger .close {
+  color: var(--black) !important;
+  opacity: 0.55;
+}
+
+/* Tables / text accents */
+.app-content .table-warning,
+.app-content .table-warning > td,
+.app-content .table-warning > th,
+.app-content .table-success,
+.app-content .table-success > td,
+.app-content .table-success > th,
+.app-content .table-info,
+.app-content .table-info > td,
+.app-content .table-info > th,
+.app-content .table-danger,
+.app-content .table-danger > td,
+.app-content .table-danger > th,
+.app-content .table-primary,
+.app-content .table-primary > td,
+.app-content .table-primary > th {
+  background-color: var(--brand-soft) !important;
+}
+
+.app-content .text-success,
+.app-content .text-info,
+.app-content .text-warning,
+.app-content .text-danger {
+  color: var(--brand) !important;
+}
+
+.app-content .progress-bar,
+.app-content .progress-bar-success,
+.app-content .progress-bar-info,
+.app-content .progress-bar-warning,
+.app-content .progress-bar-danger,
+.app-content .bg-primary {
+  background-color: var(--brand) !important;
 }
 
 .material-half-bg {
@@ -672,4 +1231,545 @@ a {
 
 .page-error h1 {
   color: var(--brand) !important;
+}
+
+/* ——— Shared digital UX (tables, modals, focus, empty) ——— */
+/* Light mode only: cream headers / dark ink. Brand-red headers are handled in hotel-theme.css. */
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark):not(.table-brand):not(.lb-table):not(.ci-table):not(.sv-table):not(.res-company-table):not(.co-stay-table):not(.cm-msg-table) thead:not(.thead-brand):not(.thead-dark) th,
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark):not(.table-brand):not(.lb-table):not(.ci-table):not(.sv-table):not(.res-company-table):not(.co-stay-table):not(.cm-msg-table) > thead:not(.thead-brand):not(.thead-dark) > tr > th {
+  background: #f4efeb !important;
+  color: #1a1210 !important;
+  border-bottom-color: rgba(148, 0, 0, 0.18) !important;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) td,
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) tbody th {
+  color: #1a1210 !important;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) .text-muted,
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) small,
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) .text-secondary {
+  color: #5c5652 !important;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .table:not(.table-dark) a:not(.btn):not(.badge) {
+  color: var(--brand-dark) !important;
+}
+
+.app-content .table-hover tbody tr:hover {
+  background-color: var(--brand-soft);
+}
+
+.app-content .table-responsive {
+  border-radius: 10px;
+}
+
+html:not([data-hotel-theme="dark"]) .app-content .table-empty td,
+html:not([data-hotel-theme="dark"]) .app-content td.table-empty {
+  padding: 2.25rem 1rem !important;
+  text-align: center;
+  color: #5c5652 !important;
+  background: #faf8f6;
+}
+
+html:not([data-hotel-theme="dark"]) .app-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+  color: #6b6b6b;
+  background: #faf8f6;
+  border: 1px dashed rgba(148, 0, 0, 0.2);
+  border-radius: 12px;
+}
+
+html[data-hotel-theme="dark"] .app-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 2.5rem 1.25rem;
+  text-align: center;
+  color: #a7b0ba;
+  background: #22272e;
+  border: 1px dashed rgba(255, 255, 255, 0.16);
+  border-radius: 12px;
+}
+
+.app-empty-state i {
+  font-size: 1.6rem;
+  color: var(--brand);
+  opacity: 0.75;
+}
+
+.modal-header {
+  border-bottom-color: rgba(148, 0, 0, 0.14);
+}
+
+.modal-header .modal-title {
+  font-weight: 700;
+  color: var(--brand-dark) !important;
+}
+
+.modal-footer {
+  border-top-color: rgba(148, 0, 0, 0.12);
+  background: #faf8f6;
+}
+
+.modal .close:focus-visible {
+  outline: 2px solid rgba(148, 0, 0, 0.45);
+  outline-offset: 2px;
+}
+
+.btn:focus-visible,
+.app-menu__item:focus-visible,
+.treeview-item:focus-visible,
+.app-nav__item:focus-visible,
+.app-sidebar__toggle:focus-visible,
+.branch-switcher__toggle:focus-visible {
+  outline: 2px solid rgba(148, 0, 0, 0.45);
+  outline-offset: 2px;
+}
+
+/* Auth — hotel photo background + Mauzo-style card / wordmark */
+html:has(body.auth-page),
+body.auth-page {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden !important;
+  background: #1f1a1e;
+  font-family: var(--emca-font);
+}
+
+.hotel-auth {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  padding: 56px 16px 24px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hotel-auth__media,
+.hotel-auth__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hotel-auth__media {
+  z-index: 0;
+  background-color: var(--brand-dark, #7a0000);
+  background-image: var(--hotel-auth-bg);
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.hotel-auth__shade {
+  z-index: 1;
+  background:
+    radial-gradient(circle at center, rgba(12, 10, 14, 0.22) 0%, rgba(12, 10, 14, 0.42) 55%, rgba(12, 10, 14, 0.58) 100%);
+}
+
+.hotel-auth__tools {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hotel-auth__tools form {
+  margin: 0;
+}
+
+.hotel-auth__locale {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 1px solid rgba(26, 18, 16, 0.28);
+  border-radius: 4px;
+  background: #fff;
+  color: #1a1210;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.hotel-auth__locale.is-active {
+  border-color: var(--brand, #940000);
+  box-shadow: 0 2px 10px rgba(148, 0, 0, 0.22);
+}
+
+.hotel-auth__locale-flag {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.hotel-auth__stage {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 420px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.hotel-auth__wordmark {
+  margin: 0;
+  color: #fff;
+  text-align: center;
+  text-decoration: none;
+  font-size: clamp(1.55rem, 4.2vw, 2.15rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+}
+
+.hotel-auth__wordmark:hover,
+.hotel-auth__wordmark:focus {
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.92;
+}
+
+.hotel-auth__card {
+  width: 100%;
+  padding: 28px 28px 26px;
+  background: #fff;
+  color: #1c2434;
+  border-radius: 0 !important;
+  border-top: 0 !important;
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.4);
+  max-height: none;
+  overflow: visible;
+}
+
+.hotel-auth__heading {
+  margin: 0 0 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.hotel-auth__heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.hotel-auth__heading-icon {
+  color: var(--brand, #940000);
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.hotel-auth__title {
+  margin: 0;
+  text-align: center;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--brand, #940000);
+}
+
+.hotel-auth__lead {
+  margin: -8px 0 18px;
+  text-align: center;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: #667085;
+}
+
+.hotel-auth__form .form-group {
+  margin-bottom: 1rem;
+}
+
+.hotel-auth__form .control-label {
+  display: block;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6b7280;
+}
+
+.hotel-auth__form .form-control {
+  min-height: 44px;
+  border-radius: 4px;
+  border: 1px solid #d1d5db;
+  background: #fff;
+  color: #111;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.hotel-auth__form .form-control::placeholder {
+  color: #9ca3af;
+}
+
+.hotel-auth__form .form-control:focus {
+  border-color: var(--brand, #940000);
+  box-shadow: 0 0 0 3px rgba(148, 0, 0, 0.12);
+}
+
+.hotel-auth__form .btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 46px;
+  border-radius: 2px;
+  background-color: var(--brand, #940000) !important;
+  border-color: var(--brand, #940000) !important;
+  color: #fff !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 800;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.hotel-auth__form .btn-primary:hover,
+.hotel-auth__form .btn-primary:focus {
+  background-color: var(--brand-dark, #7a0000) !important;
+  border-color: var(--brand-dark, #7a0000) !important;
+  color: #fff !important;
+}
+
+.hotel-auth__form .btn-primary .fa {
+  font-size: 1rem;
+}
+
+.hotel-auth__remember {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-top: -0.1rem;
+  margin-bottom: 1.15rem;
+}
+
+.hotel-auth__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #6b7280;
+  cursor: pointer;
+}
+
+.hotel-auth__check input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--brand, #940000);
+}
+
+.hotel-auth__forgot {
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--brand, #940000);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hotel-auth__forgot:hover {
+  text-decoration: underline;
+}
+
+.hotel-auth__alert {
+  margin-bottom: 0.95rem;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  border-radius: 8px;
+}
+
+.hotel-auth__code {
+  display: block;
+  margin-top: 6px;
+  font-size: 1.35rem;
+  letter-spacing: 0.12em;
+}
+
+.hotel-auth__hint {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: #667085;
+}
+
+.hotel-auth__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0 0;
+  font-size: 0.88rem;
+  color: #667085;
+}
+
+.hotel-auth__footer a,
+.hotel-auth__text-btn {
+  color: var(--brand, #940000);
+  font-weight: 650;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.hotel-auth__footer a:hover,
+.hotel-auth__text-btn:hover {
+  text-decoration: underline;
+}
+
+.auth-page .login-password-wrap {
+  position: relative;
+}
+
+.auth-page .login-password-wrap .form-control {
+  padding-right: 44px;
+}
+
+.auth-page .login-password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #9ca3af;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.auth-page .login-password-toggle:hover,
+.auth-page .login-password-toggle[aria-pressed="true"] {
+  color: var(--brand, #940000);
+  background: rgba(148, 0, 0, 0.08);
+}
+
+.auth-page .login-password-toggle:focus-visible {
+  outline: 2px solid rgba(148, 0, 0, 0.45);
+  outline-offset: 1px;
+}
+
+@media (max-width: 520px) {
+  .hotel-auth {
+    padding: 64px 12px 20px;
+  }
+
+  .hotel-auth__tools {
+    top: 12px;
+    right: 12px;
+    gap: 6px;
+  }
+
+  .hotel-auth__locale {
+    padding: 5px 9px;
+    font-size: 0.76rem;
+  }
+
+  .hotel-auth__locale-label {
+    display: none;
+  }
+
+  .hotel-auth__card {
+    padding: 26px 18px 22px;
+  }
+
+  .hotel-auth__remember {
+    flex-wrap: wrap;
+  }
+}
+
+/* Shared KPI cards (hotel + platform) */
+.hd-stat {
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 18px 20px;
+  height: 100%;
+}
+
+.hd-stat__label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  margin-bottom: 6px;
+}
+
+.hd-stat__value {
+  font-size: 28px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.1;
+}
+
+.hd-stat__sub {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+
+.hd-stat.is-brand {
+  border-top: 3px solid var(--brand);
+}
+
+html[data-hotel-theme="dark"] .hd-stat {
+  background: #1b1f24;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html[data-hotel-theme="dark"] .hd-stat__label {
+  color: #a7b0ba;
+}
+
+html[data-hotel-theme="dark"] .hd-stat__value {
+  color: #eef1f4;
+}
+
+html[data-hotel-theme="dark"] .hd-stat__sub {
+  color: #8b949e;
 }

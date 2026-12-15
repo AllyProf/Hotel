@@ -1,6 +1,6 @@
 @extends('layouts.print-document')
 
-@section('title', 'Bar purchase list '.$purchaseList->reference_no)
+@section('title', __('Bar purchase list '.$purchaseList->reference_no))
 
 @push('styles')
   <style>
@@ -41,9 +41,9 @@
 
 @section('toolbar')
   <div class="print-doc-toolbar">
-    <button type="button" class="btn btn-print-primary" onclick="window.print()"><i class="fa fa-print"></i> Print</button>
+    <button type="button" class="btn btn-print-primary" onclick="window.print()"><i class="fa fa-print"></i>{{ __('Print') }}</button>
     @if(empty($sharedView))
-      <a href="{{ route('hotel.bar.purchase-lists.show', $purchaseList) }}" class="btn btn-print-light">Back</a>
+      <a href="{{ route('hotel.bar.purchase-lists.show', $purchaseList) }}" class="btn btn-print-light">{{ __('Back') }}</a>
     @endif
   </div>
 @endsection
@@ -58,33 +58,33 @@
       @if($hotel->address)
         <p>{{ $hotel->address }}</p>
       @endif
-      <p style="font-weight:700;color:var(--co-brand);margin-top:10px;">BAR PURCHASE LIST</p>
-      <p style="margin-top:6px;">Reference <strong>{{ $purchaseList->reference_no }}</strong></p>
+      <p style="font-weight:700;color:var(--co-brand);margin-top:10px;">{{ __('BAR PURCHASE LIST') }}</p>
+      <p style="margin-top:6px;">{{ __('Reference') }}<strong>{{ $purchaseList->reference_no }}</strong></p>
     </div>
 
     <dl class="co-print-meta">
-      <dt>Sent</dt>
+      <dt>{{ __('Sent') }}</dt>
       <dd>{{ $purchaseList->sent_at?->format('d/m/Y H:i') ?? '—' }}</dd>
-      <dt>Prepared by</dt>
+      <dt>{{ __('Prepared by') }}</dt>
       <dd>{{ $purchaseList->creator?->name ?? '—' }}</dd>
-      <dt>Status</dt>
+      <dt>{{ __('Status') }}</dt>
       <dd>{{ $purchaseList->status === \App\Models\HotelBarPurchaseList::STATUS_SENT ? 'Sent' : 'Failed' }}</dd>
-      <dt>Recipients</dt>
+      <dt>{{ __('Recipients') }}</dt>
       <dd>{{ implode(', ', $purchaseList->sent_to ?? []) ?: '—' }}</dd>
     </dl>
 
     @if($purchaseList->notes)
-      <p class="mb-3" style="font-size:13px;"><strong>Notes for stores / procurement:</strong> {{ $purchaseList->notes }}</p>
+      <p class="mb-3" style="font-size:13px;"><strong>{{ __('Notes for stores / procurement:') }}</strong> {{ $purchaseList->notes }}</p>
     @endif
 
     <table class="table co-print-table mb-0">
       <thead>
         <tr>
           <th style="width:36px;">#</th>
-          <th>Item</th>
-          <th class="text-right" style="width:80px;">Qty</th>
-          <th style="width:100px;">Unit</th>
-          <th>Line notes</th>
+          <th>{{ __('Item') }}</th>
+          <th class="text-right" style="width:80px;">{{ __('Qty') }}</th>
+          <th style="width:100px;">{{ __('Unit') }}</th>
+          <th>{{ __('Line notes') }}</th>
         </tr>
       </thead>
       <tbody>

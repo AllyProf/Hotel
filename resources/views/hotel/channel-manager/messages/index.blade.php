@@ -1,11 +1,10 @@
 @extends('layouts.app')
 
-@section('title', 'Messages')
+@section('title', __('Messages'))
 
 @push('styles')
   <style>
     .cm-side-panel {
-      border-top: 3px solid #940000;
       padding: 20px;
       background: #fafafa;
       height: 100%;
@@ -43,12 +42,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-envelope-o"></i> OTAs <small class="text-muted">Messages</small></h1>
+      <h1><i class="fa fa-envelope-o"></i> {{ __('OTAs') }} <small class="text-muted">{{ __('Messages') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="#">OTAs</a></li>
-      <li class="breadcrumb-item">Messages</li>
+      <li class="breadcrumb-item"><a href="#">{{ __('OTAs') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Messages') }}</li>
     </ul>
   </div>
 
@@ -57,19 +56,19 @@
       <div class="tile cm-side-panel mb-4">
         <form method="POST" action="{{ route('hotel.channel-manager.messages.sync') }}" id="cmSyncMessagesForm">
           @csrf
-          <button type="submit" class="btn btn-primary btn-block mb-3">Sync Messages</button>
+          <button type="submit" class="btn btn-primary btn-block mb-3">{{ __('Sync Messages') }}</button>
 
           <div class="form-group">
-            <label class="control-label">From Month:</label>
+            <label class="control-label">{{ __('From Month:') }}</label>
             <input class="form-control" type="date" name="start_date" value="{{ $filters['start_date'] }}" required>
           </div>
 
           <div class="form-group">
-            <label class="control-label">To Month:</label>
+            <label class="control-label">{{ __('To Month:') }}</label>
             <input class="form-control" type="date" name="end_date" value="{{ $filters['end_date'] }}" required>
           </div>
 
-          <label class="control-label d-block">Channel:</label>
+          <label class="control-label d-block">{{ __('Channel:') }}</label>
           <div class="cm-channel-list">
             @forelse($channels as $channel)
               <label>
@@ -80,7 +79,7 @@
             @empty
               <p class="text-muted small mb-0">
                 No channels configured.
-                <a href="{{ route('hotel.channel-manager.ota-mapping') }}">Set up OTAs in Mapping Setup</a>
+                <a href="{{ route('hotel.channel-manager.ota-mapping') }}">{{ __('Set up OTAs in Mapping Setup') }}</a>
                 or connect WhatsApp in Settings.
               </p>
             @endforelse
@@ -98,11 +97,11 @@
           <input type="hidden" name="start_date" value="{{ $filters['start_date'] }}">
           <input type="hidden" name="end_date" value="{{ $filters['end_date'] }}">
           <div class="col-md-8">
-            <label class="control-label">Search</label>
-            <input class="form-control" type="search" name="search" value="{{ $filters['search'] }}" placeholder="Guest, booking ID, message...">
+            <label class="control-label">{{ __('Search') }}</label>
+            <input class="form-control" type="search" name="search" value="{{ $filters['search'] }}" placeholder="{{ __('Guest, booking ID, message...') }}">
           </div>
           <div class="col-md-4">
-            <button type="submit" class="btn btn-secondary btn-block">Filter</button>
+            <button type="submit" class="btn btn-secondary btn-block">{{ __('Filter') }}</button>
           </div>
         </form>
 
@@ -110,12 +109,12 @@
           <table class="table table-hover table-bordered cm-msg-table mb-0">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>Channel</th>
-                <th>Booking ID</th>
-                <th>Guest</th>
-                <th>Direction</th>
-                <th>Message</th>
+                <th>{{ __('Date') }}</th>
+                <th>{{ __('Channel') }}</th>
+                <th>{{ __('Booking ID') }}</th>
+                <th>{{ __('Guest') }}</th>
+                <th>{{ __('Direction') }}</th>
+                <th>{{ __('Message') }}</th>
               </tr>
             </thead>
             <tbody>
@@ -139,7 +138,7 @@
                 </tr>
               @empty
                 <tr>
-                  <td colspan="6" class="text-center py-4 font-weight-bold">No messages yet. Use Sync Messages to pull from Channel Manager.</td>
+                  <td colspan="6" class="text-center py-4 font-weight-bold">{{ __('No messages yet. Use Sync Messages to pull from Channel Manager.') }}</td>
                 </tr>
               @endforelse
             </tbody>

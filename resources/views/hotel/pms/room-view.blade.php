@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Rooms View')
+@section('title', __('Rooms View'))
 
 @push('styles')
   <style>
@@ -287,7 +287,7 @@
       color: #222;
       margin: 0;
       padding-bottom: 6px;
-      border-bottom: 3px solid var(--rv-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
       display: inline-block;
     }
 
@@ -443,13 +443,13 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-th-large"></i> Rooms View</h1>
-      <p>Floor view — room status for selected date</p>
+      <h1><i class="fa fa-th-large"></i> {{ __('Rooms View') }}</h1>
+      <p>{{ __('Floor view — room status for selected date') }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">Rooms View</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Rooms View') }}</li>
     </ul>
   </div>
 
@@ -465,7 +465,7 @@
     </div>
 
     <div class="rv-titlebar">
-      <h2>Rooms View</h2>
+      <h2>{{ __('Rooms View') }}</h2>
       @include('hotel.pms.partials.room-view-stats', ['stats' => $grid['stats'], 'statLabels' => $ui['stats']])
     </div>
 
@@ -483,7 +483,7 @@
           <a href="{{ route('hotel.room-view', ['date' => $prevDate->format('Y-m-d')]) }}" class="btn-nav">&lsaquo;</a>
           <form method="GET" action="{{ route('hotel.room-view') }}" class="rv-date-input-wrap mb-0">
             <span class="rv-date-input-icon" aria-hidden="true"><i class="fa fa-calendar"></i></span>
-            <input type="date" class="rv-date-input" name="date" value="{{ $date->format('Y-m-d') }}" onchange="this.form.submit()" aria-label="Select date">
+            <input type="date" class="rv-date-input" name="date" value="{{ $date->format('Y-m-d') }}" onchange="this.form.submit()" aria-label="{{ __('Select date') }}">
           </form>
           <a href="{{ route('hotel.room-view', ['date' => $nextDate->format('Y-m-d')]) }}" class="btn-nav">&rsaquo;</a>
         </div>
@@ -491,7 +491,7 @@
         <form method="POST" action="{{ route('hotel.room-view.sync') }}" class="d-inline mb-0 js-rv-sync-form">
           @csrf
           <input type="hidden" name="date" value="{{ $date->format('Y-m-d') }}">
-          <button type="submit" class="rv-icon-round rv-icon-round--outline js-rv-refresh" title="Refresh">
+          <button type="submit" class="rv-icon-round rv-icon-round--outline js-rv-refresh" title="{{ __('Refresh') }}">
             <i class="fa fa-refresh"></i>
           </button>
         </form>
@@ -542,14 +542,14 @@
                       <form method="POST" action="{{ route('hotel.room-view.mark-clean', $unit['id']) }}" class="rv-room-card__clean mb-0">
                         @csrf
                         <input type="hidden" name="date" value="{{ $date->format('Y-m-d') }}">
-                        <button type="submit" class="btn btn-sm btn-outline-secondary">Mark cleaned</button>
+                        <button type="submit" class="btn btn-sm btn-outline-secondary">{{ __('Mark cleaned') }}</button>
                       </form>
                     @endif
                     @if(($unit['state'] ?? '') === 'cleaned' && is_int($unit['id'] ?? null))
                       <form method="POST" action="{{ route('hotel.room-view.mark-available', $unit['id']) }}" class="rv-room-card__clean mb-0">
                         @csrf
                         <input type="hidden" name="date" value="{{ $date->format('Y-m-d') }}">
-                        <button type="submit" class="btn btn-sm btn-primary">Mark available</button>
+                        <button type="submit" class="btn btn-sm btn-primary">{{ __('Mark available') }}</button>
                       </form>
                     @endif
                   </div>
@@ -560,7 +560,7 @@
         </section>
       @empty
         <div class="text-center text-muted py-5">
-          No room types configured. Add rooms under <a href="{{ route('hotel.rooms.index') }}">Rooms</a>.
+          {{ __('No room types configured. Add rooms under') }} <a href="{{ route('hotel.rooms.index') }}">{{ __('Rooms') }}</a>.
         </div>
       @endforelse
     </div>

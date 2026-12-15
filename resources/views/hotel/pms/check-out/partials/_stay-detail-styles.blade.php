@@ -6,7 +6,7 @@
     justify-content: space-between;
     gap: 12px;
     padding: 18px 20px;
-    border-bottom: 3px solid var(--co-brand);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     margin-bottom: 0;
   }
 

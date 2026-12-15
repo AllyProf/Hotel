@@ -30,7 +30,7 @@
     align-items: flex-end;
     gap: 14px;
     padding: 16px 20px;
-    border-bottom: 3px solid var(--ex-brand);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
   }
 
   .ex-field label {

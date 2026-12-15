@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Group Bookings')
+@section('title', __('Group Bookings'))
 
 @push('styles')
   <style>
@@ -220,8 +220,8 @@
   @endphp
 
   <div class="gb-page-head">
-    <h3>Group Bookings</h3>
-    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">Back</a>
+    <h3>{{ __('Group Bookings') }}</h3>
+    <a href="{{ route('hotel.reservations.index') }}" class="btn btn-primary btn-sm">{{ __('Back') }}</a>
   </div>
 
   <div class="tile">
@@ -257,7 +257,7 @@
           <div class="col-md-2">
             <label class="animated-checkbox d-block mb-2">
               <input type="checkbox" name="tax_inclusive" value="1" {{ old('tax_inclusive', true) ? 'checked' : '' }}>
-              <span class="label-text">Tax Inclusive</span>
+              <span class="label-text">{{ __('Tax Inclusive') }}</span>
             </label>
           </div>
         </div>
@@ -282,7 +282,7 @@
             @endforeach
           </div>
           <div class="text-right mt-2">
-            <button type="button" class="gb-add-row js-gb-add-row" title="Add room type">+</button>
+            <button type="button" class="gb-add-row js-gb-add-row" title="{{ __('Add room type') }}">+</button>
           </div>
         </div>
 
@@ -300,7 +300,7 @@
         <div class="row">
           <div class="col-md-3">
             <div class="form-group">
-              <label class="control-label">Payment Mode</label>
+              <label class="control-label">{{ __('Payment Mode') }}</label>
               <select class="form-control js-gb-payment-mode @error('payment_mode') is-invalid @enderror" name="payment_mode">
                 @foreach($options['payment_modes'] as $mode)
                   <option value="{{ $mode }}" {{ old('payment_mode', $options['default_payment_mode'] ?? '') === $mode ? 'selected' : '' }}>{{ $mode }}</option>
@@ -311,31 +311,31 @@
           </div>
           <div class="col-md-3 js-gb-payment-provider-wrap d-none">
             <div class="form-group">
-              <label class="control-label js-gb-payment-provider-label">Provider</label>
+              <label class="control-label js-gb-payment-provider-label">{{ __('Provider') }}</label>
               <select class="form-control js-gb-payment-provider @error('payment_provider') is-invalid @enderror" name="payment_provider"
                 data-selected="{{ old('payment_provider') }}">
-                <option value="">Select provider</option>
+                <option value="">{{ __('Select provider') }}</option>
               </select>
               @error('payment_provider')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
           </div>
           <div class="col-md-3">
             <div class="form-group">
-              <label class="control-label">Amount Paid</label>
+              <label class="control-label">{{ __('Amount Paid') }}</label>
               <input type="number" step="0.01" min="0" class="form-control js-gb-advance-amount" name="advance_amount"
                 value="{{ old('advance_amount', 0) }}">
             </div>
           </div>
           <div class="col-md-3 js-gb-bill-to-wrap">
             <div class="form-group">
-              <label class="control-label js-gb-bill-to-label">Bill To</label>
+              <label class="control-label js-gb-bill-to-label">{{ __('Bill To') }}</label>
               <div class="input-group">
                 <input type="text" class="form-control js-res-bill-to @error('bill_to') is-invalid @enderror" name="bill_to"
                   value="{{ old('bill_to') }}" readonly>
                 <input type="hidden" name="bill_to_company_id" class="js-res-bill-to-company-id" value="{{ old('bill_to_company_id') }}">
                 <input type="hidden" class="js-gb-bill-to-company-email" value="">
                 <div class="input-group-append">
-                  <button type="button" class="btn btn-outline-secondary js-res-bill-to-search" title="Select company">
+                  <button type="button" class="btn btn-outline-secondary js-res-bill-to-search" title="{{ __('Select company') }}">
                     <i class="fa fa-search"></i>
                   </button>
                 </div>
@@ -345,7 +345,7 @@
               <label class="animated-checkbox mt-2 mb-0 js-gb-send-invoice-wrap d-none">
                 <input type="checkbox" name="send_invoice_to_company" value="1" class="js-gb-send-invoice"
                   {{ old('send_invoice_to_company') ? 'checked' : '' }}>
-                <span class="label-text">Send invoice to company email</span>
+                <span class="label-text">{{ __('Send invoice to company email') }}</span>
               </label>
               <small class="text-muted d-none js-gb-send-invoice-hint"></small>
             </div>
@@ -358,9 +358,9 @@
               <label class="control-label">Guest Name <span class="text-danger">*</span></label>
               <div class="input-group">
                 <input type="text" class="form-control js-gb-guest-name @error('guest_name') is-invalid @enderror" name="guest_name"
-                  value="{{ old('guest_name') }}" placeholder="Group lead / main guest" required>
+                  value="{{ old('guest_name') }}" placeholder="{{ __('Group lead / main guest') }}" required>
                 <div class="input-group-append">
-                  <button type="button" class="btn btn-outline-secondary js-gb-guest-search" title="Search guest">
+                  <button type="button" class="btn btn-outline-secondary js-gb-guest-search" title="{{ __('Search guest') }}">
                     <i class="fa fa-search"></i>
                   </button>
                 </div>
@@ -370,17 +370,17 @@
           </div>
           <div class="col-md-3">
             <div class="form-group">
-              <label class="control-label">Booked By</label>
+              <label class="control-label">{{ __('Booked By') }}</label>
               <input type="text" class="form-control @error('booked_by') is-invalid @enderror" name="booked_by"
-                value="{{ $defaultBookedBy }}" placeholder="Staff or agent name">
+                value="{{ $defaultBookedBy }}" placeholder="{{ __('Staff or agent name') }}">
               @error('booked_by')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
             </div>
           </div>
           <div class="col-md-5">
             <div class="form-group gb-email-wrap">
-              <label class="control-label">Email</label>
+              <label class="control-label">{{ __('Email') }}</label>
               <input type="email" class="form-control js-gb-guest-email" name="guest_email" value="{{ old('guest_email') }}"
-                placeholder="Enter email" autocomplete="off">
+                placeholder="{{ __('Enter email') }}" autocomplete="off">
               <div class="gb-email-suggest js-gb-email-suggest" role="listbox"></div>
             </div>
           </div>
@@ -389,29 +389,29 @@
         <div class="row">
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Phone</label>
+              <label class="control-label">{{ __('Phone') }}</label>
               <div class="gb-phone-group">
-                <select class="js-gb-phone-code" id="gb_guest_phone_code" aria-label="Phone country code"></select>
+                <select class="js-gb-phone-code" id="gb_guest_phone_code" aria-label="{{ __('Phone country code') }}"></select>
                 <input type="hidden" name="guest_phone_country_code" id="gb_guest_phone_country_code" value="{{ $phoneCountryCode }}">
                 <input type="text" class="form-control js-gb-guest-phone @error('guest_phone') is-invalid @enderror" name="guest_phone"
-                  value="{{ $guestPhone }}" placeholder="Phone number">
+                  value="{{ $guestPhone }}" placeholder="{{ __('Phone number') }}">
               </div>
               @error('guest_phone')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
             </div>
           </div>
           <div class="col-md-4">
             <div class="form-group gb-select2-host">
-              <label class="control-label">City</label>
+              <label class="control-label">{{ __('City') }}</label>
               <select class="form-control" id="gb_guest_city" name="guest_city">
-                <option value="">Select city</option>
+                <option value="">{{ __('Select city') }}</option>
               </select>
             </div>
           </div>
           <div class="col-md-4">
             <div class="form-group gb-select2-host">
-              <label class="control-label">Country</label>
+              <label class="control-label">{{ __('Country') }}</label>
               <select class="form-control" id="gb_guest_country_code" name="guest_country_code">
-                <option value="">Select country</option>
+                <option value="">{{ __('Select country') }}</option>
               </select>
               <input type="hidden" name="guest_country" id="gb_guest_country_name" value="{{ old('guest_country', $options['default_country'] ?? '') }}">
             </div>
@@ -421,14 +421,14 @@
         <div class="row">
           <div class="col-md-6">
             <div class="form-group">
-              <label class="control-label">Special Request</label>
+              <label class="control-label">{{ __('Special Request') }}</label>
               <input type="text" class="form-control" name="special_request" value="{{ old('special_request') }}"
-                placeholder="Ex : Need Extra Pillow.">
+                placeholder="{{ __('Ex : Need Extra Pillow.') }}">
             </div>
           </div>
           <div class="col-md-3">
             <div class="form-group">
-              <label class="control-label">Segment</label>
+              <label class="control-label">{{ __('Segment') }}</label>
               <select class="form-control" name="segment">
                 @foreach($options['segments'] as $segment)
                   <option value="{{ $segment }}" {{ old('segment', $options['default_segment'] ?? '') === $segment ? 'selected' : '' }}>{{ $segment }}</option>
@@ -438,11 +438,11 @@
           </div>
           <div class="col-md-4">
             <div class="form-group">
-              <label class="control-label">Discount Value</label>
+              <label class="control-label">{{ __('Discount Value') }}</label>
               <div class="gb-discount-wrap">
                 <select class="form-control js-gb-discount-type" name="discount_type">
-                  <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>By %</option>
-                  <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>By amount</option>
+                  <option value="percent" {{ $discountType === 'percent' ? 'selected' : '' }}>{{ __('By %') }}</option>
+                  <option value="amount" {{ $discountType === 'amount' ? 'selected' : '' }}>{{ __('By amount') }}</option>
                 </select>
                 <div class="input-group">
                   <input type="number" step="0.01" min="0" @if($discountType === 'percent') max="100" @endif
@@ -451,7 +451,7 @@
                     <span class="input-group-text js-gb-discount-suffix">{{ $discountType === 'amount' ? ($options['currency'] ?? 'USD') : '%' }}</span>
                   </div>
                 </div>
-                <button type="button" class="btn btn-outline-secondary btn-sm js-gb-discount-undo">Undo</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm js-gb-discount-undo">{{ __('Undo') }}</button>
               </div>
             </div>
           </div>
@@ -460,8 +460,8 @@
         <div class="row">
           <div class="col-md-12">
             <div class="form-group">
-              <label class="control-label">Comments</label>
-              <input type="text" class="form-control" name="advance_comments" value="{{ old('advance_comments') }}" placeholder="Payment or booking notes">
+              <label class="control-label">{{ __('Comments') }}</label>
+              <input type="text" class="form-control" name="advance_comments" value="{{ old('advance_comments') }}" placeholder="{{ __('Payment or booking notes') }}">
             </div>
           </div>
         </div>
@@ -470,7 +470,7 @@
           <button type="submit" class="btn btn-primary btn-lg js-gb-submit">
             <i class="fa fa-check-circle"></i> Create Group Booking
           </button>
-          <a href="{{ route('hotel.reservations.index') }}" class="btn btn-secondary">Cancel</a>
+          <a href="{{ route('hotel.reservations.index') }}" class="btn btn-secondary">{{ __('Cancel') }}</a>
         </div>
       </form>
     </div>

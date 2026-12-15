@@ -2,28 +2,28 @@
   <input type="hidden" name="tab" value="taxes">
   <input type="hidden" name="tax_generated" value="1">
   <div>
-    <label>From Date:</label>
+    <label>{{ __('From Date:') }}</label>
     <input class="form-control" type="date" name="from_date" value="{{ $filters['from_date'] }}" required>
   </div>
   <div>
-    <label>To Date:</label>
+    <label>{{ __('To Date:') }}</label>
     <input class="form-control" type="date" name="to_date" value="{{ $filters['to_date'] }}" required>
   </div>
   <div>
-    <label>Type:</label>
+    <label>{{ __('Type:') }}</label>
     <select class="form-control" name="tax_type">
       @foreach($ui['taxes']['types'] ?? [] as $value => $label)
-        <option value="{{ $value }}" {{ $filters['tax_type'] === $value ? 'selected' : '' }}>{{ $label }}</option>
+        <option value="{{ $value }}" {{ $filters['tax_type'] === $value ? 'selected' : '' }}>{{ __($label) }}</option>
       @endforeach
     </select>
   </div>
   <div>
     <label>&nbsp;</label>
-    <button type="submit" class="btn btn-ac btn-block">Generate</button>
+    <button type="submit" class="btn btn-ac btn-block">{{ __('Generate') }}</button>
   </div>
   <div class="ml-auto">
     <label>&nbsp;</label>
-    <button type="button" class="btn btn-ac btn-block js-ac-gstr1">GSTR1</button>
+    <button type="button" class="btn btn-ac btn-block js-ac-gstr1">{{ __('GSTR1') }}</button>
   </div>
 </form>
 
@@ -33,8 +33,8 @@
       <table class="table table-bordered ac-table mb-0">
         <thead>
           <tr>
-            <th>Tax</th>
-            <th class="text-right">Total</th>
+            <th>{{ __('Tax') }}</th>
+            <th class="text-right">{{ __('Total') }}</th>
           </tr>
         </thead>
         <tbody>
@@ -45,7 +45,7 @@
             </tr>
           @empty
             <tr>
-              <td colspan="2" class="ac-empty">No data found</td>
+              <td colspan="2" class="ac-empty">{{ __('No data found') }}</td>
             </tr>
           @endforelse
         </tbody>

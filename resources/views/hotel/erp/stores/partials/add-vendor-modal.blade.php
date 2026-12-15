@@ -15,31 +15,31 @@
         <input type="hidden" name="stores_vendor_edit_id" id="storesVendorEditId" value="{{ old('stores_vendor_edit_id') }}">
         <div class="modal-header stores-modal-header">
           <h5 class="modal-title" id="storesVendorModalTitle">{{ $ui['add_vendor'] ?? 'Add Vendor' }}</h5>
-          <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span>&times;</span></button>
+          <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span>&times;</span></button>
         </div>
         <div class="modal-body pt-0">
           <div class="stores-modal-divider"></div>
           <div class="row">
             <div class="col-md-6">
               <div class="form-group">
-                <label class="control-label">Vendor Name</label>
+                <label class="control-label">{{ __('Vendor Name') }}</label>
                 <input type="text" class="form-control @error('name') is-invalid @enderror" name="name"
                   value="{{ old('name') }}" required maxlength="160">
                 @error('name')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group">
-                <label class="control-label">TIN Number</label>
+                <label class="control-label">{{ __('TIN Number') }}</label>
                 <input type="text" class="form-control @error('gst_num') is-invalid @enderror" name="gst_num"
-                  value="{{ old('gst_num') }}" maxlength="80" placeholder="Tax identification number">
+                  value="{{ old('gst_num') }}" maxlength="80" placeholder="{{ __('Tax identification number') }}">
                 @error('gst_num')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group">
-                <label class="control-label">Address</label>
+                <label class="control-label">{{ __('Address') }}</label>
                 <textarea class="form-control @error('address') is-invalid @enderror" name="address" rows="3" maxlength="500">{{ old('address') }}</textarea>
                 @error('address')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group stores-vendor-email-wrap">
-                <label class="control-label">Email</label>
+                <label class="control-label">{{ __('Email') }}</label>
                 <input type="email" class="form-control @error('email') is-invalid @enderror" name="email" id="storesVendorEmail"
                   value="{{ old('email') }}" maxlength="160" autocomplete="off" spellcheck="false"
                   aria-autocomplete="list" aria-controls="storesVendorEmailSuggestions" aria-expanded="false">
@@ -47,7 +47,7 @@
                 @error('email')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group mb-0">
-                <label class="control-label">Account Number</label>
+                <label class="control-label">{{ __('Account Number') }}</label>
                 <input type="text" class="form-control @error('account_no') is-invalid @enderror" name="account_no"
                   value="{{ old('account_no') }}" maxlength="64" inputmode="numeric">
                 @error('account_no')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
@@ -55,28 +55,28 @@
             </div>
             <div class="col-md-6">
               <div class="form-group">
-                <label class="control-label">Contact Person</label>
+                <label class="control-label">{{ __('Contact Person') }}</label>
                 <input type="text" class="form-control @error('contact_person') is-invalid @enderror" name="contact_person"
                   value="{{ old('contact_person') }}" maxlength="120">
                 @error('contact_person')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group">
-                <label class="control-label">Phone</label>
+                <label class="control-label">{{ __('Phone') }}</label>
                 <div class="stores-vendor-phone-group">
-                  <select id="storesVendorPhoneCode" class="form-control stores-vendor-phone-code" aria-label="Country calling code">
+                  <select id="storesVendorPhoneCode" class="form-control stores-vendor-phone-code" aria-label="{{ __('Country calling code') }}">
                     @foreach($vendorPhoneOptions as $opt)
                       <option value="{{ $opt['code'] }}" @selected($vendorPhoneCode === $opt['code'])>{{ $opt['flag'] }} {{ $opt['code'] }}</option>
                     @endforeach
                   </select>
                   <input type="hidden" name="phone_country_code" id="storesVendorPhoneCountryCode" value="{{ $vendorPhoneCode }}">
                   <input type="text" class="form-control @error('phone') is-invalid @enderror" name="phone" id="storesVendorPhone"
-                    value="{{ old('phone') }}" inputmode="tel" maxlength="40" placeholder="Local number">
+                    value="{{ old('phone') }}" inputmode="tel" maxlength="40" placeholder="{{ __('Local number') }}">
                 </div>
                 @error('phone')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
                 @error('phone_country_code')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group">
-                <label class="control-label">Region</label>
+                <label class="control-label">{{ __('Region') }}</label>
                 <select class="form-control @error('state') is-invalid @enderror" name="state">
                   <option value="">— Select region —</option>
                   @foreach($tanzaniaRegions as $region)
@@ -86,7 +86,7 @@
                 @error('state')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror
               </div>
               <div class="form-group mb-0">
-                <label class="control-label">Bank Name</label>
+                <label class="control-label">{{ __('Bank Name') }}</label>
                 <input type="text" class="form-control @error('bank_name') is-invalid @enderror" name="bank_name"
                   value="{{ old('bank_name') }}" maxlength="160">
                 @error('bank_name')<span class="invalid-feedback d-block">{{ $message }}</span>@enderror

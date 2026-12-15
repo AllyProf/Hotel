@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Hotel;
 
+use App\Http\Controllers\Concerns\AuthorizesHotelOwned;
 use App\Http\Controllers\Controller;
 use App\Models\HotelPosOrder;
 use App\Services\Pos\PosOrderService;
@@ -14,6 +15,8 @@ use InvalidArgumentException;
 
 class PosController extends Controller
 {
+    use AuthorizesHotelOwned;
+
     public function __construct(
         private PosOrderService $pos,
     ) {}
@@ -165,8 +168,8 @@ class PosController extends Controller
 
     public function update(Request $request, HotelPosOrder $order): RedirectResponse
     {
-        $hotel = auth()->user()->hotel()->firstOrFail();
-        abort_unless((int) $order->hotel_id === (int) $hotel->id, 404);
+        $hotel = $this->currentHotel();
+        $this->assertOwns($order, $hotel);
 
         $service = $this->pos->resolveServiceForPos(
             $hotel,
@@ -219,8 +222,8 @@ class PosController extends Controller
 
     public function show(HotelPosOrder $order): View
     {
-        $hotel = auth()->user()->hotel()->firstOrFail();
-        abort_unless((int) $order->hotel_id === (int) $hotel->id, 404);
+        $hotel = $this->currentHotel();
+        $this->assertOwns($order, $hotel);
 
         $order->load(['lines', 'service', 'hotel', 'reservation.roomUnit', 'company', 'creator', 'waiter.department']);
 
@@ -233,7 +236,8 @@ class PosController extends Controller
 
     public function bill(HotelPosOrder $order): RedirectResponse
     {
-        $hotel = auth()->user()->hotel()->firstOrFail();
+        $hotel = $this->currentHotel();
+        $this->assertOwns($order, $hotel);
 
         try {
             $order = $this->pos->billOrder($hotel, $order, auth()->user());
@@ -246,7 +250,8 @@ class PosController extends Controller
 
     public function pay(Request $request, HotelPosOrder $order): RedirectResponse
     {
-        $hotel = auth()->user()->hotel()->firstOrFail();
+        $hotel = $this->currentHotel();
+        $this->assertOwns($order, $hotel);
 
         $validated = $request->validate([
             'payment_type' => ['required', 'string', 'max:40'],
@@ -282,7 +287,8 @@ class PosController extends Controller
 
     public function destroy(HotelPosOrder $order): RedirectResponse
     {
-        $hotel = auth()->user()->hotel()->firstOrFail();
+        $hotel = $this->currentHotel();
+        $this->assertOwns($order, $hotel);
 
         try {
             $this->pos->cancelOpenOrder($hotel, $order);

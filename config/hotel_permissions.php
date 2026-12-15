@@ -1,11 +1,18 @@
 <?php
 
+/**
+ * Hotel staff role permissions.
+ * Sidebar items and route groups reference these keys.
+ * Hotel admins / platform owners bypass checks (full access).
+ */
 return [
     'groups' => [
         'General' => [
             'dashboard.view' => 'View dashboard',
             'settings.view' => 'View hotel settings',
-            'settings.manage' => 'Manage hotel settings',
+            'settings.manage' => 'Manage hotel settings & rooms',
+            'invoices.view' => 'View My Hotel SaaS invoices',
+            'audit.view' => 'View system audit & operational logs (read-only)',
         ],
         'Branches' => [
             'branches.view' => 'View branches',
@@ -16,19 +23,79 @@ return [
             'channel_manager.manage' => 'Update rooms, rates & mapping',
         ],
         'PMS' => [
-            'pms.view' => 'View reservations & guests',
-            'pms.manage' => 'Manage reservations & guests',
+            'pms.view' => 'View reservations, stay view & guests',
+            'pms.manage' => 'Full PMS operations (legacy umbrella — includes all PMS action keys below)',
+            'pms.reservations' => 'Create & edit reservations / guests / companies',
+            'pms.checkin' => 'Assign rooms & check guests in',
+            'pms.checkout' => 'Process check-out',
+            'pms.payments' => 'Collect guest folio / checkout payments',
+            'pms.folio' => 'Post & adjust guest folio charges',
+            'pms.night_audit' => 'Run night audit, mark no-shows, close business day',
+            'pms.cashier_shift' => 'Open & close cashier / drawer shifts',
+            'pms.city_ledger' => 'View city ledger & record company AR payments',
+            'pms.guest_services' => 'Log & manage guest service requests',
+            'expenses.view' => 'View expenses',
+            'expenses.manage' => 'Manage expenses',
+            'expenses.approve' => 'Approve expenses without workflow',
+            'pms.discounts.approve' => 'Apply discounts without approval audit',
+            'ops.tasks.view' => 'View ops task inbox',
+            'ops.tasks.manage' => 'Create and complete ops tasks',
+            'ops.approvals.view' => 'View approvals inbox',
+            'ops.approvals.manage' => 'Approve or reject workflow items',
+            'pos.kitchen' => 'Kitchen display system',
+            'crm.view' => 'View CRM leads',
+            'crm.manage' => 'Manage CRM leads',
+            'linen.manage' => 'Linen plant batches',
+            'it.tickets.view' => 'View IT tickets',
+            'it.tickets.manage' => 'Manage and resolve IT tickets',
+            'reports.view' => 'View PMS reports',
         ],
         'Staff & Roles' => [
             'staff.view' => 'View staff list',
             'staff.manage' => 'Create & manage staff',
+            'staff.gdpr' => 'Export or erase staff personal data',
+            'access.security.manage' => 'Manage access security, sessions & lockouts',
             'roles.manage' => 'Manage roles & permissions',
+            'hr.view' => 'View HR module',
+            'hr.manage' => 'Manage HR attendance & payroll',
+            'hr.leave.apply' => 'Apply for leave',
+            'hr.leave.approve' => 'Approve or reject leave requests',
+            'departments.view' => 'View departmental hubs (org overlay)',
+        ],
+        'Physical Security' => [
+            'security.view' => 'View security dashboard',
+            'security.personnel.manage' => 'Enroll and assign security personnel',
+            'security.devices.view' => 'View security devices',
+            'security.devices.manage' => 'Register and manage security devices',
+            'security.shifts.view' => 'View security shifts',
+            'security.shifts.manage' => 'Schedule shifts and record attendance',
+            'security.patrol' => 'Run assigned patrols and scan checkpoints',
+            'security.patrols.manage' => 'Create checkpoints and schedule patrols',
+            'security.incidents.view' => 'View security incidents',
+            'security.incidents.report' => 'Report security incidents',
+            'security.incidents.manage' => 'Investigate and close security incidents',
+            'security.visitors.view' => 'View visitor security register',
+            'security.visitors.manage' => 'Check visitors in and out',
+            'security.access.view' => 'View access-control events',
+            'security.access.manage' => 'Manage access credentials and access events',
+            'security.alerts.view' => 'View emergency alerts',
+            'security.alerts.manage' => 'Acknowledge and resolve emergency alerts',
+            'security.reports.view' => 'View security performance reports',
+            'security.lost_found.manage' => 'Manage security lost-and-found records',
         ],
         'Booking Engine' => [
             'booking_engine.view' => 'View booking engine settings',
             'booking_engine.manage' => 'Manage direct booking',
         ],
-        'Maintenance & HK' => [
+        'ERP — POS & Bar' => [
+            'pos.view' => 'View POS',
+            'pos.manage' => 'Manage POS orders',
+            'bar.view' => 'View bar',
+            'bar.manage' => 'Manage bar catalog & sales',
+        ],
+        'ERP — HK & Reception' => [
+            'hk.view' => 'View maintenance & housekeeping',
+            'hk.manage' => 'Manage HK / maintenance jobs',
             'hk.store_request.create' => 'Request items from store',
             'hk.store_request.edit' => 'Edit store requests',
             'hk.store_request.delete' => 'Delete store requests',
@@ -36,6 +103,11 @@ return [
             'hk.dept_stock.view' => 'View department stock',
             'hk.consumption.view' => 'View consumption history',
             'hk.consumption.create' => 'Record consumption',
+            'hk.inspect' => 'Inspect cleaned rooms (approve / reject)',
+            'hk.assets.manage' => 'Register and update HK assets',
+            'hk.pm.manage' => 'Preventive maintenance schedules',
+            'reception.view' => 'View reception procurement',
+            'reception.manage' => 'Manage reception procurement',
         ],
         'Department stores' => [
             'dept_stores.access_all_departments' => 'View all departments (not only assigned)',
@@ -49,6 +121,7 @@ return [
         ],
         'Stores' => [
             'stores.view' => 'View stores & purchase orders',
+            'stores.manage' => 'Manage store catalog',
             'stores.po.create' => 'Create purchase orders',
             'stores.po.approve' => 'Approve purchase orders',
             'stores.po.invoice' => 'Invoice purchase orders',
@@ -60,6 +133,11 @@ return [
             'stores.indent.delete' => 'Delete indents',
             'stores.indent.receive' => 'Receive indents into department stock',
             'stores.consumption.create' => 'Record consumption',
+        ],
+        'Accounts & Analytics' => [
+            'accounts.view' => 'View accounts',
+            'accounts.manage' => 'Manage accounts',
+            'analytics.view' => 'View analytics & RMS reports',
         ],
     ],
 ];

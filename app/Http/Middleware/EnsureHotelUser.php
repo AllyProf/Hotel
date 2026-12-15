@@ -13,11 +13,11 @@ class EnsureHotelUser
         $user = $request->user();
 
         if (! $user || $user->isPlatformOwner()) {
-            abort(403, 'Hotel access only.');
+            abort(403, __('Hotel access only.'));
         }
 
         if (! $user->hotel_id) {
-            abort(403, 'No hotel assigned to this account.');
+            abort(403, __('No hotel assigned to this account.'));
         }
 
         return $next($request);

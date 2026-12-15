@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Accounts')
+@section('title', __($ui['title'] ?? 'Accounts'))
 
 @push('styles')
   <style>
@@ -126,19 +126,19 @@
 
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-calculator"></i> ERP <small class="text-muted">{{ $ui['title'] ?? 'Accounts' }}</small></h1>
+      <h1><i class="fa fa-calculator"></i>{{ __('ERP') }}<small class="text-muted">{{ __($ui['title'] ?? 'Accounts') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Accounts' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __($ui['title'] ?? 'Accounts') }}</li>
     </ul>
   </div>
 
   <div class="row">
     <div class="col-md-12">
       <div class="tile ac-page">
-        <h3 class="ac-title">{{ $ui['title'] ?? 'Accounts' }}</h3>
+        <h3 class="ac-title">{{ __($ui['title'] ?? 'Accounts') }}</h3>
 
         @if(session('success'))
           <div class="alert alert-success mx-3 mt-3 mb-0">{{ session('success') }}</div>
@@ -151,7 +151,7 @@
           @foreach($ui['tabs'] ?? [] as $key => $label)
             <a href="{{ route('hotel.accounts.index', array_merge(request()->except('page'), ['tab' => $key])) }}"
               class="ac-tab {{ $filters['tab'] === $key ? 'is-active' : '' }}">
-              {{ $label }}
+              {{ __($label) }}
               @if($key === 'bar_budgets' && (int) ($accountsTabBadges['bar_budgets'] ?? 0) > 0)
                 <span class="badge badge-warning ml-1">{{ $accountsTabBadges['bar_budgets'] }}</span>
               @endif

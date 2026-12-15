@@ -35,7 +35,7 @@
             <input type="search" name="search" id="storesFilterSearch" class="form-control"
               placeholder="{{ $ui['search_placeholder'] ?? 'Search Item…' }}" value="{{ $filters['search'] }}">
             <div class="input-group-append">
-              <button type="submit" class="btn btn-light border" aria-label="Search"><i class="fa fa-search"></i></button>
+              <button type="submit" class="btn btn-light border" aria-label="{{ __('Search') }}"><i class="fa fa-search"></i></button>
             </div>
           </div>
         </div>
@@ -53,18 +53,18 @@
   <table class="table table-bordered table-hover stores-master-table mb-0">
     <thead>
       <tr>
-        <th>Name</th>
+        <th>{{ __('Name') }}</th>
         <th>{{ $ui['department_store_label'] ?? 'Department' }}</th>
         <th>{{ $ui['item_service_category'] ?? 'Category' }}</th>
         <th class="text-right">{{ $ui['item_price'] ?? 'Buying price' }}</th>
-        <th>Usage</th>
-        <th>Tax group</th>
-        <th>Tax Inclusive</th>
-        <th>Inventoried</th>
-        <th>Capital Item</th>
-        <th class="text-right">Stock</th>
-        <th>Unit &amp; packaging</th>
-        <th class="text-right">Value</th>
+        <th>{{ __('Usage') }}</th>
+        <th>{{ __('Tax group') }}</th>
+        <th>{{ __('Tax Inclusive') }}</th>
+        <th>{{ __('Inventoried') }}</th>
+        <th>{{ __('Capital Item') }}</th>
+        <th class="text-right">{{ __('Stock') }}</th>
+        <th>{{ __('Unit &amp; packaging') }}</th>
+        <th class="text-right">{{ __('Value') }}</th>
         <th style="width:72px"></th>
       </tr>
     </thead>
@@ -106,7 +106,7 @@
           </td>
           <td class="text-right">{{ $storeItemService->formatMoney($item->lineValue(), $hotel) }}</td>
           <td class="text-nowrap">
-            <button type="button" class="stores-icon-btn text-primary js-stores-edit-item" title="Edit"
+            <button type="button" class="stores-icon-btn text-primary js-stores-edit-item" title="{{ __('Edit') }}"
               data-id="{{ $item->id }}"
               data-name="{{ e($item->name) }}"
               data-category-id="{{ $item->hotel_store_category_id }}"
@@ -127,7 +127,7 @@
             <form method="POST" action="{{ route('hotel.stores.items.destroy', $item) }}" class="d-inline js-swal-delete">
               @csrf
               @method('DELETE')
-              <button type="submit" class="stores-icon-btn text-danger" title="Delete"><i class="fa fa-trash"></i></button>
+              <button type="submit" class="stores-icon-btn text-danger" title="{{ __('Delete') }}"><i class="fa fa-trash"></i></button>
             </form>
           </td>
         </tr>
@@ -221,14 +221,14 @@
     if (mode === 'unlinked') {
       $sel.prop('required', false).html('<option value="">—</option>');
       $req.hide();
-      $hint.text('This department has no PMS service — category is not used.').show();
+      $hint.text(@json(__('This department has no PMS service — category is not used.'))).show();
       return;
     }
 
     $req.show();
     if (!categories || !categories.length) {
       $sel.prop('required', false).html('<option value="">No categories on service yet</option>');
-      $hint.text('Add categories under PMS → Services for this department’s service.').show();
+      $hint.text(@json(__('Add categories under PMS → Services for this department’s service.'))).show();
       return;
     }
 
@@ -543,7 +543,7 @@
   function resetItemModal() {
     $('#storesItemForm').attr('action', '{{ route('hotel.stores.items.store') }}');
     $('#storesItemMethod').val('');
-    $('#storesItemModalTitle').text('Add Item');
+    $('#storesItemModalTitle').text(@json(__('Add Item')));
     $('#storesItemForm')[0].reset();
     $('#storesItemUsage').val('internal');
     $('#storesItemTaxInclusive').val('1');
@@ -603,7 +603,7 @@
   function fillItemModalFromEditButton($btn) {
     $('#storesItemForm').attr('action', '{{ url('/hotel/stores/items') }}/' + $btn.attr('data-id'));
     $('#storesItemMethod').val('PUT');
-    $('#storesItemModalTitle').text('Edit Item');
+    $('#storesItemModalTitle').text(@json(__('Edit Item')));
     $('#storesItemName').val($btn.attr('data-name') || '');
     var categoryId = $btn.attr('data-category-id') || '';
     var pmsCategoryId = $btn.attr('data-pms-category-id') || '';

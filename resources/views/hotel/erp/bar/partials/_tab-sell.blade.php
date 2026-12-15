@@ -109,9 +109,7 @@
 
 <div class="px-3">
   @if(empty($catalog))
-    <p class="text-muted mb-0">
-      No items ready to sell. Register bar items with sell prices, receive stock to the bar, then return here.
-      <a href="{{ route('hotel.bar.index', ['tab' => 'stock']) }}">View stock</a>
+    <p class="text-muted mb-0">{{ __('No items ready to sell. Register bar items with sell prices, receive stock to the bar, then return here.') }}<a href="{{ route('hotel.bar.index', ['tab' => 'stock']) }}">View stock</a>
     </p>
   @else
     <form method="POST" action="{{ route('hotel.bar.sales.store') }}" id="barSaleForm" class="mb-4" @if($sellCatalogLayout === 'browse') data-no-loader @endif>
@@ -123,10 +121,10 @@
       <div class="row mb-3">
         <div class="col-md-4">
           <div class="form-group mb-md-0">
-            <label class="control-label">Guest</label>
+            <label class="control-label">{{ __('Guest') }}</label>
             <select class="form-control js-ld-reservation" name="cm_reservation_id">
               @if($allowWalkIn)
-                <option value="">Walk-in / external</option>
+                <option value="">{{ __('Walk-in / external') }}</option>
               @else
                 <option value="">Select in-house guest…</option>
               @endif
@@ -141,7 +139,7 @@
         </div>
         <div class="col-md-2">
           <div class="form-group mb-md-0">
-            <label class="control-label">Room</label>
+            <label class="control-label">{{ __('Room') }}</label>
             <input type="text" class="form-control js-bar-room" name="room_no" maxlength="40" value="{{ old('room_no') }}">
           </div>
         </div>
@@ -156,28 +154,26 @@
       <div class="row">
         <div class="col-lg-5 mb-3">
           <div class="d-flex align-items-center justify-content-between mb-2 flex-wrap">
-            <h5 class="mb-0">Menu</h5>
+            <h5 class="mb-0">{{ __('Menu') }}</h5>
             @if($sellCatalogLayout === 'browse')
-              <div class="btn-group btn-group-sm bar-sell-view-toggle" role="group" aria-label="Catalog view">
+              <div class="btn-group btn-group-sm bar-sell-view-toggle" role="group" aria-label="{{ __('Catalog view') }}">
                 <a href="{{ $salesCreateUrl }}?view=list" class="btn btn-light border {{ $catalogView === 'list' ? 'is-active' : '' }}">
-                  <i class="fa fa-list"></i> List
-                </a>
+                  <i class="fa fa-list"></i>{{ __('List') }}</a>
                 <a href="{{ $salesCreateUrl }}?view=grid" class="btn btn-light border {{ $catalogView === 'grid' ? 'is-active' : '' }}">
-                  <i class="fa fa-th"></i> Grid
-                </a>
+                  <i class="fa fa-th"></i>{{ __('Grid') }}</a>
               </div>
             @endif
           </div>
 
           @if($sellCatalogLayout === 'browse')
-            <input type="search" class="form-control mb-2 js-bar-browse-filter" placeholder="Filter items…" autocomplete="off">
+            <input type="search" class="form-control mb-2 js-bar-browse-filter" placeholder="{{ __('Filter items…') }}" autocomplete="off">
             <div class="bar-sell-catalog-list {{ $catalogView === 'grid' ? 'is-hidden' : '' }}" data-browse-panel="list">
               <div class="table-responsive" style="max-height:420px;overflow-y:auto;">
                 <table class="table table-sm table-hover table-bordered mb-0">
                   <thead>
                     <tr>
-                      <th>Item</th>
-                      <th class="text-right">Stock</th>
+                      <th>{{ __('Item') }}</th>
+                      <th class="text-right">{{ __('Stock') }}</th>
                       <th style="width:72px;"></th>
                     </tr>
                   </thead>
@@ -192,7 +188,7 @@
                         </td>
                         <td class="text-right">{{ (int) round($entry['stock_pieces'] ?? 0) }} pc</td>
                         <td class="text-right">
-                          <button type="button" class="btn btn-sm btn-primary js-bar-browse-add" data-item-id="{{ $entry['id'] }}">Add</button>
+                          <button type="button" class="btn btn-sm btn-primary js-bar-browse-add" data-item-id="{{ $entry['id'] }}">{{ __('Add') }}</button>
                         </td>
                       </tr>
                     @endforeach
@@ -212,33 +208,32 @@
             </div>
           @else
             <div class="bar-menu-search-wrap">
-              <input type="search" class="form-control js-bar-menu-search" placeholder="Type item name to search…" autocomplete="off">
+              <input type="search" class="form-control js-bar-menu-search" placeholder="{{ __('Type item name to search…') }}" autocomplete="off">
               <div class="bar-menu-dropdown js-bar-menu-dropdown" role="listbox"></div>
             </div>
           @endif
         </div>
 
         <div class="col-lg-7 mb-3">
-          <h5 class="mb-2">Cart</h5>
+          <h5 class="mb-2">{{ __('Cart') }}</h5>
           <div class="table-responsive">
             <table class="table table-bordered table-sm mb-2" id="barCartTable">
               <thead>
                 <tr>
-                  <th>Item</th>
-                  <th style="width:130px;">Sell as</th>
-                  <th style="width:80px;">Qty</th>
-                  <th style="width:100px;">Price</th>
-                  <th style="width:90px;">Line</th>
+                  <th>{{ __('Item') }}</th>
+                  <th style="width:130px;">{{ __('Sell as') }}</th>
+                  <th style="width:80px;">{{ __('Qty') }}</th>
+                  <th style="width:100px;">{{ __('Price') }}</th>
+                  <th style="width:90px;">{{ __('Line') }}</th>
                   <th style="width:40px;"></th>
                 </tr>
               </thead>
               <tbody class="js-bar-cart-lines"></tbody>
             </table>
           </div>
-          <p class="text-muted small mb-2 js-bar-cart-empty">Search the menu and pick items to add here.</p>
+          <p class="text-muted small mb-2 js-bar-cart-empty">{{ __('Search the menu and pick items to add here.') }}</p>
 
-          <div class="p-3 bg-light border rounded mb-3">
-            Total: <strong class="js-bar-sale-total">0</strong> {{ $currency }}
+          <div class="p-3 bg-light border rounded mb-3">{{ __('Total:') }}<strong class="js-bar-sale-total">0</strong> {{ $currency }}
           </div>
 
           @include('hotel.pms.partials._desk-payment-fields', [
@@ -249,29 +244,28 @@
           ])
 
           <div class="form-group">
-            <label class="control-label">Sale notes</label>
-            <input type="text" class="form-control" name="notes" maxlength="500" value="{{ old('notes') }}" placeholder="Optional">
+            <label class="control-label">{{ __('Sale notes') }}</label>
+            <input type="text" class="form-control" name="notes" maxlength="500" value="{{ old('notes') }}" placeholder="{{ __('Optional') }}">
           </div>
 
           <button type="submit" class="btn btn-primary" id="barSaleSubmit" disabled>
-            <i class="fa fa-check"></i> Complete sale
-          </button>
+            <i class="fa fa-check"></i>{{ __('Complete sale') }}</button>
         </div>
       </div>
     </form>
   @endif
 
   @if(($recentBarSales ?? collect())->isNotEmpty())
-    <h5 class="mt-4 mb-2">Recent sales</h5>
+    <h5 class="mt-4 mb-2">{{ __('Recent sales') }}</h5>
     <div class="table-responsive">
       <table class="table table-sm table-striped">
         <thead>
           <tr>
             <th>Sale #</th>
-            <th>When</th>
-            <th>Guest</th>
-            <th>Total</th>
-            <th>Folio</th>
+            <th>{{ __('When') }}</th>
+            <th>{{ __('Guest') }}</th>
+            <th>{{ __('Total') }}</th>
+            <th>{{ __('Folio') }}</th>
           </tr>
         </thead>
         <tbody>

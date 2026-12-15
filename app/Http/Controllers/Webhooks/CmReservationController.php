@@ -57,8 +57,9 @@ class CmReservationController extends Controller
         $username = $integrations['webhook_username'] ?? '';
         $password = $integrations['webhook_password'] ?? null;
 
+        // Fail closed: never accept channel-manager webhooks without configured credentials.
         if ($username === '' || empty($password)) {
-            return true;
+            return false;
         }
 
         try {

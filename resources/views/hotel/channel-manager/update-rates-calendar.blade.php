@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Update Rates — Calendar')
+@section('title', __('Update Rates — Calendar'))
 
 @push('styles')
   <style>
@@ -212,12 +212,12 @@
 
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-calendar"></i> Channel Manager <small class="text-muted">Calendar View</small></h1>
+      <h1><i class="fa fa-calendar"></i> {{ __('Channel Manager') }} <small class="text-muted">{{ __('Calendar View') }}</small></h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="#">Channel Manager</a></li>
-      <li class="breadcrumb-item">Update Rates</li>
+      <li class="breadcrumb-item"><a href="#">{{ __('Channel Manager') }}</a></li>
+      <li class="breadcrumb-item">{{ __('Update Rates') }}</li>
     </ul>
   </div>
 
@@ -228,10 +228,10 @@
           <div class="d-flex align-items-center flex-wrap" style="gap:10px;">
             <div class="rates-cal-pills">
               <a href="{{ route('hotel.channel-manager.update-rates', ['view' => 'calendar', 'month' => $month]) }}"
-                 class="rates-cal-pill {{ $selectedRoomId ? 'is-inactive' : 'is-overall' }}">Overall</a>
+                 class="rates-cal-pill {{ $selectedRoomId ? 'is-inactive' : 'is-overall' }}">{{ __('Overall') }}</a>
               @if(count($calendar['rooms']))
                 <a href="{{ route('hotel.channel-manager.update-rates', ['view' => 'calendar', 'month' => $month, 'room_id' => $selectedRoomId ?? $calendar['rooms'][0]['id']]) }}"
-                   class="rates-cal-pill {{ $selectedRoomId ? 'is-room' : 'is-inactive' }}">Single room</a>
+                   class="rates-cal-pill {{ $selectedRoomId ? 'is-room' : 'is-inactive' }}">{{ __('Single room') }}</a>
               @endif
             </div>
             @if($selectedRoomId && count($calendar['rooms']) > 1)
@@ -246,9 +246,9 @@
           </div>
           <div class="rates-cal-toolbar-right">
             <a href="{{ route('hotel.channel-manager.update-rates', ['start_date' => now()->format('Y-m-d')]) }}"
-               class="btn btn-rates-secondary btn-sm">Grid View</a>
+               class="btn btn-rates-secondary btn-sm">{{ __('Grid View') }}</a>
             <a href="{{ route('hotel.channel-manager.update-rates', ['view' => 'calendar', 'month' => now()->format('Y-m'), 'room_id' => $selectedRoomId]) }}"
-               class="rates-cal-nav-btn">today</a>
+               class="rates-cal-nav-btn">{{ __('today') }}</a>
             <a href="{{ route('hotel.channel-manager.update-rates', ['view' => 'calendar', 'month' => $prevMonth, 'room_id' => $selectedRoomId]) }}"
                class="rates-cal-nav-arrow">&lt;</a>
             <a href="{{ route('hotel.channel-manager.update-rates', ['view' => 'calendar', 'month' => $nextMonth, 'room_id' => $selectedRoomId]) }}"

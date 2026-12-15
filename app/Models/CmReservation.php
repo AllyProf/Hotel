@@ -22,6 +22,8 @@ class CmReservation extends Model
 
     public const PMS_CHECKED_OUT = 'checked_out';
 
+    public const PMS_NO_SHOW = 'no_show';
+
     protected $fillable = [
         'hotel_id',
         'hotel_code',
@@ -150,6 +152,7 @@ class CmReservation extends Model
             self::PMS_ASSIGNED => 'Assigned',
             self::PMS_CHECKED_IN => 'Checked in',
             self::PMS_CHECKED_OUT => 'Checked out',
+            self::PMS_NO_SHOW => 'No show',
             default => 'Reserved',
         };
     }
@@ -160,8 +163,14 @@ class CmReservation extends Model
             self::PMS_ASSIGNED => 'badge-info',
             self::PMS_CHECKED_IN => 'badge-success',
             self::PMS_CHECKED_OUT => 'badge-secondary',
+            self::PMS_NO_SHOW => 'badge-dark',
             default => 'badge-warning',
         };
+    }
+
+    public function isNoShow(): bool
+    {
+        return $this->pms_status === self::PMS_NO_SHOW;
     }
 
     public function guestName(): string
@@ -303,6 +312,52 @@ class CmReservation extends Model
         }
 
         return $total > 0 ? $total : ($this->roomLines() !== [] ? count($this->roomLines()) : 0);
+    }
+
+    /**
+     * Room count for analytics/occupancy. Returns 0 when the booking has no room lines
+     * (avoids inventing a phantom occupied room).
+     */
+    public function analyticsRoomCount(): int
+    {
+        return max(0, $this->roomCount());
+    }
+
+    /**
+     * Room revenue only: strip folio/ancillary postings that were folded into amount_after_tax.
+     */
+    public function roomAmountAfterTax(): float
+    {
+        $payload = is_array($this->payload) ? $this->payload : [];
+        $amountNode = is_array($payload['amount'] ?? null) ? $payload['amount'] : [];
+        $cmAmount = $amountNode['amountAfterTax'] ?? $amountNode['amount_after_tax'] ?? null;
+
+        if (is_numeric($cmAmount) && (float) $cmAmount >= 0) {
+            return round((float) $cmAmount, 2);
+        }
+
+        $total = (float) ($this->amount_after_tax ?? 0);
+
+        foreach ([
+            'bar_charges',
+            'laundry_charges',
+            'swimming_charges',
+            'conference_charges',
+            'pos_charges',
+            'folio_service_charges',
+        ] as $key) {
+            foreach ((array) ($payload[$key] ?? []) as $row) {
+                if (! is_array($row)) {
+                    continue;
+                }
+
+                $total -= (float) ($row['amount'] ?? $row['total'] ?? 0);
+            }
+        }
+
+        $total -= (float) ($this->late_checkout_fee ?? 0);
+
+        return round(max(0, $total), 2);
     }
 
     public function roomLabel(): string

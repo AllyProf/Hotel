@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
-@section('title', 'New Sale')
+@section('title', __('New Sale'))
 
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-shopping-cart"></i> New Sale</h1>
+      <h1><i class="fa fa-shopping-cart"></i> {{ __('New Sale') }}</h1>
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><i class="fa fa-home fa-lg"></i></li>
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">ERP</a></li>
-      <li class="breadcrumb-item">New Sale</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('ERP') }}</a></li>
+      <li class="breadcrumb-item">{{ __('New Sale') }}</li>
     </ul>
   </div>
 

@@ -8,6 +8,7 @@ use App\Models\HotelDepartment;
 use App\Models\HotelPmsService;
 use App\Models\User;
 use App\Services\HotelRoleService;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Collection;
 use InvalidArgumentException;
@@ -18,27 +19,33 @@ class HotelHrService
         private HotelRoleService $roles,
     ) {}
 
+    /** @param array<string, mixed> $config */
+    private function translateConfigLabels(array $config): array
+    {
+        if (isset($config['title']) && is_string($config['title'])) {
+            $config['title'] = __($config['title']);
+        }
+        if (isset($config['tabs']) && is_array($config['tabs'])) {
+            foreach ($config['tabs'] as $k => $label) {
+                if (is_string($label)) {
+                    $config['tabs'][$k] = __($label);
+                }
+            }
+        }
+
+        return $config;
+    }
+
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_hr', []);
+        return $this->translateConfigLabels(config('hotel_hr', []));
     }
 
     public function ensureDefaults(Hotel $hotel): void
     {
         $this->roles->ensureDefaults($hotel);
-
-        if (HotelDepartment::query()->where('hotel_id', $hotel->id)->exists()) {
-            return;
-        }
-
-        foreach (config('hotel_hr.default_departments', []) as $name) {
-            HotelDepartment::query()->create([
-                'hotel_id' => $hotel->id,
-                'name' => $name,
-                'is_active' => true,
-            ]);
-        }
+        // Departments are hotel-owned and created by admins — not seeded from a fixed catalog.
     }
 
     /** @return array<string, mixed> */
@@ -56,20 +63,33 @@ class HotelHrService
             'tab' => $tab,
             'search' => trim((string) $request->input('search', '')),
             'work_date' => $workDate,
+            'department_id' => $request->filled('department_id') ? (int) $request->input('department_id') : null,
+            'role_id' => $request->filled('role_id') ? (int) $request->input('role_id') : null,
+            'account_status' => (string) $request->input('account_status', ''),
         ];
     }
 
-    /** @return array{active: int, inactive: int, departments: int} */
+    /** @return array{active: int, inactive: int, pending_activation: int, suspended: int, locked: int, archived: int, departments: int} */
     public function teamStats(Hotel $hotel): array
     {
         $base = User::query()
             ->where('hotel_id', $hotel->id)
             ->where('role', User::ROLE_HOTEL_STAFF);
 
+        $this->applyDepartmentScope($base, $hotel, auth()->user());
+
         return [
-            'active' => (clone $base)->where('is_active', true)->count(),
-            'inactive' => (clone $base)->where('is_active', false)->count(),
-            'departments' => HotelDepartment::query()->where('hotel_id', $hotel->id)->where('is_active', true)->count(),
+            'active' => (clone $base)->where('account_status', User::STATUS_ACTIVE)->where('is_active', true)->count(),
+            'inactive' => (clone $base)
+                ->where(fn (Builder $query) => $query
+                    ->where('account_status', User::STATUS_INACTIVE)
+                    ->where('is_active', false))
+                ->count(),
+            'pending_activation' => (clone $base)->where('account_status', User::STATUS_PENDING_ACTIVATION)->count(),
+            'suspended' => (clone $base)->where('account_status', User::STATUS_SUSPENDED)->count(),
+            'locked' => (clone $base)->where('account_status', User::STATUS_LOCKED)->count(),
+            'archived' => (clone $base)->where('account_status', User::STATUS_ARCHIVED)->count(),
+            'departments' => $this->departments($hotel)->where('is_active', true)->count(),
         ];
     }
 
@@ -79,13 +99,40 @@ class HotelHrService
         $query = User::query()
             ->where('hotel_id', $hotel->id)
             ->where('role', User::ROLE_HOTEL_STAFF)
-            ->with(['hotelRole', 'branch', 'department'])
+            ->with(['hotelRole', 'branch', 'department', 'managedDepartments'])
             ->orderBy('name');
+
+        $this->applyDepartmentScope($query, $hotel, auth()->user());
+
+        if (! empty($filters['department_id'])) {
+            $query->where('hotel_department_id', $filters['department_id']);
+        }
+
+        if (! empty($filters['role_id'])) {
+            $query->where('hotel_role_id', $filters['role_id']);
+        }
+
+        $allowedStatuses = [
+            User::STATUS_ACTIVE,
+            User::STATUS_INACTIVE,
+            User::STATUS_PENDING_ACTIVATION,
+            User::STATUS_SUSPENDED,
+            User::STATUS_LOCKED,
+            User::STATUS_ARCHIVED,
+        ];
+
+        if (! empty($filters['account_status']) && in_array($filters['account_status'], $allowedStatuses, true)) {
+            $query->where('account_status', $filters['account_status']);
+        } else {
+            $query->where('account_status', '!=', User::STATUS_ARCHIVED);
+        }
 
         if ($filters['search'] !== '') {
             $term = '%'.$filters['search'].'%';
             $query->where(function ($q) use ($term) {
                 $q->where('name', 'like', $term)
+                    ->orWhere('employee_id', 'like', $term)
+                    ->orWhere('job_title', 'like', $term)
                     ->orWhere('email', 'like', $term)
                     ->orWhere('phone', 'like', $term);
             });
@@ -97,22 +144,79 @@ class HotelHrService
     /** @return Collection<int, HotelDepartment> */
     public function departments(Hotel $hotel): Collection
     {
-        return HotelDepartment::query()
+        $query = HotelDepartment::query()
             ->where('hotel_id', $hotel->id)
-            ->withCount('staff')
+            ->with(['manager'])
+            ->withCount('staff');
+
+        $scope = $this->managedDepartmentIds($hotel, auth()->user());
+        if ($scope !== null) {
+            $query->whereIn('id', $scope);
+        }
+
+        return $query
             ->orderBy('name')
             ->get();
     }
 
-    public function createDepartment(Hotel $hotel, string $name): HotelDepartment
+    /** @return list<int>|null Null means hotel-wide access. */
+    public function managedDepartmentIds(Hotel $hotel, User $actor): ?array
+    {
+        if ($actor->isHotelAdmin()) {
+            return null;
+        }
+
+        return HotelDepartment::query()
+            ->where('hotel_id', $hotel->id)
+            ->where('manager_user_id', $actor->id)
+            ->pluck('id')
+            ->map(fn ($id) => (int) $id)
+            ->all();
+    }
+
+    public function assertCanAccessDepartment(Hotel $hotel, User $actor, ?int $departmentId): void
+    {
+        if ($actor->isHotelAdmin()) {
+            return;
+        }
+
+        $scope = $this->managedDepartmentIds($hotel, $actor);
+        abort_unless($departmentId !== null && in_array($departmentId, $scope ?? [], true), 403);
+    }
+
+    public function assertCanAccessStaff(Hotel $hotel, User $actor, User $staff): void
+    {
+        $this->assertOwns($hotel, (int) $staff->hotel_id);
+        if ($actor->isHotelAdmin()) {
+            return;
+        }
+
+        $this->assertCanAccessDepartment($hotel, $actor, $staff->hotel_department_id);
+    }
+
+    /**
+     * @param  Builder<User>  $query
+     */
+    private function applyDepartmentScope(Builder $query, Hotel $hotel, User $actor): void
+    {
+        $scope = $this->managedDepartmentIds($hotel, $actor);
+        if ($scope !== null) {
+            $query->whereIn('hotel_department_id', $scope);
+        }
+    }
+
+    public function createDepartment(Hotel $hotel, string $name, ?int $managerId = null): HotelDepartment
     {
         $name = trim($name);
         if ($name === '') {
             throw new InvalidArgumentException('Department name is required.');
         }
 
+        $manager = $this->departmentManager($hotel, $managerId);
+
         return HotelDepartment::query()->create([
             'hotel_id' => $hotel->id,
+            'manager_user_id' => $manager?->id,
             'name' => $name,
             'is_active' => true,
         ]);
@@ -139,12 +243,52 @@ class HotelHrService
             $serviceId = null;
         }
 
+        $managerId = array_key_exists('manager_user_id', $data)
+            ? (isset($data['manager_user_id']) ? (int) $data['manager_user_id'] : null)
+            : $department->manager_user_id;
+        $manager = $this->departmentManager($hotel, $managerId);
+
         $department->update([
             'name' => trim((string) ($data['name'] ?? $department->name)),
             'is_active' => ! empty($data['is_active']),
             'show_in_pos' => $showInPos,
             'hotel_pms_service_id' => $serviceId,
+            'manager_user_id' => $manager?->id,
         ]);
+    }
+
+    /** @return Collection<int, User> */
+    public function departmentManagers(Hotel $hotel): Collection
+    {
+        return $hotel->users()
+            ->where('role', User::ROLE_HOTEL_STAFF)
+            ->where('account_status', User::STATUS_ACTIVE)
+            ->where('is_active', true)
+            ->with('hotelRole')
+            ->orderBy('name')
+            ->get()
+            ->filter(fn (User $user) => $user->hasPermission('staff.manage'))
+            ->values();
+    }
+
+    private function departmentManager(Hotel $hotel, ?int $managerId): ?User
+    {
+        if ($managerId === null) {
+            return null;
+        }
+
+        $manager = $hotel->users()
+            ->where('role', User::ROLE_HOTEL_STAFF)
+            ->where('account_status', User::STATUS_ACTIVE)
+            ->where('is_active', true)
+            ->with('hotelRole')
+            ->find($managerId);
+
+        if (! $manager || ! $manager->hasPermission('staff.manage')) {
+            throw new InvalidArgumentException('Choose an active staff member with staff-management permission.');
+        }
+
+        return $manager;
     }
 
     public function deleteDepartment(Hotel $hotel, HotelDepartment $department): void
@@ -161,13 +305,16 @@ class HotelHrService
     /** @return list<array{user: User, entry: ?HotelAttendanceEntry}> */
     public function attendanceSheet(Hotel $hotel, string $workDate): array
     {
-        $staff = User::query()
+        $staffQuery = User::query()
             ->where('hotel_id', $hotel->id)
             ->where('role', User::ROLE_HOTEL_STAFF)
+            ->where('account_status', User::STATUS_ACTIVE)
             ->where('is_active', true)
             ->with('department')
-            ->orderBy('name')
-            ->get();
+            ->orderBy('name');
+
+        $this->applyDepartmentScope($staffQuery, $hotel, auth()->user());
+        $staff = $staffQuery->get();
 
         $entries = HotelAttendanceEntry::query()
             ->where('hotel_id', $hotel->id)
@@ -192,6 +339,8 @@ class HotelHrService
             ->where('hotel_id', $hotel->id)
             ->where('role', User::ROLE_HOTEL_STAFF)
             ->findOrFail($userId);
+
+        $this->assertCanAccessStaff($hotel, auth()->user(), $staff);
 
         HotelAttendanceEntry::query()->updateOrCreate(
             [

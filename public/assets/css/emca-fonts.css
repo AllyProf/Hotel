@@ -1,0 +1,53 @@
+/**
+ * EmCa system font — Century Gothic everywhere.
+ * Load this before other stylesheets so --emca-font is available.
+ */
+:root {
+  --emca-font: "Century Gothic", CenturyGothic, AppleGothic, "URW Gothic L", Futura, "Trebuchet MS", "Segoe UI", sans-serif;
+  --emca-font-display: var(--emca-font);
+  --emca-font-body: var(--emca-font);
+  --font-family-sans-serif: var(--emca-font);
+  --font-family-base: var(--emca-font);
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+.btn,
+.app-sidebar,
+.app-header,
+.app-content,
+.tile,
+.table,
+.form-control,
+.dropdown-menu,
+.modal,
+.alert,
+.navbar,
+.nav,
+.breadcrumb {
+  font-family: var(--emca-font) !important;
+}
+
+/* Keep icon fonts intact */
+.fa,
+.fas,
+.far,
+.fab,
+.icon,
+[class^="fa-"],
+[class*=" fa-"],
+.app-sidebar__toggle {
+  font-family: FontAwesome !important;
+}
+
+code,
+kbd,
+pre,
+samp,
+.text-monospace {
+  font-family: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace !important;
+}

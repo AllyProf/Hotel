@@ -3,13 +3,13 @@
   @method('PUT')
   <input type="hidden" name="tab" value="pms-services">
 
-  <h4 class="settings-section-title">PMS Services</h4>
+  <h4 class="settings-section-title">{{ __('PMS Services') }}</h4>
   <div class="table-responsive">
     <table class="table table-bordered settings-table">
       <thead>
         <tr>
-          <th>Sr.</th><th>Service Name</th><th>Amount</th><th>Tax Category</th><th>HSN Code</th>
-          <th>Tax Inclusive</th><th>Visible on BE</th><th>Amount Editable</th><th>Comments</th>
+          <th>{{ __('Sr.') }}</th><th>{{ __('Service Name') }}</th><th>{{ __('Amount') }}</th><th>{{ __('Tax Category') }}</th><th>{{ __('HSN Code') }}</th>
+          <th>{{ __('Tax Inclusive') }}</th><th>{{ __('Visible on BE') }}</th><th>{{ __('Amount Editable') }}</th><th>{{ __('Comments') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -31,6 +31,6 @@
   </div>
 
   <div class="settings-save-bar">
-    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> Save PMS Services</button>
+    <button type="submit" class="btn btn-primary"><i class="fa fa-save"></i> {{ __('Save PMS Services') }}</button>
   </div>
 </form>

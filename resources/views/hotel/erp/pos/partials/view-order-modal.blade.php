@@ -14,7 +14,7 @@
             <p class="pos-view-subtitle mb-0" id="posViewHeading"></p>
           </div>
           <div class="pos-new-order-head-actions">
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
           </div>
         </div>
         <div class="modal-body pos-view-invoice-body">
@@ -34,7 +34,7 @@
             </div>
             <div class="col-md-3 mb-2 mb-md-0">
               <div class="pos-view-meta-card">
-                <span class="pos-view-meta-card__label">Guest</span>
+                <span class="pos-view-meta-card__label">{{ __('Guest') }}</span>
                 <span class="pos-view-meta-card__value" id="posViewGuestValue"></span>
               </div>
             </div>
@@ -123,7 +123,7 @@
             <a href="#" class="btn btn-pos-outline btn-sm d-none" id="posInvoiceAddService" target="_blank" rel="noopener">
               {{ $posUi['add_new_service'] ?? 'Add New Service' }}
             </a>
-            <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <button type="button" class="close" data-dismiss="modal" aria-label="{{ __('Close') }}"><span aria-hidden="true">&times;</span></button>
           </div>
         </div>
         <div class="modal-body pos-view-invoice-body">

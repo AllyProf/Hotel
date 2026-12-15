@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Purchase list · '.$purchaseList->reference_no)
+@section('title', __('Purchase list · '.$purchaseList->reference_no))
 
 @section('content')
   @php
@@ -40,11 +40,11 @@
       $returnMessage = $purchaseList->storeReturnNotes();
     @endphp
     <div class="alert alert-warning mb-3">
-      <strong>Returned by store.</strong>
+      <strong>{{ __('Returned by store.') }}</strong>
       @if($returnMessage)
         {{ $returnMessage }}
       @endif
-      <a href="{{ $procRoute('purchase-lists.edit', $purchaseList) }}" class="btn btn-sm btn-primary ml-2">Edit &amp; send again</a>
+      <a href="{{ $procRoute('purchase-lists.edit', $purchaseList) }}" class="btn btn-sm btn-primary ml-2">{{ __('Edit &amp; send again') }}</a>
     </div>
   @endif
 
@@ -52,28 +52,26 @@
     <div class="col-md-12">
       <div class="tile">
         <div class="tile-title-w-btn">
-          <h3 class="tile-title">List details</h3>
+          <h3 class="tile-title">{{ __('List details') }}</h3>
           <div>
             <a href="{{ $procRoute('purchase-lists.print', $purchaseList) }}" class="btn btn-primary mr-2" target="_blank" rel="noopener">
-              <i class="fa fa-print"></i> Print
-            </a>
+              <i class="fa fa-print"></i>{{ __('Print') }}</a>
             <a href="{{ \App\Support\DepartmentProcurement::indexUrl($procW, 'purchase-lists') }}" class="btn btn-secondary">
-              <i class="fa fa-arrow-left"></i> Back
-            </a>
+              <i class="fa fa-arrow-left"></i>{{ __('Back') }}</a>
           </div>
         </div>
         <div class="tile-body">
           <div class="row mb-4">
-            <div class="col-md-3"><strong>Sent</strong><br>{{ $purchaseList->sent_at?->format('d M Y H:i') ?? '—' }}</div>
-            <div class="col-md-3"><strong>Prepared by</strong><br>{{ $purchaseList->creator?->name ?? '—' }}</div>
-            <div class="col-md-3"><strong>Email</strong><br>
+            <div class="col-md-3"><strong>{{ __('Sent') }}</strong><br>{{ $purchaseList->sent_at?->format('d M Y H:i') ?? '—' }}</div>
+            <div class="col-md-3"><strong>{{ __('Prepared by') }}</strong><br>{{ $purchaseList->creator?->name ?? '—' }}</div>
+            <div class="col-md-3"><strong>{{ __('Email') }}</strong><br>
               @if($purchaseList->status === \App\Models\HotelBarPurchaseList::STATUS_SENT)
-                <span class="badge badge-success">Sent</span>
+                <span class="badge badge-success">{{ __('Sent') }}</span>
               @else
-                <span class="badge badge-warning">Not sent</span>
+                <span class="badge badge-warning">{{ __('Not sent') }}</span>
               @endif
             </div>
-            <div class="col-md-3"><strong>Progress</strong><br>
+            <div class="col-md-3"><strong>{{ __('Progress') }}</strong><br>
               @if($purchaseList->recipient_status === \App\Models\HotelBarPurchaseList::RECIPIENT_BUDGET_PREPARED)
                 <span class="badge badge-success">{{ $purchaseList->recipientStatusLabel() }}</span>
               @elseif($purchaseList->recipient_status === \App\Models\HotelBarPurchaseList::RECIPIENT_IN_PROGRESS)
@@ -101,7 +99,7 @@
 
           @if($purchaseList->purchaseOrder)
             <p class="mb-3">
-              <strong>Payables PO:</strong>
+              <strong>{{ __('Payables PO:') }}</strong>
               <a href="{{ route('hotel.accounts.index', ['tab' => 'payables', 'search' => $purchaseList->purchaseOrder->po_number]) }}">
                 {{ $purchaseList->purchaseOrder->po_number }}
               </a>
@@ -112,7 +110,7 @@
           @endif
 
           @if($purchaseList->notes)
-            <p><strong>Bar notes:</strong> {{ $purchaseList->notes }}</p>
+            <p><strong>{{ __('Bar notes:') }}</strong> {{ $purchaseList->notes }}</p>
           @endif
 
           @if($purchaseList->market_status === \App\Models\HotelBarPurchaseList::MARKET_COMPLETED)
@@ -120,7 +118,7 @@
               $paymentLabels = \App\Models\HotelExpense::paymentTypeLabels();
             @endphp
             <p class="mb-3">
-              <strong>Market purchase:</strong>
+              <strong>{{ __('Market purchase:') }}</strong>
               {{ $paymentLabels[$purchaseList->market_payment_type] ?? $purchaseList->market_payment_type ?? '—' }}
               @if($purchaseList->market_completed_at)
                 · {{ $purchaseList->market_completed_at->format('d M Y H:i') }}
@@ -129,14 +127,14 @@
                 · {{ $purchaseList->market_completion_notes }}
               @endif
               @if($purchaseList->hasMarketBudgetReturn())
-                · <strong>Return:</strong> {{ number_format((float) $purchaseList->market_budget_return_amount, 2) }} {{ $purchaseList->resolvedBudgetCurrency() }}
+                · <strong>{{ __('Return:') }}</strong> {{ number_format((float) $purchaseList->market_budget_return_amount, 2) }} {{ $purchaseList->resolvedBudgetCurrency() }}
                 (posted to Expenses as paid in)
               @endif
             </p>
           @endif
 
           @if($receiverHasEdited)
-            <h4 class="mt-2 mb-2" style="font-size:16px;">Procurement list</h4>
+            <h4 class="mt-2 mb-2" style="font-size:16px;">{{ __('Procurement list') }}</h4>
             <p class="text-muted small mb-3">
               @if($purchaseList->budget_prepared_by_name)
                 Last updated by {{ $purchaseList->budget_prepared_by_name }}
@@ -154,29 +152,29 @@
               @endif
             </p>
             @if($purchaseList->recipient_notes)
-              <p><strong>Recipient notes:</strong> {{ $purchaseList->recipient_notes }}</p>
+              <p><strong>{{ __('Recipient notes:') }}</strong> {{ $purchaseList->recipient_notes }}</p>
             @endif
             @if($purchaseList->accounting_notes)
-              <p><strong>Accountant notes:</strong> {{ $purchaseList->accounting_notes }}</p>
+              <p><strong>{{ __('Accountant notes:') }}</strong> {{ $purchaseList->accounting_notes }}</p>
             @endif
             @include('hotel.erp.bar.partials._purchase-list-budget-table', [
               'purchaseList' => $purchaseList,
               'currency' => $purchaseList->resolvedBudgetCurrency(),
             ])
           @else
-            <h4 class="mb-3" style="font-size:16px;">Items requested</h4>
+            <h4 class="mb-3" style="font-size:16px;">{{ __('Items requested') }}</h4>
             @if($purchaseList->recipient_notes)
-              <p><strong>Recipient notes:</strong> {{ $purchaseList->recipient_notes }}</p>
+              <p><strong>{{ __('Recipient notes:') }}</strong> {{ $purchaseList->recipient_notes }}</p>
             @endif
             <div class="table-responsive">
               <table class="table table-bordered table-hover mb-0">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Item</th>
-                    <th class="text-right">Qty</th>
-                    <th>Unit</th>
-                    <th>Notes</th>
+                    <th>{{ __('Item') }}</th>
+                    <th class="text-right">{{ __('Qty') }}</th>
+                    <th>{{ __('Unit') }}</th>
+                    <th>{{ __('Notes') }}</th>
                   </tr>
                 </thead>
                 <tbody>

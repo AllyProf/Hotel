@@ -5,8 +5,11 @@ namespace App\Services;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelCompany;
+use App\Models\HotelOpsApproval;
 use App\Models\HotelRatePlan;
 use App\Models\HotelRoom;
+use App\Models\User;
+use App\Services\Ops\OpsApprovalService;
 use App\Services\ChannelManager\ChannelManagerCodeResolver;
 use App\Services\ChannelManager\ReservationInventoryService;
 use Carbon\Carbon;
@@ -20,6 +23,7 @@ class CreateReservationService
         private ChannelManagerCodeResolver $codes,
         private ReservationInventoryService $inventorySync,
         private RoomInventoryService $roomInventory,
+        private RateInventoryService $rates,
     ) {}
 
     /** @return array<string, mixed> */
@@ -40,16 +44,23 @@ class CreateReservationService
             'id' => $room->id,
             'name' => $room->display_name ?: $room->name,
             'max_occupancy' => (int) $room->max_occupancy,
-            'rate_plans' => $room->ratePlans->map(fn (HotelRatePlan $plan) => [
-                'id' => $plan->id,
-                'label' => $plan->meal_plan ?: $plan->code,
-                'code' => $plan->code,
-                'meal_plan' => $plan->meal_plan,
-                'base_rate' => (float) $plan->rateForGuestType('international'),
-                'local_rate' => (float) $plan->rateForGuestType('local'),
-                'international_currency' => strtoupper($plan->international_currency ?: $hotel->currency ?: 'USD'),
-                'local_currency' => strtoupper($plan->local_currency ?: $hotel->currency ?: 'USD'),
-            ])->values()->all(),
+            'rate_plans' => $room->ratePlans->map(function (HotelRatePlan $plan) use ($hotel) {
+                $today = now()->toDateString();
+
+                return [
+                    'id' => $plan->id,
+                    'label' => $plan->meal_plan ?: $plan->code,
+                    'code' => $plan->code,
+                    'meal_plan' => $plan->meal_plan,
+                    // Effective today (Update Rates overrides), falling back to plan base
+                    'base_rate' => $this->rates->effectiveRate($plan, $today, 'international')
+                        ?: (float) $plan->rateForGuestType('international'),
+                    'local_rate' => $this->rates->effectiveRate($plan, $today, 'local')
+                        ?: (float) $plan->rateForGuestType('local'),
+                    'international_currency' => strtoupper($plan->international_currency ?: $hotel->currency ?: 'USD'),
+                    'local_currency' => strtoupper($plan->local_currency ?: $hotel->currency ?: 'USD'),
+                ];
+            })->values()->all(),
             'units' => $room->units->map(fn ($unit) => [
                 'id' => $unit->id,
                 'label' => $unit->displayLabel(),
@@ -1115,5 +1126,33 @@ class CreateReservationService
     private function dateRangesOverlap(Carbon $aStart, Carbon $aEnd, Carbon $bStart, Carbon $bEnd): bool
     {
         return $aStart->lt($bEnd) && $bStart->lt($aEnd);
+    }
+
+    public function maybeRequestDiscountApproval(Hotel $hotel, ?User $user, CmReservation $reservation): void
+    {
+        if (! $user || $user->isHotelAdmin() || $user->hasPermission('pms.discounts.approve')) {
+            return;
+        }
+
+        $payload = is_array($reservation->payload) ? $reservation->payload : [];
+        $percent = (float) ($payload['discount_percent'] ?? 0);
+        $amount = (float) ($payload['discount_amount'] ?? 0);
+        if ($percent <= 0 && $amount <= 0) {
+            return;
+        }
+
+        app(OpsApprovalService::class)->request($hotel, [
+            'approval_type' => HotelOpsApproval::TYPE_DISCOUNT,
+            'title' => 'Discount on booking '.$reservation->booking_id,
+            'details' => $percent > 0 ? $percent.'% discount' : 'Amount discount',
+            'amount' => $amount > 0 ? $amount : null,
+            'subject_type' => CmReservation::class,
+            'subject_id' => $reservation->id,
+            'payload' => [
+                'discount_percent' => $percent > 0 ? $percent : null,
+                'discount_amount' => $amount > 0 ? $amount : null,
+                'booking_id' => $reservation->booking_id,
+            ],
+        ], $user);
     }
 }

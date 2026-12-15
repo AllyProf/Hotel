@@ -21,7 +21,7 @@
   <div class="modal-dialog modal-lg stores-invoice-detail-dialog" role="document">
     <div class="modal-content stores-invoice-detail-modal stores-goods-receive-modal">
       <div class="modal-body pb-0">
-        <h4 class="stores-invoice-detail-title mb-0">Goods received — {{ $goodsReceiveOrder->po_number }}</h4>
+        <h4 class="stores-invoice-detail-title mb-0">{{ __('Goods received') }} — {{ $goodsReceiveOrder->po_number }}</h4>
         <p class="text-muted small mb-0 mt-1">
           {{ $goodsReceiveOrder->vendor?->name ?? '—' }}
           · Invoice {{ $goodsReceiveOrder->invoice_number ?? '—' }}

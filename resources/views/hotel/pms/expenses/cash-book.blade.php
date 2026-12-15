@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Expenses')
+@section('title', __('Expenses'))
 
 @push('styles')
   @include('hotel.pms.expenses.partials._cash-book-styles')
@@ -16,22 +16,22 @@
     @endif
 
     <div class="cb-head">
-      <h3 class="cb-title">Expenses</h3>
-      <a href="{{ $backUrl }}" class="btn btn-light btn-sm cb-back">Back</a>
+      <h3 class="cb-title">{{ __('Expenses') }}</h3>
+      <a href="{{ $backUrl }}" class="btn btn-light btn-sm cb-back">{{ __('Back') }}</a>
     </div>
 
     <form method="GET" action="{{ route('hotel.stay-view.cash-book') }}" id="cbFilterForm">
       <div class="ex-toolbar cb-toolbar">
         <div class="ex-field ex-field--date">
-          <label for="from_date">From Date:</label>
+          <label for="from_date">{{ __('From Date:') }}</label>
           <input type="date" class="form-control" id="from_date" name="from_date" value="{{ $filters['from_date'] }}">
         </div>
         <div class="ex-field ex-field--date">
-          <label for="to_date">To Date:</label>
+          <label for="to_date">{{ __('To Date:') }}</label>
           <input type="date" class="form-control" id="to_date" name="to_date" value="{{ $filters['to_date'] }}">
         </div>
         <div class="ex-field ex-field--select">
-          <label for="payment_type">Type:</label>
+          <label for="payment_type">{{ __('Type:') }}</label>
           <select class="form-control" id="payment_type" name="payment_type">
             @foreach($options['payment_types'] ?? [] as $value => $label)
               <option value="{{ $value }}" @selected($filters['payment_type'] === $value)>{{ $label }}</option>
@@ -39,8 +39,8 @@
           </select>
         </div>
         <div class="ex-actions">
-          <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exAddExpenseModal">Add Expense</button>
-          <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exDepositModal">Deposit</button>
+          <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exAddExpenseModal">{{ __('Add Expense') }}</button>
+          <button type="button" class="btn btn-ex" data-toggle="modal" data-target="#exDepositModal">{{ __('Deposit') }}</button>
         </div>
       </div>
     </form>
@@ -53,19 +53,19 @@
           <table class="ex-table cb-table">
             <thead>
               <tr>
-                <th>Date</th>
-                <th>POS</th>
-                <th>Guest</th>
-                <th>Room No.</th>
-                <th>Type</th>
-                <th>Category</th>
-                <th>Expense Date</th>
-                <th>Invoice No.</th>
-                <th>Details</th>
-                <th>Comments</th>
-                <th class="text-right">Paid in</th>
-                <th class="text-right">Paid out</th>
-                <th class="text-right">Balance</th>
+                <th>{{ __('Date') }}</th>
+                <th>{{ __('POS') }}</th>
+                <th>{{ __('Guest') }}</th>
+                <th>{{ __('Room No.') }}</th>
+                <th>{{ __('Type') }}</th>
+                <th>{{ __('Category') }}</th>
+                <th>{{ __('Expense Date') }}</th>
+                <th>{{ __('Invoice No.') }}</th>
+                <th>{{ __('Details') }}</th>
+                <th>{{ __('Comments') }}</th>
+                <th class="text-right">{{ __('Paid in') }}</th>
+                <th class="text-right">{{ __('Paid out') }}</th>
+                <th class="text-right">{{ __('Balance') }}</th>
                 <th style="width:40px"></th>
               </tr>
             </thead>
@@ -86,7 +86,7 @@
                     <td>{{ $row['invoice_no'] ?: '—' }}</td>
                     <td>
                       @if($row['details_url'])
-                        <a href="{{ $row['details_url'] }}" target="_blank" rel="noopener">View</a>
+                        <a href="{{ $row['details_url'] }}" target="_blank" rel="noopener">{{ __('View') }}</a>
                       @else
                         —
                       @endif
@@ -103,8 +103,8 @@
                         <input type="hidden" name="to_date" value="{{ $filters['to_date'] }}">
                         <input type="hidden" name="payment_type" value="{{ $filters['payment_type'] }}">
                         <input type="hidden" name="redirect" value="cash_book">
-                        <button type="submit" class="btn btn-link btn-sm text-danger p-0" title="Delete"
-                          data-title="Delete entry?"
+                        <button type="submit" class="btn btn-link btn-sm text-danger p-0" title="{{ __('Delete') }}"
+                          data-title="{{ __('Delete entry?') }}"
                           data-text="Remove this cash book line?"
                           data-confirm="Yes, delete">
                           <i class="fa fa-trash"></i>

@@ -3,7 +3,7 @@
   $maxPhotos = 8;
 @endphp
 
-<h5 class="settings-section-title">Photos</h5>
+<h5 class="settings-section-title">{{ __('Photos') }}</h5>
 
 @if($existingPhotos->isNotEmpty())
   <div class="row mb-3">
@@ -13,7 +13,7 @@
           <img src="{{ $photo->url() }}" alt="Room photo" class="img-fluid rounded mb-2">
           <label class="animated-checkbox mb-0 small">
             <input type="checkbox" name="delete_photos[]" value="{{ $photo->id }}">
-            <span class="label-text">Remove</span>
+            <span class="label-text">{{ __('Remove') }}</span>
           </label>
         </div>
       </div>
@@ -22,7 +22,7 @@
 @endif
 
 <div class="form-group mb-4">
-  <label class="control-label">Upload <span class="text-muted">(max {{ $maxPhotos }}, JPG/PNG/WebP)</span></label>
+  <label class="control-label">{{ __('Upload') }} <span class="text-muted">(max {{ $maxPhotos }}, JPG/PNG/WebP, up to {{ config('hotel_booking_engine.photos.max_label', '40MB') }} — 4K/8K)</span></label>
   <input class="form-control-file @error('photos') is-invalid @enderror @error('photos.*') is-invalid @enderror" type="file" name="photos[]" accept="image/jpeg,image/png,image/webp" multiple>
   @error('photos')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
   @error('photos.*')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror

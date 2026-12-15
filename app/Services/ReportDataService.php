@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelRatePlan;
@@ -13,6 +14,8 @@ use Illuminate\Http\Request;
 
 class ReportDataService
 {
+    use TranslatesHotelPmsUi;
+
     public function __construct(
         private CreateReservationService $reservations,
         private OtaLogoService $otaLogos,
@@ -22,7 +25,7 @@ class ReportDataService
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.reports', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.reports', []));
     }
 
     /** @return array<string, mixed> */
@@ -48,7 +51,7 @@ class ReportDataService
             ->all();
 
         if (! collect($sources)->contains(fn (array $row) => strtolower($row['value']) === 'direct')) {
-            array_unshift($sources, ['value' => 'Direct', 'label' => 'Direct']);
+            array_unshift($sources, ['value' => 'Direct', 'label' => __('Direct')]);
         }
 
         $rooms = HotelRoom::query()

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Laundry bill '.$order->ticket_no)
+@section('title', __('Laundry bill').' '.$order->ticket_no)
 
 @push('styles')
   <style>
@@ -126,7 +126,7 @@
     </div>
     <ul class="app-breadcrumb breadcrumb">
       <li class="breadcrumb-item"><a href="{{ route('hotel.laundry.show', $order) }}">{{ $order->ticket_no }}</a></li>
-      <li class="breadcrumb-item">Print</li>
+      <li class="breadcrumb-item">{{ __('Print') }}</li>
     </ul>
   </div>
 
@@ -134,7 +134,7 @@
     <button type="button" class="btn btn-sv" style="width:auto;padding:8px 22px;" onclick="window.print()">
       <i class="fa fa-print"></i> Print bill
     </button>
-    <a href="{{ route('hotel.laundry.show', $order) }}" class="btn btn-light border ml-2">Back to ticket</a>
+    <a href="{{ route('hotel.laundry.show', $order) }}" class="btn btn-light border ml-2">{{ __('Back to ticket') }}</a>
   </div>
 
   <div class="ld-bill-wrap">
@@ -143,7 +143,7 @@
       @if($hotel->address)
         <p>{{ $hotel->address }}</p>
       @endif
-      <p style="margin-top:10px;font-weight:700;color:var(--ld-brand);">LAUNDRY BILL</p>
+      <p style="margin-top:10px;font-weight:700;color:var(--ld-brand);">{{ __('LAUNDRY BILL') }}</p>
     </div>
 
     <dl class="ld-bill-meta">
@@ -166,10 +166,10 @@
     <table class="table table-bordered ld-bill-table mb-0">
       <thead>
         <tr>
-          <th>Item</th>
-          <th class="text-right">Qty</th>
-          <th class="text-right">Unit price</th>
-          <th class="text-right">Amount</th>
+          <th>{{ __('Item') }}</th>
+          <th class="text-right">{{ __('Qty') }}</th>
+          <th class="text-right">{{ __('Unit price') }}</th>
+          <th class="text-right">{{ __('Amount') }}</th>
         </tr>
       </thead>
       <tbody>
@@ -225,12 +225,12 @@
     </div>
 
     @if($order->notes)
-      <p class="mt-3 mb-0" style="font-size:13px;"><strong>Notes:</strong> {{ $order->notes }}</p>
+      <p class="mt-3 mb-0" style="font-size:13px;"><strong>{{ __('Notes:') }}</strong> {{ $order->notes }}</p>
     @endif
 
     <div class="ld-bill-foot">
-      <p class="mb-1">Please pay at the front desk or charge to your room folio as agreed.</p>
-      <p class="mb-0">Thank you for your business.</p>
+      <p class="mb-1">{{ __('Please pay at the front desk or charge to your room folio as agreed.') }}</p>
+      <p class="mb-0">{{ __('Thank you for your business.') }}</p>
     </div>
   </div>
 @endsection

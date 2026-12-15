@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Support\TranslatesHotelPmsUi;
 use App\Models\CmReservation;
 use App\Models\Hotel;
 use App\Models\HotelGuest;
@@ -10,10 +11,12 @@ use Illuminate\Http\Request;
 
 class GuestDataService
 {
+    use TranslatesHotelPmsUi;
+
     /** @return array<string, mixed> */
     public function uiConfig(): array
     {
-        return config('hotel_pms.guests', []);
+        return $this->translateHotelPmsUi(config('hotel_pms.guests', []));
     }
 
     /** @return array<string, mixed> */

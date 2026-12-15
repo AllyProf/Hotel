@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', $ui['title'] ?? 'Swimming Pool')
+@section('title', $ui['title'] ?? __('Swimming Pool'))
 
 @push('styles')
   @include('hotel.pms.services.partials._card-styles')
@@ -12,7 +12,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 18px 20px;
-      border-bottom: 3px solid var(--sv-brand);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .sv-header h3 { margin: 0; font-size: 22px; font-weight: 400; color: #333; }
@@ -49,12 +49,12 @@
 @section('content')
   <div class="app-title">
     <div>
-      <h1><i class="fa fa-tint"></i> {{ $ui['title'] ?? 'Swimming Pool' }}</h1>
+      <h1><i class="fa fa-tint"></i> {{ $ui['title'] ?? __('Swimming Pool') }}</h1>
       <p>Pool entries — {{ $service->displayCurrency($hotel) }} · {{ $service->pricingUnitLabel() }}</p>
     </div>
     <ul class="app-breadcrumb breadcrumb">
-      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">PMS</a></li>
-      <li class="breadcrumb-item">{{ $ui['title'] ?? 'Swimming' }}</li>
+      <li class="breadcrumb-item"><a href="{{ route('hotel.dashboard') }}">{{ __('PMS') }}</a></li>
+      <li class="breadcrumb-item">{{ $ui['title'] ?? __('Swimming') }}</li>
     </ul>
   </div>
 
@@ -69,9 +69,9 @@
         @endif
 
         <div class="sv-header">
-          <h3>Pool desk</h3>
+          <h3>{{ __('Pool desk') }}</h3>
           <div class="d-flex flex-wrap gap-2">
-            <a href="{{ route('hotel.services.show', $service) }}" class="btn btn-sv-edit" style="width:auto;padding:6px 14px;">Manage service</a>
+            <a href="{{ route('hotel.services.show', $service) }}" class="btn btn-sv-edit" style="width:auto;padding:6px 14px;">{{ __('Manage service') }}</a>
             <a href="{{ route('hotel.swimming.create') }}" class="btn btn-sv" style="width:auto;padding:8px 18px;">
               <i class="fa fa-plus"></i> Register entry
             </a>
@@ -91,14 +91,14 @@
             <table class="table table-hover table-bordered mb-0">
               <thead>
                 <tr>
-                  <th>Ref</th>
-                  <th>Rate plan</th>
-                  <th>Guest</th>
-                  <th>Room</th>
-                  <th>Ad / Ch</th>
-                  <th>Status</th>
-                  <th>Total</th>
-                  <th>Pool date</th>
+                  <th>{{ __('Ref') }}</th>
+                  <th>{{ __('Rate plan') }}</th>
+                  <th>{{ __('Guest') }}</th>
+                  <th>{{ __('Room') }}</th>
+                  <th>{{ __('Ad / Ch') }}</th>
+                  <th>{{ __('Status') }}</th>
+                  <th>{{ __('Total') }}</th>
+                  <th>{{ __('Pool date') }}</th>
                   <th></th>
                 </tr>
               </thead>
@@ -122,17 +122,17 @@
                       @if($visit->status === 'scheduled')
                         <form method="POST" action="{{ route('hotel.swimming.check-in', $visit) }}" class="d-inline">
                           @csrf
-                          <button type="submit" class="btn btn-sm btn-sv" style="width:auto;padding:4px 10px;">Check in</button>
+                          <button type="submit" class="btn btn-sm btn-sv" style="width:auto;padding:4px 10px;">{{ __('Check in') }}</button>
                         </form>
                       @endif
                       @if($visit->status === 'in_pool')
                         <form method="POST" action="{{ route('hotel.swimming.complete', $visit) }}" class="d-inline">
                           @csrf
-                          <button type="submit" class="btn btn-sm btn-sv" style="width:auto;padding:4px 10px;">Left pool</button>
+                          <button type="submit" class="btn btn-sm btn-sv" style="width:auto;padding:4px 10px;">{{ __('Left pool') }}</button>
                         </form>
                       @endif
-                      <a href="{{ route('hotel.swimming.print', $visit) }}" class="btn btn-sm btn-light border" target="_blank" rel="noopener" title="Print"><i class="fa fa-print"></i></a>
-                      <a href="{{ route('hotel.swimming.show', $visit) }}" class="btn btn-sm btn-sv-edit" style="width:auto;padding:4px 10px;">View</a>
+                      <a href="{{ route('hotel.swimming.print', $visit) }}" class="btn btn-sm btn-light border" target="_blank" rel="noopener" title="{{ __('Print') }}"><i class="fa fa-print"></i></a>
+                      <a href="{{ route('hotel.swimming.show', $visit) }}" class="btn btn-sm btn-sv-edit" style="width:auto;padding:4px 10px;">{{ __('View') }}</a>
                     </td>
                   </tr>
                 @empty
